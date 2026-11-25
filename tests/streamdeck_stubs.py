@@ -885,7 +885,12 @@ def check_golden(test, name, inputs, runs):
     """Compare `runs` ({"5x3": steps, ...}) to the golden `name`, or
     write it from the run when STREAMDECK_GOLDEN=update-from-package:
     a deliberate change of the deck's output rewrites the goldens it
-    touches, and the diff of the JSON files is what gets reviewed."""
+    touches, and the diff of the JSON files is what gets reviewed.
+
+    Written from the package under test, a golden takes in a fault of
+    the package as readily as a wanted change: the commit that rewrites
+    goldens lists each of them with the behaviour change behind it, and
+    a golden that changes without a behaviour change is a bug."""
     path = golden_path(name)
     if os.environ.get(GOLDEN_ENV) == GOLDEN_UPDATE:
         path.parent.mkdir(parents=True, exist_ok=True)

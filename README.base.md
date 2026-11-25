@@ -488,6 +488,13 @@ A few tests run the real program, with the interpreter of
 lacks the Stream Deck library. Outside ERPLibre, the settings library is
 replaced by `tests/fixtures/erplibre_home_settings.sh`.
 
+`update-from-package` writes a golden from the package under test, so a
+fault of the package lands in the golden as it lands in the output. This
+risk is accepted, and the commit is where it is reviewed: a commit that
+rewrites goldens lists, in its body, each rewritten golden and the
+behaviour change behind it. A golden that changes without a behaviour
+change is a bug.
+
 <!-- [fr] -->
 
 ## Tests
@@ -500,6 +507,13 @@ Quelques tests lancent le vrai programme, sous l'interpréteur de
 `STREAMDECK_PYTHON` ou celui des tests, et sont sautés quand il n'a pas la
 bibliothèque Stream Deck. Hors d'ERPLibre, la bibliothèque de réglages est
 remplacée par `tests/fixtures/erplibre_home_settings.sh`.
+
+`update-from-package` écrit un golden d'après le paquet testé : un défaut
+du paquet passe dans le golden comme dans la sortie. Ce risque est
+accepté, et c'est le commit qui le relit : un commit qui réécrit des
+golden en donne la liste dans son corps, chacun avec le changement de
+comportement qui l'explique. Un golden qui change sans changement de
+comportement est un bogue.
 
 <!-- [end] -->
 <!-- [common] -->
