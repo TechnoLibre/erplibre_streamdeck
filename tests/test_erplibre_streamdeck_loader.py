@@ -3,6 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
 """Plugin discovery: both directories, refusals, DECK_PLUGINS_OFF."""
 
+import ast
 import contextlib
 import importlib.util
 import io
@@ -286,6 +287,70 @@ class OffTest(LoaderCase):
             [(p.id, p.origin) for p in plugins_off],
         )
         self.assertEqual(report.lines(), report_off.lines())
+
+
+def pil_imports_at_import_time(source):
+    """Line numbers of the `import PIL...` and `from PIL... import` that
+    run when `source` is imported: at module level, under a module-level
+    if, try or with, or in a class body. An import inside a function or a
+    lambda runs only when called, and is not listed."""
+    found = []
+
+    def visit(node):
+        for child in ast.iter_child_nodes(node):
+            if isinstance(
+                child, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda)
+            ):
+                continue
+            if isinstance(child, ast.Import):
+                names = [alias.name for alias in child.names]
+            elif isinstance(child, ast.ImportFrom) and not child.level:
+                names = [child.module or ""]
+            else:
+                names = []
+            if any(n == "PIL" or n.startswith("PIL.") for n in names):
+                found.append(child.lineno)
+            visit(child)
+
+    visit(ast.parse(source))
+    return found
+
+
+class PilImportTest(unittest.TestCase):
+    """A repository plugin imports PIL lazily, inside a function, or
+    paints through ui.render, which holds the import. The tests load every
+    plugin under the stub PIL of streamdeck_stubs.py, so only the source
+    tells a module-level PIL import apart."""
+
+    def test_no_repository_plugin_imports_pil_at_module_level(self):
+        plugins = sorted((S.PACKAGE / "plugins").glob("*.py"))
+        self.assertTrue(plugins)
+        for path in plugins:
+            with self.subTest(plugin=path.name):
+                self.assertEqual(
+                    [],
+                    pil_imports_at_import_time(
+                        path.read_text(encoding="utf-8")
+                    ),
+                )
+
+    def test_the_check_tells_import_time_from_call_time(self):
+        source = (
+            "import os, PIL.Image\n"
+            "from PIL import ImageDraw\n"
+            "try:\n"
+            "    from PIL.ImageFont import truetype\n"
+            "except ImportError:\n"
+            "    pass\n"
+            "class Painter:\n"
+            "    import PIL\n"
+            "def paint():\n"
+            "    from PIL import Image\n"
+            "draw = lambda: __import__('PIL')\n"
+            "from erplibre_streamdeck.ui import render\n"
+            "import PILLOW_NOT_PIL\n"
+        )
+        self.assertEqual([1, 2, 4, 8], pil_imports_at_import_time(source))
 
 
 class MainModuleCase(unittest.TestCase):

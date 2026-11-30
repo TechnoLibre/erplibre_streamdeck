@@ -309,6 +309,13 @@ Quelques tests lancent le vrai programme, sous l'interpréteur de
 bibliothèque Stream Deck. Hors d'ERPLibre, la bibliothèque de réglages est
 remplacée par `tests/fixtures/erplibre_home_settings.sh`.
 
+`update-from-package` écrit un golden d'après le paquet testé : un défaut
+du paquet passe dans le golden comme dans la sortie. Ce risque est
+accepté, et c'est le commit qui le relit : un commit qui réécrit des
+golden en donne la liste dans son corps, chacun avec le changement de
+comportement qui l'explique. Un golden qui change sans changement de
+comportement est un bogue.
+
 
 ```bash
 .venv/bin/python -m unittest discover -s tests

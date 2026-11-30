@@ -432,6 +432,51 @@ class TestHistory(unittest.TestCase):
         self.assertEqual([e["text"] for e in entries], ["kept"])
 
 
+class TestConfigPaths(unittest.TestCase):
+    """settings.json and translator-history.json sit under the literal
+    ~/.config/erplibre-home/, the directory where the deck program keeps
+    settings.json: XDG_CONFIG_HOME does not move them. The module is
+    loaded again under the sandbox HOME, since HISTORY_FILE is resolved
+    at import and settings.json at each read."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.home = Path(tmp.name, "home")
+        self.xdg = Path(tmp.name, "xdg")
+        self.dot_config = self.home / ".config" / "erplibre-home"
+        env = mock.patch.dict(
+            os.environ,
+            {"HOME": str(self.home), "XDG_CONFIG_HOME": str(self.xdg)},
+        )
+        env.start()
+        self.addCleanup(env.stop)
+        self.module = _load()
+
+    def write_settings(self, directory, data):
+        directory.mkdir(parents=True, exist_ok=True)
+        (directory / "settings.json").write_text(
+            json.dumps(data), encoding="utf-8"
+        )
+
+    def test_settings_are_read_from_dot_config(self):
+        self.write_settings(self.dot_config, {"translator_stt_language": "fr"})
+        self.write_settings(
+            self.xdg / "erplibre-home", {"translator_stt_language": "de"}
+        )
+        self.assertEqual("fr", self.module.stt_language())
+
+    def test_history_is_written_under_dot_config(self):
+        history = self.dot_config / "translator-history.json"
+        self.assertEqual(str(history), self.module.HISTORY_FILE)
+        self.module.append_history("hello")
+        self.assertEqual(
+            ["hello"], [e["text"] for e in self.module.load_history()]
+        )
+        self.assertTrue(history.is_file())
+        self.assertFalse(self.xdg.exists())
+
+
 class TestInstallHint(unittest.TestCase):
     """install_hint names ERPLibre's make target only inside a checkout;
     on its own, the deck points at TRANSLATOR.md or the download."""
