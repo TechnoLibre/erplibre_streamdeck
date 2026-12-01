@@ -53,3 +53,16 @@ MPV_ACTIVE = (40, 100, 180)  # blue
 TODO_TERMINAL = (140, 90, 50)  # warm tan, distinct from claude/mpv
 ICON_WHITE = (255, 255, 255)
 ICON_RED = (220, 30, 30)
+TEXT_SHADOW = (0, 0, 0)
+# Resources page: its home button, the GEAR and MORE keys, and the
+# gauges. GAUGE_OK, GAUGE_WARN and GAUGE_CRIT follow system_resources'
+# level() ("ok", "warn", "crit"); GAUGE_NA is a gauge without a value.
+RES_TITLE = (30, 120, 110)
+GEAR = (70, 70, 90)
+MORE = (70, 90, 130)
+GAUGE_TRACK = (45, 45, 58)
+GAUGE_OK = (0, 170, 70)
+GAUGE_WARN = (230, 140, 0)
+GAUGE_CRIT = (210, 30, 30)
+GAUGE_NA = (110, 110, 110)
+GAUGE_CHOSEN = (0, 70, 120)

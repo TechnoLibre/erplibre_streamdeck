@@ -1,6 +1,6 @@
 # Contract between the deck program and ERPLibre
 
-**Contract version: 1.1**
+**Contract version: 1.2**
 
 The deck program runs on its own (see `README.md`). ERPLibre also clones
 this repository at `script/stream_deck/deck/`, by Google Repo or by
@@ -158,9 +158,11 @@ deck flashes ERR, and key 0 of the controller prints a line.
      unreadable file, another `format`, or a model absent gives the
      automatic layout; an invalid entry is skipped. Dials and the touch
      screen are outside format 1; the controller ignores the file.
-   - `~/.config/erplibre-home/settings.json` (display style, accessibility
-     and `translator_*` keys) and `layouts.json` (window layouts): the
-     deck's own, each replaced atomically. Another program that writes
+   - `~/.config/erplibre-home/settings.json` (display style, accessibility,
+     `translator_*` keys and `resources_gauge`, the gauge style of the
+     Resources page: `bar`, `ring` or `line`, any other value reading as
+     `bar`) and `layouts.json` (window layouts): the deck's own, each
+     replaced atomically. Another program that writes
      `settings.json` reloads it and changes only its own keys.
    - `~/.config/erplibre-home/translator-history.json`: the translator's
      history.
@@ -195,7 +197,22 @@ deck flashes ERR, and key 0 of the controller prints a line.
      terminals of the deck; `script/todo/source_todo.sh`, run from the
      checkout, for key 0 of the controller;
    - the make targets `streamdeck_translator_install_*`, which the
-     translator's messages name.
+     translator's messages name;
+   - `script/todo/system_resources.py`, the workstation's metrics, which
+     the Resources plugin loads by its path with `REPO_ROOT` appended to
+     `sys.path` (standard library only, plus `script.todo` modules of
+     the checkout). It names `Sampler(repo_root=…)` with `sample()`, a
+     list of metric dicts `{id, kind, label, value, low, high, unit,
+     text, available, device}` sorted by `ORDER`, a metric the host lacks
+     being absent and one unreadable this time `available` false;
+     `fraction(m)`, `level(m)` (`ok`, `warn`, `crit`, `na`), `metric(…)`,
+     `sort_metrics(metrics)`, `read_cpu_times()`, `cpu_percent(prev,
+     cur)`, `has_nvidia()`, and the two reads that run a command,
+     `nvidia_metrics()` (None without nvidia-smi, `[]` on failure) and
+     `internet_metric()` (None without nmcli), which the deck calls from
+     a thread of its own. Without the file, or when it lacks one of these
+     names, the Resources page shows its gauges as N/A and the rest of
+     the deck works.
 2. **From the GNOME extension:** the D-Bus object `/org/gnome/Shell/
    Extensions/ERPLibreHome`, interface
    `org.gnome.Shell.Extensions.ERPLibreHome`, on `org.gnome.Shell`, and

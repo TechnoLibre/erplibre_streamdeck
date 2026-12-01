@@ -8,6 +8,17 @@ version that matters to ERPLibre and the GNOME extension is the one of
 ## [Unreleased]
 
 ### Added
+- The Resources page, plugin `resources`, home button RSRC: one gauge
+  per metric of ERPLibre's `script/todo/system_resources.py` (CPU, RAM,
+  disks, network, disk IO, temperatures, GPU, connectivity), coloured
+  green, orange or red by its share of its limits, grey N/A when it
+  cannot be read; MORE pages through the metrics a deck has no room
+  for. GEAR picks the gauge style, vertical bar (default), ring or
+  bottom line, kept as `resources_gauge` in `settings.json`. nvidia-smi
+  and nmcli run in a thread of the plugin, only while the page shows.
+  The deck now relies on `system_resources.py` and on
+  `erplibre_home_doctor.py` (`--json`, `--run-repair`) of the checkout;
+  contract 1.2.
 - `deck_lock.py` runs as a command, `python3 -I deck_lock.py <program>
   <command> [arguments…]`: it holds the deck lock while the command and
   every process that inherits the lock run, passes SIGTERM and SIGINT to

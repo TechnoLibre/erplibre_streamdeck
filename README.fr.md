@@ -4,7 +4,7 @@
 Le programme du deck d'ERPLibre Home pour l'Elgato Stream Deck : un petit
 noyau qui fait tourner des pages de plugins (accessibilité, Bluetooth,
 son, dispositions de fenêtres, tuilage, minuteurs, sessions Claude et
-mpv, terminaux TODO, traducteur vocal), le contrôleur classique, le
+mpv, terminaux TODO, traducteur vocal, ressources du poste), le contrôleur classique, le
 verrou du deck qui ne laisse qu'un programme à la fois ouvrir le deck, et
 le traducteur. Chaque programme s'adapte au modèle branché (Mini,
 Original, MK.2, XL, Plus, Neo) par `deck.key_layout()`.
@@ -102,10 +102,11 @@ erplibre_streamdeck/
 ├── plugin.py     # Plugin, Page, HomeButton, Fixture, TileProvider
 ├── context.py    # Context, the one object a plugin receives
 ├── paths.py, settings.py, dbus.py
-├── ui/           # rendering, colours, i18n / rendu, couleurs, i18n
+├── ui/           # rendering, colours, gauges, i18n / rendu,
+│                 # couleurs, jauges, i18n
 └── plugins/      # a11y, bluetooth, claude_sessions, dev_reload,
-                  # layouts, mpv_sessions, sound, tiling, timers,
-                  # todo_terminals, translate
+                  # layouts, mpv_sessions, resources, sound, tiling,
+                  # timers, todo_terminals, translate
 ```
 
 
@@ -117,6 +118,15 @@ Le réglage `DECK_PLUGINS_OFF` de `$XDG_CONFIG_HOME/erplibre-home/streamdeck.con
 ```
 DECK_PLUGINS_OFF=bluetooth,translate
 ```
+
+
+### Page Ressources
+
+Le bouton d'accueil RESS ouvre les jauges du poste, et trace la part du processeur le long de son bord inférieur. La touche 0 est RETOUR, la dernière JAUGE, et chaque touche entre les deux montre une métrique, dans cet ordre : processeur, mémoire, chaque disque, l'interface réseau de la route par défaut, les entrées-sorties de chaque disque, température du processeur, carte graphique, sa mémoire, sa température, connectivité Internet, swap, puissance de la carte graphique. Une jauge se remplit entre les bornes de sa métrique : vert sous 60 %, orange sous 85 %, rouge au-delà ; une température se mesure à sa limite critique, le réseau à la vitesse du lien ou, quand le lien ne la dit pas, au plus haut débit vu récemment. Une carte Intel, qui ne publie à l'utilisateur ni sa charge ni sa température, montre sa fréquence rapportée à son maximum, « GPU MHz ». Une métrique que le poste n'a pas ne prend aucune touche ; une qu'il a mais ne lit pas cette fois est une jauge grise N/D. Quand les métriques dépassent les touches, celle d'avant JAUGE est PLUS : elle montre les suivantes, et après la dernière la première de nouveau.
+
+JAUGE ouvre le style de jauge : une barre verticale remplie par le bas (par défaut), un anneau, ou une fine ligne le long du bord inférieur ; le choix est `resources_gauge` dans `~/.config/erplibre-home/settings.json`.
+
+Les métriques viennent de `script/todo/system_resources.py` d'ERPLibre, partagé avec TODO, lu toutes les 2 s tant que la page est affichée ; il ne lit que `/proc` et `/sys`. nvidia-smi (toutes les 4 s) et `nmcli networking connectivity` (toutes les 30 s) tournent dans un fil du plugin, eux aussi seulement pendant que la page est affichée, et seulement sur un poste qui les a. Seul, sans checkout ERPLibre, la page montre CPU, RAM, DISQ et RÉS en N/D, et le journal dit pourquoi une fois.
 
 
 ### Disposition des touches d'accueil (`keymap.json`)

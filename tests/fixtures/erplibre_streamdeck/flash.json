@@ -969,13 +969,18 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
-      null
+      "1e786e",
+      "RSRC",
+      "resources"
      ],
      [
       "642828",
       "MIC\nN/A",
+      null
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
       null
      ],
      [
@@ -991,11 +996,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ]
     ]
@@ -1081,13 +1081,18 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
-      null
+      "1e786e",
+      "RSRC",
+      "resources"
      ],
      [
       "642828",
       "MIC\nN/A",
+      null
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
       null
      ],
      [
@@ -1103,11 +1108,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ]
     ]
@@ -1195,13 +1195,18 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
-      null
+      "1e786e",
+      "RSRC",
+      "resources"
      ],
      [
       "642828",
       "MIC\nN/A",
+      null
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
       null
      ],
      [
@@ -1217,11 +1222,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ]
     ]
@@ -1307,13 +1307,18 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
-      null
+      "1e786e",
+      "RSRC",
+      "resources"
      ],
      [
       "642828",
       "MIC\nN/A",
+      null
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
       null
      ],
      [
@@ -1329,11 +1334,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ]
     ]
@@ -1419,13 +1419,18 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
-      null
+      "1e786e",
+      "RSRC",
+      "resources"
      ],
      [
       "642828",
       "MIC\nN/A",
+      null
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
       null
      ],
      [
@@ -1441,11 +1446,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ]
     ]
@@ -1535,14 +1535,19 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
-      null
+      "1e786e",
+      "RSRC",
+      "resources"
      ],
      [
       "c80000",
       "MIC\nOFF",
       "mic_off"
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
+      null
      ],
      [
       "d4a017",
@@ -1557,11 +1562,6 @@
      [
       "00a028",
       "Writin\n02:05",
-      "timer"
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
       "timer"
      ]
     ]
@@ -1651,6 +1651,11 @@
       null
      ],
      [
+      "1e786e",
+      "RSRC",
+      "resources"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -1668,11 +1673,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -1848,6 +1848,11 @@
       null
      ],
      [
+      "1e786e",
+      "RSRC",
+      "resources"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -1865,11 +1870,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -2047,6 +2047,11 @@
       null
      ],
      [
+      "1e786e",
+      "RSRC",
+      "resources"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -2064,11 +2069,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -2244,14 +2244,19 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
-      null
+      "1e786e",
+      "RSRC",
+      "resources"
      ],
      [
       "00c83c",
       "OK!",
       null
+     ],
+     [
+      "d4a017",
+      "Refactor the demo",
+      "robot"
      ],
      [
       "00838f",
@@ -2261,11 +2266,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -2441,14 +2441,19 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
-      null
+      "1e786e",
+      "RSRC",
+      "resources"
      ],
      [
       "00c83c",
       "OK!",
       null
+     ],
+     [
+      "d4a017",
+      "Refactor the demo",
+      "robot"
      ],
      [
       "00838f",
@@ -2458,11 +2463,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -2642,6 +2642,11 @@
       null
      ],
      [
+      "1e786e",
+      "RSRC",
+      "resources"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -2669,11 +2674,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [

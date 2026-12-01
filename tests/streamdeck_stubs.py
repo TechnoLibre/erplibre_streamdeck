@@ -55,8 +55,8 @@ GOLDEN_UPDATE = "update-from-package"
 REPO_PLUGINS = frozenset(
     {
         "a11y", "bluetooth", "claude_sessions", "dev_reload", "layouts",
-        "mpv_sessions", "sound", "timers", "tiling", "todo_terminals",
-        "translate",
+        "mpv_sessions", "resources", "sound", "timers", "tiling",
+        "todo_terminals", "translate",
     }
 )
 
@@ -68,6 +68,9 @@ GEOMETRIES = {(3, 2): 80, (4, 2): 120, (5, 3): 72, (8, 4): 96}
 DBUS_DEST = "org.gnome.Shell"
 DBUS_PATH = "/org/gnome/Shell/Extensions/ERPLibreHome"
 DBUS_IFACE = "org.gnome.Shell.Extensions.ERPLibreHome"
+# The test double of ERPLibre's script/todo/system_resources.py, which
+# the Resources plugin loads from the checkout (install_fake_resources).
+FAKE_RESOURCES = ROOT / "tests" / "fixtures" / "system_resources_fake.py"
 
 # The test double of ERPLibre's settings library, which the deck reads
 # streamdeck.conf through: install() puts it in paths.SETTINGS_LIB when
@@ -129,6 +132,14 @@ def wipe():
     ):
         (FAKE_REPO / name).write_text("", encoding="utf-8")
     (FAKE_DECK / "translator_stream.py").write_text("", encoding="utf-8")
+
+
+def install_fake_resources():
+    """Put FAKE_RESOURCES in the fake checkout as
+    script/todo/system_resources.py; wipe() removes it."""
+    target = FAKE_REPO / "script" / "todo" / "system_resources.py"
+    shutil.copyfile(FAKE_RESOURCES, target)
+    return target
 
 
 def normalize(text):

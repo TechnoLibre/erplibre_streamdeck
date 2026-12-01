@@ -61,6 +61,16 @@ LABELS = {
         'PLAY\nPAUSE': 'LECT\nPAUSE',
         'VOL\n−':     'VOL\n−',
         'VOL\n+':     'VOL\n+',
+        # Resources page: home button, gauge labels, paging, styles
+        'RSRC':       'RESS',
+        'DISK':       'DISQ',
+        'NET':        'RÉS',
+        'N/A':        'N/D',
+        'MORE':       'PLUS',
+        'GAUGE':      'JAUGE',
+        'BAR':        'BARRE',
+        'RING':       'ANNEAU',
+        'LINE':       'LIGNE',
     },
 }
 

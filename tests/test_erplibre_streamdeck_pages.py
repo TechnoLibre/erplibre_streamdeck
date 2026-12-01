@@ -114,7 +114,7 @@ DASHBOARD = {
 }
 HOME_LABELS = (
     "TILE", "TIMER", "DEV\nRELOAD", "SOUND", "LAYOUT", "A11Y", "BT",
-    "TRANSL", "TODO",
+    "TRANSL", "TODO", "RSRC",
 )
 # Home keys whose press runs as a job (kernel run_blocking).
 HOME_JOBS = {"DEV\nRELOAD", "TODO"}
@@ -130,6 +130,11 @@ FULL = (
     "2 sinks 1 source, bluetooth on with 2 paired 1 connected"
 )
 NOEXT = "NOEXT: EMPTY, introspect without TileWindow until 11 s"
+RESOURCES = (
+    "RESOURCES: EMPTY, and the checkout holds the test double of "
+    "system_resources (14 metrics, IO of sda N/A, CPU 37 % between two "
+    "home reads)"
+)
 
 
 # ----------------------------------------------------------------- worlds
@@ -242,6 +247,16 @@ def bt_na_world(h):
 def history_world(h):
     empty_world(h)
     S.TRANSLATOR.history = [dict(entry) for entry in HISTORY]
+
+
+def resources_world(h):
+    empty_world(h)
+    S.install_fake_resources()
+
+
+def resources_fr_world(h):
+    resources_world(h)
+    h.lang = "fr"
 
 
 def launch_world(h):
@@ -590,6 +605,49 @@ class Scenarios:
 
         self.run_all("mpv_session__actions", FULL, full_world, script,
                      pages=("mpv_session",))
+
+    def test_resources_page(self):
+        def script(h):
+            total = h.deck.key_count()
+            gear, more = total - 1, total - 2
+            h.goto("resources")
+            h.loop(1)  # the page poll samples
+            for _ in range(4):  # MORE, past the last page back to 1
+                tap(h, more)
+            tap(h, gear)  # the gauge page
+            for key in (2, 0, gear, 3, 0):  # RING, BACK, GEAR, LINE, BACK
+                tap(h, key)
+            tap(h, 0)  # home
+
+        self.run_all("resources__page", RESOURCES, resources_world,
+                     script, pages=("resources", "resources_gauge"))
+
+    def test_resources_page_fr(self):
+        def script(h):
+            h.goto("resources")
+            h.loop(1)
+
+        self.run_all("resources__page_fr", RESOURCES + "; lang fr",
+                     resources_fr_world, script, pages=("resources",))
+
+    def test_resources_without_module(self):
+        def script(h):
+            h.goto("resources")
+            h.loop(1)
+            tap(h, h.deck.key_count() - 1)  # GEAR
+            tap(h, 1)  # BAR, the default, again
+            tap(h, 0)  # BACK
+
+        self.run_all("resources__na", EMPTY, empty_world, script,
+                     pages=("resources", "resources_gauge"))
+
+    def test_home_resources(self):
+        def script(h):
+            h.loop(1)  # the home poll's first CPU read
+            h.wait(2.1)
+            h.loop(1)  # the second: 37 %
+
+        self.run_all("home__resources", RESOURCES, resources_world, script)
 
     def test_todo_session_menu(self):
         def script(h):

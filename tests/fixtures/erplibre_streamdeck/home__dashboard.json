@@ -1119,13 +1119,18 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
-      null
+      "1e786e",
+      "RSRC",
+      "resources"
      ],
      [
       "642828",
       "MIC\nN/A",
+      null
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
       null
      ],
      [
@@ -1141,11 +1146,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ]
     ]
@@ -1235,14 +1235,19 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
-      null
+      "1e786e",
+      "RSRC",
+      "resources"
      ],
      [
       "c80000",
       "MIC\nOFF",
       "mic_off"
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
+      null
      ],
      [
       "d4a017",
@@ -1258,16 +1263,11 @@
       "00a028",
       "Writin\n02:05",
       "timer"
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      "timer"
      ]
     ]
    },
    {
-    "do": "press 9",
+    "do": "press 11",
     "effects": [],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -1459,14 +1459,19 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
-      null
+      "1e786e",
+      "RSRC",
+      "resources"
      ],
      [
       "c80000",
       "MIC\nOFF",
       "mic_off"
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
+      null
      ],
      [
       "d4a017",
@@ -1482,16 +1487,11 @@
       "00a028",
       "Writin\n02:05",
       "timer"
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      "timer"
      ]
     ]
    },
    {
-    "do": "press 11",
+    "do": "press 12",
     "effects": [],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -1683,14 +1683,19 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
-      null
+      "1e786e",
+      "RSRC",
+      "resources"
      ],
      [
       "c80000",
       "MIC\nOFF",
       "mic_off"
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
+      null
      ],
      [
       "d4a017",
@@ -1706,16 +1711,11 @@
       "00a028",
       "Writin\n02:05",
       "timer"
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      "timer"
      ]
     ]
    },
    {
-    "do": "press 12",
+    "do": "press 13",
     "effects": [],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -1907,14 +1907,19 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
-      null
+      "1e786e",
+      "RSRC",
+      "resources"
      ],
      [
       "c80000",
       "MIC\nOFF",
       "mic_off"
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
+      null
      ],
      [
       "d4a017",
@@ -1929,235 +1934,6 @@
      [
       "00a028",
       "Writin\n02:05",
-      "timer"
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      "timer"
-     ]
-    ]
-   },
-   {
-    "do": "press 13",
-    "effects": [],
-    "files": {
-     "CONFIG/erplibre-home/layouts.json": {
-      "slots": {
-       "1": {
-        "count": 1,
-        "saved_at": "<T>",
-        "windows": [
-         {
-          "h": 1080,
-          "id": "103",
-          "stacking": 1,
-          "title": "Notes",
-          "w": 1920,
-          "wm_class": "Demo-editor",
-          "x": 0,
-          "y": 0
-         }
-        ]
-       }
-      }
-     },
-     "STATE/erplibre-home/todo_terminals.json": [
-      {
-       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
-       "name": "TODO 1",
-       "opened_at": 1799999000.0,
-       "window_id": "101"
-      }
-     ]
-    },
-    "page": "timer_list",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "32466e",
-      "CLEAN\nDASH",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "goto idle",
-    "effects": [],
-    "files": {
-     "CONFIG/erplibre-home/layouts.json": {
-      "slots": {
-       "1": {
-        "count": 1,
-        "saved_at": "<T>",
-        "windows": [
-         {
-          "h": 1080,
-          "id": "103",
-          "stacking": 1,
-          "title": "Notes",
-          "w": 1920,
-          "wm_class": "Demo-editor",
-          "x": 0,
-          "y": 0
-         }
-        ]
-       }
-      }
-     },
-     "STATE/erplibre-home/todo_terminals.json": [
-      {
-       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
-       "name": "TODO 1",
-       "opened_at": 1799999000.0,
-       "window_id": "101"
-      }
-     ]
-    },
-    "page": "idle",
-    "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "783c00",
-      "TODO",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nOFF",
-      "mic_off"
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "00838f",
-      "Write the demo",
-      "robot"
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      "timer"
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
       "timer"
      ]
     ]
@@ -2355,14 +2131,19 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
-      null
+      "1e786e",
+      "RSRC",
+      "resources"
      ],
      [
       "c80000",
       "MIC\nOFF",
       "mic_off"
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
+      null
      ],
      [
       "d4a017",
@@ -2377,11 +2158,6 @@
      [
       "00a028",
       "Writin\n02:05",
-      "timer"
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
       "timer"
      ]
     ]
@@ -2471,6 +2247,11 @@
       null
      ],
      [
+      "1e786e",
+      "RSRC",
+      "resources"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -2488,11 +2269,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -2672,398 +2448,9 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "00838f",
-      "Write the demo",
-      "robot"
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      "timer"
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      "timer"
-     ],
-     [
-      "8c5a32",
-      "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nOFF",
-      "mic_off"
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "*\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 9",
-    "effects": [],
-    "files": {
-     "CONFIG/erplibre-home/layouts.json": {
-      "slots": {
-       "1": {
-        "count": 1,
-        "saved_at": "<T>",
-        "windows": [
-         {
-          "h": 1080,
-          "id": "103",
-          "stacking": 1,
-          "title": "Notes",
-          "w": 1920,
-          "wm_class": "Demo-editor",
-          "x": 0,
-          "y": 0
-         }
-        ]
-       }
-      }
-     },
-     "STATE/erplibre-home/todo_terminals.json": [
-      {
-       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
-       "name": "TODO 1",
-       "opened_at": 1799999000.0,
-       "window_id": "101"
-      }
-     ]
-    },
-    "page": "mpv_session",
-    "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "goto idle",
-    "effects": [],
-    "files": {
-     "CONFIG/erplibre-home/layouts.json": {
-      "slots": {
-       "1": {
-        "count": 1,
-        "saved_at": "<T>",
-        "windows": [
-         {
-          "h": 1080,
-          "id": "103",
-          "stacking": 1,
-          "title": "Notes",
-          "w": 1920,
-          "wm_class": "Demo-editor",
-          "x": 0,
-          "y": 0
-         }
-        ]
-       }
-      }
-     },
-     "STATE/erplibre-home/todo_terminals.json": [
-      {
-       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
-       "name": "TODO 1",
-       "opened_at": 1799999000.0,
-       "window_id": "101"
-      }
-     ]
-    },
-    "page": "idle",
-    "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "783c00",
-      "TODO",
-      null
+      "1e786e",
+      "RSRC",
+      "resources"
      ],
      [
       "2864b4",
@@ -3093,11 +2480,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -3215,6 +2597,400 @@
       }
      ]
     },
+    "page": "mpv_session",
+    "screen": [
+     [
+      "0050a0",
+      "BACK",
+      null
+     ],
+     [
+      "2864b4",
+      "PLAY\nPAUSE",
+      null
+     ],
+     [
+      "b40000",
+      "QUIT",
+      null
+     ],
+     [
+      "14141e",
+      "Demo\nstream",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "2864b4",
+      "VOL\n−",
+      null
+     ],
+     [
+      "2864b4",
+      "VOL\n+",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "goto idle",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "idle",
+    "screen": [
+     [
+      "0050a0",
+      "TILE",
+      "tile"
+     ],
+     [
+      "783c00",
+      "TIMER",
+      "timer"
+     ],
+     [
+      "a02878",
+      "DEV\nRELOAD",
+      "dev_reload"
+     ],
+     [
+      "643cb4",
+      "SOUND",
+      "sound"
+     ],
+     [
+      "509650",
+      "LAYOUT",
+      "layout"
+     ],
+     [
+      "b4a03c",
+      "A11Y",
+      "a11y"
+     ],
+     [
+      "0064c8",
+      "BT",
+      "bt"
+     ],
+     [
+      "a05ac8",
+      "TRANSL",
+      "translator"
+     ],
+     [
+      "783c00",
+      "TODO",
+      null
+     ],
+     [
+      "1e786e",
+      "RSRC",
+      "resources"
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
+      null
+     ],
+     [
+      "d4a017",
+      "Refactor the demo",
+      "robot"
+     ],
+     [
+      "00838f",
+      "Write the demo",
+      "robot"
+     ],
+     [
+      "00a028",
+      "Writin\n02:05",
+      "timer"
+     ],
+     [
+      "00a028",
+      "Review\n62:05",
+      "timer"
+     ],
+     [
+      "8c5a32",
+      "TODO 1",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "c80000",
+      "MIC\nOFF",
+      "mic_off"
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "009650",
+      "*\n1",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 11",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
     "page": "claude_session",
     "screen": [
      [
@@ -3460,6 +3236,11 @@
       null
      ],
      [
+      "1e786e",
+      "RSRC",
+      "resources"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -3487,11 +3268,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -3577,7 +3353,7 @@
     ]
    },
    {
-    "do": "press 11",
+    "do": "press 12",
     "effects": [],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -3854,398 +3630,9 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "00838f",
-      "Write the demo",
-      "robot"
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      "timer"
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      "timer"
-     ],
-     [
-      "8c5a32",
-      "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nOFF",
-      "mic_off"
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "*\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 12",
-    "effects": [],
-    "files": {
-     "CONFIG/erplibre-home/layouts.json": {
-      "slots": {
-       "1": {
-        "count": 1,
-        "saved_at": "<T>",
-        "windows": [
-         {
-          "h": 1080,
-          "id": "103",
-          "stacking": 1,
-          "title": "Notes",
-          "w": 1920,
-          "wm_class": "Demo-editor",
-          "x": 0,
-          "y": 0
-         }
-        ]
-       }
-      }
-     },
-     "STATE/erplibre-home/todo_terminals.json": [
-      {
-       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
-       "name": "TODO 1",
-       "opened_at": 1799999000.0,
-       "window_id": "101"
-      }
-     ]
-    },
-    "page": "timer_list",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "32466e",
-      "CLEAN\nDASH",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "goto idle",
-    "effects": [],
-    "files": {
-     "CONFIG/erplibre-home/layouts.json": {
-      "slots": {
-       "1": {
-        "count": 1,
-        "saved_at": "<T>",
-        "windows": [
-         {
-          "h": 1080,
-          "id": "103",
-          "stacking": 1,
-          "title": "Notes",
-          "w": 1920,
-          "wm_class": "Demo-editor",
-          "x": 0,
-          "y": 0
-         }
-        ]
-       }
-      }
-     },
-     "STATE/erplibre-home/todo_terminals.json": [
-      {
-       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
-       "name": "TODO 1",
-       "opened_at": 1799999000.0,
-       "window_id": "101"
-      }
-     ]
-    },
-    "page": "idle",
-    "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "783c00",
-      "TODO",
-      null
+      "1e786e",
+      "RSRC",
+      "resources"
      ],
      [
       "2864b4",
@@ -4275,11 +3662,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -4642,6 +4024,11 @@
       null
      ],
      [
+      "1e786e",
+      "RSRC",
+      "resources"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -4669,11 +4056,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -4760,6 +4142,400 @@
    },
    {
     "do": "press 14",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "timer_list",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "00a028",
+      "Writin\n02:05",
+      null
+     ],
+     [
+      "00a028",
+      "Review\n62:05",
+      null
+     ],
+     [
+      "32466e",
+      "Paused\n01:00",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "32466e",
+      "CLEAN\nDASH",
+      null
+     ],
+     [
+      "00788c",
+      "EXPT\nCSV",
+      null
+     ],
+     [
+      "8c50a0",
+      "NEW",
+      null
+     ],
+     [
+      "b46400",
+      "RESET\nALL",
+      null
+     ],
+     [
+      "50506e",
+      "RFSH",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "goto idle",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "idle",
+    "screen": [
+     [
+      "0050a0",
+      "TILE",
+      "tile"
+     ],
+     [
+      "783c00",
+      "TIMER",
+      "timer"
+     ],
+     [
+      "a02878",
+      "DEV\nRELOAD",
+      "dev_reload"
+     ],
+     [
+      "643cb4",
+      "SOUND",
+      "sound"
+     ],
+     [
+      "509650",
+      "LAYOUT",
+      "layout"
+     ],
+     [
+      "b4a03c",
+      "A11Y",
+      "a11y"
+     ],
+     [
+      "0064c8",
+      "BT",
+      "bt"
+     ],
+     [
+      "a05ac8",
+      "TRANSL",
+      "translator"
+     ],
+     [
+      "783c00",
+      "TODO",
+      null
+     ],
+     [
+      "1e786e",
+      "RSRC",
+      "resources"
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
+      null
+     ],
+     [
+      "d4a017",
+      "Refactor the demo",
+      "robot"
+     ],
+     [
+      "00838f",
+      "Write the demo",
+      "robot"
+     ],
+     [
+      "00a028",
+      "Writin\n02:05",
+      "timer"
+     ],
+     [
+      "00a028",
+      "Review\n62:05",
+      "timer"
+     ],
+     [
+      "8c5a32",
+      "TODO 1",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "c80000",
+      "MIC\nOFF",
+      "mic_off"
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "009650",
+      "*\n1",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 15",
     "effects": [],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -5036,6 +4812,11 @@
       null
      ],
      [
+      "1e786e",
+      "RSRC",
+      "resources"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -5063,11 +4844,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
