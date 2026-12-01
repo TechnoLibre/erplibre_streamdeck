@@ -114,7 +114,7 @@ DASHBOARD = {
 }
 HOME_LABELS = (
     "TILE", "TIMER", "DEV\nRELOAD", "SOUND", "LAYOUT", "A11Y", "BT",
-    "TRANSL", "TODO", "SURV", "RSRC",
+    "TRANSL", "TODO", "WKSP", "SURV", "RSRC",
 )
 # Home keys whose press runs as a job (kernel run_blocking).
 HOME_JOBS = {"DEV\nRELOAD", "TODO"}
@@ -147,6 +147,38 @@ DOCTOR_CMD = (
     "<REPO>/script/todo/erplibre_home_doctor.py"
 )
 TRACKER_UUID = "demo-tracker@example.org"
+
+
+def workspaces_answer(names, colors, active, prefix=False):
+    """The extension's GetWorkspaces answer for workspaces `names` in a
+    grid of two fixed rows; `prefix` puts the row before each label."""
+    return S.gvariant_string(json.dumps({
+        "active": active, "count": len(names),
+        "workspaces": [
+            {"index": i, "name": name, "color": color,
+             "label": f"R{i % 2 + 1} · {name}" if prefix else name,
+             "row": i % 2, "col": i // 2}
+            for i, (name, color) in enumerate(zip(names, colors))
+        ],
+        "layout": {"mode": "grid", "fixed": "rows", "rows": 2,
+                   "columns": -(-len(names) // 2), "vertical": True},
+        "dynamic": True,
+    }))
+
+
+# Two unnamed workspaces, the first active, in their automatic colours.
+WORKSPACES_EMPTY = workspaces_answer(
+    ["Workspace 1", "Workspace 2"], ["#62a0ea", "#57e389"], 0
+)
+# Five workspaces, the second active; the third keeps the theme's colour.
+WORKSPACES_FULL = workspaces_answer(
+    ["Mail", "Code", "Docs", "Workspace 4", "Music"],
+    ["#62a0ea", "#57e389", "", "#ffa348", "#ffffff"], 1, prefix=True,
+)
+WORKSPACES_OLD = (
+    "GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No such method "
+    "\u201cGetWorkspaces\u201d"
+)
 
 
 def doctor_problem(pid, group, severity, probe_ok, repairs, source="probe"):
@@ -254,6 +286,8 @@ def _actions(h):
     answer("gdbus ShowProbeLog", TRUE)
     answer("gdbus ShowAlertHistory", TRUE)
     answer("gdbus GetFocusedWindowId", S.gvariant_string("201"))
+    answer("gdbus RenameWorkspace", TRUE)
+    answer("gdbus ActivateWorkspace", TRUE)
     for command in (
         "wpctl set-volume", "wpctl set-mute", "wpctl set-default",
         "bluetoothctl power", "bluetoothctl connect",
@@ -272,6 +306,7 @@ def empty_world(h):
     answer("gdbus ListTrackerTimers", S.gvariant_string("[]"))
     answer("gdbus TrackerStatus", tracker_status([]))
     answer("gdbus ListWindows", S.gvariant_string("[]"))
+    answer("gdbus GetWorkspaces", WORKSPACES_EMPTY)
     answer("wpctl get-volume", returncode=1)
     answer("wpctl status", returncode=1)
     answer("bluetoothctl show", BT_SHOW.format("no"))
@@ -290,6 +325,7 @@ def full_world(h):
     answer("gdbus ListTrackerTimers", S.gvariant_string(json.dumps(TIMERS)))
     answer("gdbus TrackerStatus", tracker_status(TIMERS))
     answer("gdbus ListWindows", S.gvariant_string(json.dumps(WINDOWS)))
+    answer("gdbus GetWorkspaces", WORKSPACES_FULL)
     answer("wpctl get-volume @DEFAULT_AUDIO_SINK@", "Volume: 0.40\n")
     answer("wpctl get-volume @DEFAULT_AUDIO_SOURCE@",
            "Volume: 0.65 [MUTED]\n")
@@ -366,6 +402,13 @@ def resources_world(h):
 def resources_fr_world(h):
     resources_world(h)
     h.lang = "fr"
+
+
+def old_ext_world(h):
+    """EMPTY, with an extension older than contract 1.7."""
+    empty_world(h)
+    h.proc.answer("gdbus GetWorkspaces", returncode=1,
+                  stderr=WORKSPACES_OLD)
 
 
 def launch_world(h):
@@ -808,6 +851,34 @@ class Scenarios:
 
         self.run_all("doctor__repairs", DOCTOR, world, script,
                      pages=("doctor", "doctor_confirm"))
+
+    def test_workspaces_page(self):
+        def script(h):
+            total = h.deck.key_count()
+            h.goto("workspaces")
+            h.loop(1)  # the page poll reads the workspaces
+            more = face_key(h, "MORE\n1/2")
+            if more is not None:
+                tap(h, more)  # the second screen
+                tap(h, more)  # back to the first
+            tap_job(h, 2)  # the first workspace: ActivateWorkspace 0
+            tap_job(h, 1)  # RENAME: RenameWorkspace -1
+            tap(h, total - 1)
+            tap(h, 0)  # home
+            h.loop(1)  # the home poll reads them again
+
+        self.run_all("workspaces__page", FULL, full_world, script,
+                     pages=("workspaces",))
+
+    def test_workspaces_old_extension(self):
+        def script(h):
+            h.loop(1)  # the home poll: no such method
+            h.goto("workspaces")
+            tap(h, 1)  # RENAME: nothing to rename
+            h.loop(1)
+
+        self.run_all("workspaces__old", EMPTY + "; extension older than 1.7",
+                     old_ext_world, script, pages=("workspaces",))
 
     def test_todo_session_menu(self):
         def script(h):

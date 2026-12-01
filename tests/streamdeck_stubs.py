@@ -56,7 +56,7 @@ REPO_PLUGINS = frozenset(
     {
         "a11y", "bluetooth", "claude_sessions", "dev_reload", "doctor",
         "layouts", "mpv_sessions", "resources", "sound", "surveillance",
-        "timers", "tiling", "todo_terminals", "translate",
+        "timers", "tiling", "todo_terminals", "translate", "workspaces",
     }
 )
 

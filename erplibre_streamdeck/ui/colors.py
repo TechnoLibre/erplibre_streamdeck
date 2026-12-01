@@ -76,3 +76,10 @@ SURV_OK = (25, 55, 40)
 SURV_UNKNOWN = (38, 38, 46)
 SURV_HISTORY = (60, 70, 130)
 REPAIR_MANUAL = (70, 70, 85)
+# Workspaces: the home button before the first read, without an answer,
+# the RENAME key, and the colour that stands for the theme's (a
+# workspace without a colour of its own).
+WS_TITLE = (60, 90, 120)
+WS_NA = (70, 60, 60)
+WS_RENAME = (120, 90, 30)
+WS_THEME = (150, 150, 170)

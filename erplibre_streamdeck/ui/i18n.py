@@ -80,6 +80,10 @@ LABELS = {
         'SOLVED':     'RÉGLÉ',
         'RELOGIN':    'RECONN',
         'now':        'maint.',
+        # Workspaces: home button and page
+        'WKSP':       'ESPACE',
+        'WKSP\nN/A':  'ESPACE\nN/D',
+        'RENAME':     'RENOMMER',
         # Probe groups
         'TRACKER':    'SUIVI',
         'SERVICE':    'SERVICE',

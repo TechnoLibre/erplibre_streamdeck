@@ -150,9 +150,9 @@
       null
      ],
      [
-      "1e786e",
-      "RSRC",
-      "resources"
+      "3c5a78",
+      "WKSP",
+      null
      ],
      [
       "642828",
@@ -233,9 +233,9 @@
       null
      ],
      [
-      "1e786e",
-      "RSRC",
-      "resources"
+      "3c5a78",
+      "WKSP",
+      null
      ],
      [
       "642828",
@@ -318,9 +318,9 @@
       null
      ],
      [
-      "1e786e",
-      "RSRC",
-      "resources"
+      "3c5a78",
+      "WKSP",
+      null
      ],
      [
       "642828",
@@ -436,6 +436,7 @@
     "do": "loop 5",
     "effects": [
      "gdbus GetFocusedWindowId",
+     "gdbus GetWorkspaces",
      "gdbus ListWindows",
      "gdbus ListWindows",
      "gdbus TrackerStatus",
@@ -499,9 +500,27 @@
       null
      ],
      [
-      "1e786e",
-      "RSRC",
-      "resources"
+      "27405e",
+      "Workspace\n1",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         10
+        ],
+        {
+         "fill": [
+          98,
+          160,
+          234
+         ]
+        }
+       ]
+      ]
      ],
      [
       "642828",
@@ -586,6 +605,11 @@
       null
      ],
      [
+      "3c5a78",
+      "WKSP",
+      null
+     ],
+     [
       "1e786e",
       "RSRC",
       "resources"
@@ -594,11 +618,6 @@
       "32466e",
       "SURV",
       "surveillance"
-     ],
-     [
-      "14141e",
-      "",
-      null
      ],
      [
       "14141e",
@@ -754,6 +773,11 @@
       null
      ],
      [
+      "3c5a78",
+      "WKSP",
+      null
+     ],
+     [
       "1e786e",
       "RSRC",
       "resources"
@@ -762,11 +786,6 @@
       "32466e",
       "SURV",
       "surveillance"
-     ],
-     [
-      "14141e",
-      "",
-      null
      ],
      [
       "14141e",
@@ -924,6 +943,11 @@
       null
      ],
      [
+      "3c5a78",
+      "WKSP",
+      null
+     ],
+     [
       "1e786e",
       "RSRC",
       "resources"
@@ -932,11 +956,6 @@
       "32466e",
       "SURV",
       "surveillance"
-     ],
-     [
-      "14141e",
-      "",
-      null
      ],
      [
       "14141e",
@@ -1097,14 +1116,14 @@
       null
      ],
      [
+      "1e786e",
+      "RSRC",
+      "resources"
+     ],
+     [
       "32466e",
       "SURV",
       "surveillance"
-     ],
-     [
-      "14141e",
-      "",
-      null
      ],
      [
       "14141e",
@@ -1212,6 +1231,7 @@
     "do": "loop 5",
     "effects": [
      "gdbus GetFocusedWindowId",
+     "gdbus GetWorkspaces",
      "gdbus ListWindows",
      "gdbus ListWindows",
      "gdbus TrackerStatus",
@@ -1275,6 +1295,29 @@
       null
      ],
      [
+      "27405e",
+      "Workspace\n1",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         13
+        ],
+        {
+         "fill": [
+          98,
+          160,
+          234
+         ]
+        }
+       ]
+      ]
+     ],
+     [
       "1e786e",
       "RSRC",
       "resources"
@@ -1287,11 +1330,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [

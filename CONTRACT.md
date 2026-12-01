@@ -1,6 +1,6 @@
 # Contract between the deck program and ERPLibre
 
-**Contract version: 1.2**
+**Contract version: 1.3**
 
 The deck program runs on its own (see `README.md`). ERPLibre also clones
 this repository at `script/stream_deck/deck/`, by Google Repo or by
@@ -249,7 +249,10 @@ deck flashes ERR, and key 0 of the controller prints a line.
    `ShowAlertHistory` (the extension's contract 1.6); with an older
    extension the timers fall back to `ListTrackerTimers` and
    `AddTrackerTimer`, without a reason, and the log windows do not
-   open.
+   open. The Workspaces button and page read `GetWorkspaces`, rename
+   with `RenameWorkspace(-1)` and switch with `ActivateWorkspace`
+   (the extension's contract 1.7); with an older extension the button
+   reads EXT OLD and the page offers no workspace.
 3. **From GNOME Shell,** on `org.gnome.Shell.Extensions`, object
    `/org/gnome/Shell/Extensions`: `InstallRemoteExtension(uuid)`, whose
    consent dialog the user answers, and `EnableExtension(uuid)`, both

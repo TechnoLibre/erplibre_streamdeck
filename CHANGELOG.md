@@ -8,6 +8,21 @@ version that matters to ERPLibre and the GNOME extension is the one of
 ## [Unreleased]
 
 ### Added
+- The Workspaces button and page, plugin `workspaces`: the home button
+  shows the active GNOME workspace's top-bar label, row or column
+  prefix included, on its colour, read every second from the
+  extension's `GetWorkspaces` while it shows. Its page has BACK,
+  RENAME, which opens the extension's rename dialog for the active
+  workspace (`RenameWorkspace(-1)`), and one key per workspace in its
+  colour, showing its `label` (its own row or column prefix included
+  when the extension's `workspace-grid-show-line` is on), the active
+  one framed, switching there on a press
+  (`ActivateWorkspace`); MORE pages through the workspaces a deck has
+  no room for. The deck now relies on the extension's contract 1.7;
+  contract 1.3. A negative argument of a D-Bus call now follows a
+  `--` on gdbus's command line, which otherwise reads it as an option.
+  The button and the page show no workspace while the extension's
+  interface is missing, rather than the last ones read.
 - An alert book in the kernel: the problems open now and the history of
   the alerts, the 200 newest kept in
   `$XDG_STATE_HOME/erplibre-home/alerts.json`. `Context.report()` opens
@@ -83,6 +98,12 @@ version that matters to ERPLibre and the GNOME extension is the one of
 - The speech-to-text guide is `TRANSLATOR.md` (formerly `gpt.md`).
 
 ### Fixed
+- A method an older extension lacks is now recognised whatever the
+  Shell's locale (`Reply.lacks`: the D-Bus error name and the method it
+  quotes, not the translated message), for Workspaces' EXT OLD and the
+  timers' fallback to `AddTrackerTimer`; an UnknownMethod quoting the
+  extension's object path or interface reads as the object gone, held
+  its grace delay, in any locale too.
 - A text argument reaches the extension unchanged: `dbus.call()` passes
   each `str` to gdbus as a GVariant string literal. A bare JSON text
   lost its backslash escapes, and one holding an escaped double quote

@@ -111,7 +111,7 @@ erplibre_streamdeck/
 └── plugins/      # a11y, bluetooth, claude_sessions, dev_reload,
                   # doctor, layouts, mpv_sessions, resources, sound,
                   # surveillance, tiling, timers, todo_terminals,
-                  # translate
+                  # translate, workspaces
 ```
 
 
@@ -132,6 +132,11 @@ The RSRC home button opens the workstation's gauges, and draws the CPU share alo
 GEAR opens the gauge style: a vertical bar filled from the bottom (the default), a ring, or a thin line along the bottom edge; the choice is `resources_gauge` in `~/.config/erplibre-home/settings.json`.
 
 The metrics come from ERPLibre's `script/todo/system_resources.py`, shared with TODO, read every 2 s while the page shows; it reads `/proc` and `/sys` only. nvidia-smi (every 4 s) and `nmcli networking connectivity` (every 30 s) run in a thread of the plugin, also only while the page shows, and only on a host that has them. On its own, without an ERPLibre checkout, the page shows CPU, RAM, DISK and NET as N/A, and the journal says why once.
+
+
+### Workspaces page
+
+The workspace home button shows the label the ERPLibre Home extension puts in the top bar for the active GNOME workspace, with its row or column prefix when the extension shows one (`R2 · Code`), on a dark shade of that workspace's colour under a band of the colour itself; it follows switches and renames within a second. Before the first read it shows WKSP; without the extension, WKSP N/A; with an extension older than its contract 1.7, EXT OLD. Its page has BACK, RENAME, which opens in GNOME Shell the same rename dialog as the extension's workspaces menu, for the active workspace, and one key per workspace in index order, its label on its colour, with that workspace's own row or column prefix when the extension shows one (`R1 · Mail`, `R2 · Code`), the active one lighter and framed; a press switches to that workspace. When the workspaces outnumber the keys, the last key is MORE, and the page opens on the screen that holds the active workspace. The workspaces are read from the extension's `GetWorkspaces` every second, only while the button or the page shows.
 
 
 ### Surveillance and doctor

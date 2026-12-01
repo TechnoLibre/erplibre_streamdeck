@@ -195,7 +195,7 @@ erplibre_streamdeck/
 └── plugins/      # a11y, bluetooth, claude_sessions, dev_reload,
                   # doctor, layouts, mpv_sessions, resources, sound,
                   # surveillance, tiling, timers, todo_terminals,
-                  # translate
+                  # translate, workspaces
 ```
 
 <!-- [en] -->
@@ -235,6 +235,18 @@ Le bouton d'accueil RESS ouvre les jauges du poste, et trace la part du processe
 JAUGE ouvre le style de jauge : une barre verticale remplie par le bas (par défaut), un anneau, ou une fine ligne le long du bord inférieur ; le choix est `resources_gauge` dans `~/.config/erplibre-home/settings.json`.
 
 Les métriques viennent de `script/todo/system_resources.py` d'ERPLibre, partagé avec TODO, lu toutes les 2 s tant que la page est affichée ; il ne lit que `/proc` et `/sys`. nvidia-smi (toutes les 4 s) et `nmcli networking connectivity` (toutes les 30 s) tournent dans un fil du plugin, eux aussi seulement pendant que la page est affichée, et seulement sur un poste qui les a. Seul, sans checkout ERPLibre, la page montre CPU, RAM, DISQ et RÉS en N/D, et le journal dit pourquoi une fois.
+
+<!-- [en] -->
+
+### Workspaces page
+
+The workspace home button shows the label the ERPLibre Home extension puts in the top bar for the active GNOME workspace, with its row or column prefix when the extension shows one (`R2 · Code`), on a dark shade of that workspace's colour under a band of the colour itself; it follows switches and renames within a second. Before the first read it shows WKSP; without the extension, WKSP N/A; with an extension older than its contract 1.7, EXT OLD. Its page has BACK, RENAME, which opens in GNOME Shell the same rename dialog as the extension's workspaces menu, for the active workspace, and one key per workspace in index order, its label on its colour, with that workspace's own row or column prefix when the extension shows one (`R1 · Mail`, `R2 · Code`), the active one lighter and framed; a press switches to that workspace. When the workspaces outnumber the keys, the last key is MORE, and the page opens on the screen that holds the active workspace. The workspaces are read from the extension's `GetWorkspaces` every second, only while the button or the page shows.
+
+<!-- [fr] -->
+
+### Page Espaces de travail
+
+Le bouton d'accueil des espaces de travail montre l'étiquette que l'extension ERPLibre Home met dans la barre supérieure pour l'espace de travail GNOME actif, avec son préfixe de ligne ou de colonne quand l'extension en montre un (`L2 · Code`), sur une teinte sombre de la couleur de cet espace sous une bande de la couleur elle-même ; il suit les changements d'espace et les renommages en moins d'une seconde. Avant la première lecture, il montre ESPACE ; sans l'extension, ESPACE N/D ; avec une extension plus ancienne que son contrat 1.7, EXT ANCIEN. Sa page a RETOUR, RENOMMER, qui ouvre dans GNOME Shell la même fenêtre de renommage que le menu des espaces de travail de l'extension, pour l'espace actif, et une touche par espace de travail dans l'ordre des index, son étiquette sur sa couleur, avec le préfixe de ligne ou de colonne de cet espace quand l'extension en montre un (`L1 · Courriel`, `L2 · Code`), l'actif plus clair et encadré ; un appui bascule vers cet espace. Quand les espaces dépassent les touches, la dernière touche est PLUS, et la page s'ouvre sur l'écran qui contient l'espace actif. Les espaces de travail sont lus par `GetWorkspaces` de l'extension chaque seconde, seulement tant que le bouton ou la page est affiché.
 
 <!-- [en] -->
 

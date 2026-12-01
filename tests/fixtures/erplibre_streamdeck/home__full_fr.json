@@ -389,9 +389,9 @@
       null
      ],
      [
-      "1e786e",
-      "RESS",
-      "resources"
+      "3c5a78",
+      "ESPACE",
+      null
      ],
      [
       "642828",
@@ -423,6 +423,7 @@
    {
     "do": "loop 1",
     "effects": [
+     "gdbus GetWorkspaces",
      "gdbus ListWindows",
      "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
@@ -505,9 +506,27 @@
       null
      ],
      [
-      "1e786e",
-      "RESS",
-      "resources"
+      "235b37",
+      "R2 · Code",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         10
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
      ],
      [
       "c80000",
@@ -621,6 +640,11 @@
       null
      ],
      [
+      "3c5a78",
+      "ESPACE",
+      null
+     ],
+     [
       "1e786e",
       "RESS",
       "resources"
@@ -648,11 +672,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -740,6 +759,7 @@
    {
     "do": "loop 1",
     "effects": [
+     "gdbus GetWorkspaces",
      "gdbus ListWindows",
      "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
@@ -822,6 +842,29 @@
       null
      ],
      [
+      "235b37",
+      "R2 · Code",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         13
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
       "1e786e",
       "RESS",
       "resources"
@@ -859,11 +902,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
