@@ -363,6 +363,8 @@ def _launch_todo_terminal(ctx):
     else:
         cmd = inner
     terminals = [
+        ["ptyxis", "--new-window", "--working-directory", root,
+         "--", "bash", "-lc", cmd],
         ["gnome-terminal", "--working-directory", root,
          "--", "bash", "-lc", cmd],
         ["kgx", "--working-directory", root,

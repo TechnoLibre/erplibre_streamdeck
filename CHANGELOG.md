@@ -99,6 +99,7 @@ version that matters to ERPLibre and the GNOME extension is the one of
 - The translator reports a missing speech-to-text backend or recorder
   as the problem `translator_deps`, and resolves it once a recording
   starts; REC looks for a backend again when it had none.
+- The TODO key tries ptyxis first, before gnome-terminal, kgx and xterm.
 - The home screen checks the extension's D-Bus interface every 30 s
   while it is present, so NO EXT shows when it goes away.
 - `paths.STREAM_DECK_DIR` is now `paths.DECK_DIR`, the repository root;

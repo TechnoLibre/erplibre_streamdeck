@@ -818,5 +818,17 @@ class TranslatorDepsTest(unittest.TestCase):
                              h.target.kernel.alerts.snapshot()["open"])
 
 
+class TodoTerminalTest(unittest.TestCase):
+    def test_ptyxis_comes_first(self):
+        with S.Harness(S.PackageTarget(), 5, 3) as h:
+            P.launch_world(h)
+            h.which.add("ptyxis")
+            h.boot()
+            P.tap_job(h, P.face_key(h, "TODO"))
+            popens = [c for s in h.steps for c in s["effects"]
+                      if c.startswith("popen")]
+            self.assertEqual("ptyxis", json.loads(popens[0][6:])[0])
+
+
 if __name__ == "__main__":
     unittest.main()
