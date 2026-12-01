@@ -210,15 +210,26 @@ def _toggle_streaming(ctx):
     ctx.render()
 
 
+def _missing(ctx, reason):
+    """A dependency of the translator is missing: the problem
+    translator_deps of the doctor's catalogue, and ERR. No probe sees
+    it: a recording that starts resolves it."""
+    ctx.log(reason)
+    ctx.report("translator_deps", "degraded", reason, group="translator")
+    ctx.flash(False)
+
+
 def _toggle_record(ctx):
     st = ctx.state()
     if st.record_proc is None:
         if not st.stt_backends:
-            ctx.flash(
-                False,
-                "translator: no STT backend available "
-                "(install whisper-cpp or vosk)",
-            )
+            # A backend installed since setup (the doctor's repair)
+            # counts without a restart.
+            st.stt_backends = translator.detect_stt_backends()
+            st.stt_index = 0
+        if not st.stt_backends:
+            _missing(ctx, "translator: no STT backend available "
+                     "(install whisper-cpp or vosk)")
             ctx.render()
             return
         fd, path = tempfile.mkstemp(prefix="sttrec_", suffix=".wav")
@@ -235,13 +246,13 @@ def _toggle_record(ctx):
         else:
             st.record_proc = translator.start_recording(path)
         if st.record_proc is None:
-            ctx.flash(
-                False, f"translator: failed to start recording at {path}"
-            )
+            ctx.log(f"translator: failed to start recording at {path}")
+            _missing(ctx, "translator: failed to start recording")
             os.unlink(path)
             st.record_path = None
         else:
             st.record_started_at = time.monotonic()
+            ctx.report("translator_deps", "ok", group="translator")
         ctx.render()
         return
     # Stop + transcribe

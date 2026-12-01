@@ -8,6 +8,27 @@ version that matters to ERPLibre and the GNOME extension is the one of
 ## [Unreleased]
 
 ### Added
+- An alert book in the kernel: the problems open now and the history of
+  the alerts, the 200 newest kept in
+  `$XDG_STATE_HOME/erplibre-home/alerts.json`. `Context.report()` opens
+  or resolves a problem by id and `Context.alerts()` reads the book;
+  `Context.flash(False, reason)` and a plugin's exception are recorded
+  as alerts of the plugin. A failure that reads as the extension's
+  D-Bus object missing is held 10 s and dropped when the object is
+  back. `PLUGIN_API` stays 1: these are additions.
+- The Surveillance page, plugin `surveillance`, home key SURV (the last
+  key when the home rows are full): one key per probe group, dim when
+  nothing is open, red or orange otherwise, opening its log in the
+  extension (`ShowProbeLog`); HIST lists the recent alerts and opens
+  them in the extension (`ShowAlertHistory`).
+- The doctor, plugin `doctor`: a dashboard tile while a problem it can
+  repair is open, a page of the open problems and a confirmation page
+  per problem. It runs ERPLibre's `erplibre_home_doctor.py --json`
+  every minute, and its repairs: GNOME's `InstallRemoteExtension` and
+  `EnableExtension`, the extension's `HotExit` and `HotReload`,
+  `systemctl --user`, and a terminal running `--run-repair`, which
+  shows the command and asks before any sudo. The deck relies on
+  `--repair-command` as well; contract 1.2.
 - The Resources page, plugin `resources`, home button RSRC: one gauge
   per metric of ERPLibre's `script/todo/system_resources.py` (CPU, RAM,
   disks, network, disk IO, temperatures, GPU, connectivity), coloured
@@ -40,6 +61,11 @@ version that matters to ERPLibre and the GNOME extension is the one of
   interpreter of the tests that run the real Stream Deck library.
 
 ### Changed
+- The translator reports a missing speech-to-text backend or recorder
+  as the problem `translator_deps`, and resolves it once a recording
+  starts; REC looks for a backend again when it had none.
+- The home screen checks the extension's D-Bus interface every 30 s
+  while it is present, so NO EXT shows when it goes away.
 - `paths.STREAM_DECK_DIR` is now `paths.DECK_DIR`, the repository root;
   `paths.REPO_ROOT` and `paths.SETTINGS_LIB` are `None` without an
   ERPLibre checkout.

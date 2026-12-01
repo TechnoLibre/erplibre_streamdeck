@@ -114,7 +114,7 @@ DASHBOARD = {
 }
 HOME_LABELS = (
     "TILE", "TIMER", "DEV\nRELOAD", "SOUND", "LAYOUT", "A11Y", "BT",
-    "TRANSL", "TODO", "RSRC",
+    "TRANSL", "TODO", "SURV", "RSRC",
 )
 # Home keys whose press runs as a job (kernel run_blocking).
 HOME_JOBS = {"DEV\nRELOAD", "TODO"}
@@ -135,9 +135,105 @@ RESOURCES = (
     "system_resources (14 metrics, IO of sda N/A, CPU 37 % between two "
     "home reads)"
 )
+DOCTOR = (
+    "DOCTOR: EMPTY, the checkout holds ERPLibre's doctor, whose --json "
+    "finds the tracker absent (broken, 2 repairs) and the service run "
+    "from another checkout (degraded, 1 repair); TrackerStatus answers "
+    "tracker_absent"
+)
+# The fake doctor's command line, as FakeProcesses records it.
+DOCTOR_CMD = (
+    "<REPO>/.venv.erplibre/bin/python "
+    "<REPO>/script/todo/erplibre_home_doctor.py"
+)
+TRACKER_UUID = "demo-tracker@example.org"
+
+
+def doctor_problem(pid, group, severity, probe_ok, repairs, source="probe"):
+    title = pid.replace("_", " ").capitalize()
+    return {
+        "id": pid, "group": group, "severity": severity,
+        "source": source, "title": title,
+        "detail": "" if probe_ok is not False else f"{title}: demo detail",
+        "probe_ok": probe_ok, "repairs": repairs,
+    }
+
+
+def doctor_report(tracker=False, service=False):
+    """The doctor's --json: `tracker` and `service` are the probe_ok of
+    tracker_absent and service_other_checkout."""
+    return {
+        "version": 1,
+        "root": "<REPO>",
+        "problems": [
+            doctor_problem("extension_disabled", "extension", "broken",
+                           True, [{
+                               "id": "extension_enable",
+                               "kind": "gnome_extension_enable",
+                               "label": "Enable the extension",
+                               "uuid": "demo-home@example.org",
+                               "command": "gnome-extensions enable "
+                                          "demo-home@example.org",
+                               "sudo": False,
+                           }]),
+            doctor_problem("tracker_absent", "tracker", "broken", tracker, [
+                {
+                    "id": "tracker_install",
+                    "kind": "dbus_install_extension",
+                    "label": "Install the tracker extension",
+                    "uuid": TRACKER_UUID,
+                    "command": "gdbus call InstallRemoteExtension "
+                               + TRACKER_UUID,
+                    "sudo": False,
+                },
+                {
+                    "id": "suggested_extensions",
+                    "kind": "terminal",
+                    "label": "Install the suggested extensions",
+                    "command": "sudo -v && echo demo",
+                    "sudo": True,
+                },
+            ]),
+            doctor_problem("tracker_api_changed", "tracker", "broken",
+                           None, [{
+                               "id": "tracker_update", "kind": "manual",
+                               "label": "Update the tracker",
+                               "command": "", "sudo": False,
+                           }], source="deck"),
+            doctor_problem("service_other_checkout", "service", "degraded",
+                           service, [{
+                               "id": "unit_restart",
+                               "kind": "systemctl_user",
+                               "label": "Restart the deck service",
+                               "argv": [["restart", "demo-deck.service"]],
+                               "command": "systemctl --user restart "
+                                          "demo-deck.service",
+                               "sudo": False,
+                           }]),
+        ],
+    }
+
+
+def install_fake_doctor():
+    """The doctor and the interpreter the deck runs it with, in the fake
+    checkout; FakeProcesses answers their command line."""
+    script = S.FAKE_REPO / "script" / "todo" / "erplibre_home_doctor.py"
+    script.write_text("", encoding="utf-8")
+    python = S.FAKE_REPO / ".venv.erplibre" / "bin" / "python"
+    python.write_text("", encoding="utf-8")
+    python.chmod(0o755)
 
 
 # ----------------------------------------------------------------- worlds
+
+
+def tracker_status(timers, reason=""):
+    """The extension's TrackerStatus answer: the timers when `reason`
+    is empty, the failure otherwise."""
+    return S.gvariant_string(json.dumps({
+        "ok": not reason, "reason": reason, "state": -1 if reason else 1,
+        "timers": [] if reason else timers,
+    }))
 
 
 def _actions(h):
@@ -153,6 +249,8 @@ def _actions(h):
     answer("gdbus AddTrackerTimer", S.gvariant_string("t4"))
     answer("gdbus HotReload", S.gvariant_string("reloaded"))
     answer("gdbus ApplyLayout", "(2,)\n")
+    answer("gdbus ShowProbeLog", TRUE)
+    answer("gdbus ShowAlertHistory", TRUE)
     answer("gdbus GetFocusedWindowId", S.gvariant_string("201"))
     for command in (
         "wpctl set-volume", "wpctl set-mute", "wpctl set-default",
@@ -247,6 +345,13 @@ def bt_na_world(h):
 def history_world(h):
     empty_world(h)
     S.TRANSLATOR.history = [dict(entry) for entry in HISTORY]
+
+
+def doctor_world(h):
+    empty_world(h)
+    install_fake_doctor()
+    h.proc.answer(f"{DOCTOR_CMD} --json", json.dumps(doctor_report()))
+    h.proc.answer("gdbus TrackerStatus", tracker_status([], "tracker_absent"))
 
 
 def resources_world(h):
@@ -648,6 +753,57 @@ class Scenarios:
             h.loop(1)  # the second: 37 %
 
         self.run_all("home__resources", RESOURCES, resources_world, script)
+
+    def test_surveillance_page(self):
+        def script(h):
+            h.loop(1)  # the doctor's poll starts its probe
+            h.run_threads()  # --json: 2 problems open
+            h.target.kernel.record_failure("timers", "Demo toggle failed")
+            h.wait(120)
+            h.goto("surveillance")
+            tap_job(h, face_key(h, "TRACKER\n1"))  # ShowProbeLog
+            tap_job(h, h.deck.key_count() - 1)  # HIST: ShowAlertHistory
+            tap_job(h, 1)  # the newest alert: its group's log
+            tap(h, 0)  # BACK to the probes
+            tap(h, 0)  # home
+
+        self.run_all("surveillance__page", DOCTOR, doctor_world, script,
+                     pages=("surveillance", "surveillance_history"))
+
+    def test_surveillance_without_doctor(self):
+        def script(h):
+            h.goto("surveillance")
+            tap(h, h.deck.key_count() - 1)  # HIST: nothing yet
+
+        self.run_all("surveillance__empty", EMPTY, empty_world, script,
+                     pages=("surveillance", "surveillance_history"))
+
+    def test_doctor_repairs(self):
+        def script(h):
+            h.loop(1)
+            h.run_threads()
+            h.wait(2.1)
+            h.loop(1)  # the home render shows the DOCTOR tile
+            tap(h, face_key(h, "DOCTOR\n2"))
+            tap(h, face_key(h, "NO\nTRACKER"))
+            # OK TRACKER: GNOME's install, then --json finds it.
+            h.proc.answer(f"{DOCTOR_CMD} --json",
+                          json.dumps(doctor_report(tracker=True)))
+            h.proc.answer("gdbus TrackerStatus", tracker_status([]))
+            tap_job(h, face_key(h, "OK\nTRACKER"))
+            tap(h, face_key(h, "OTHER\nCOPY"))
+            h.proc.answer(f"{DOCTOR_CMD} --json", json.dumps(
+                doctor_report(tracker=True, service=True)))
+            tap_job(h, face_key(h, "OK\nRESTART"))  # then home
+
+        def world(h):
+            doctor_world(h)
+            h.proc.answer("gdbus-shell InstallRemoteExtension",
+                          S.gvariant_string("successful"))
+            h.proc.answer("systemctl --user restart demo-deck.service")
+
+        self.run_all("doctor__repairs", DOCTOR, world, script,
+                     pages=("doctor", "doctor_confirm"))
 
     def test_todo_session_menu(self):
         def script(h):

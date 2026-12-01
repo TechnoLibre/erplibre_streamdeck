@@ -54,9 +54,9 @@ GOLDEN_UPDATE = "update-from-package"
 # every one of them, so a missing plugin fails the scenarios.
 REPO_PLUGINS = frozenset(
     {
-        "a11y", "bluetooth", "claude_sessions", "dev_reload", "layouts",
-        "mpv_sessions", "resources", "sound", "timers", "tiling",
-        "todo_terminals", "translate",
+        "a11y", "bluetooth", "claude_sessions", "dev_reload", "doctor",
+        "layouts", "mpv_sessions", "resources", "sound", "surveillance",
+        "timers", "tiling", "todo_terminals", "translate",
     }
 )
 
@@ -68,6 +68,11 @@ GEOMETRIES = {(3, 2): 80, (4, 2): 120, (5, 3): 72, (8, 4): 96}
 DBUS_DEST = "org.gnome.Shell"
 DBUS_PATH = "/org/gnome/Shell/Extensions/ERPLibreHome"
 DBUS_IFACE = "org.gnome.Shell.Extensions.ERPLibreHome"
+# GNOME Shell's own extension service, which the doctor's repairs call:
+# its effect lines read "gdbus-shell <Method> <args...>".
+SHELL_DEST = SHELL_IFACE = "org.gnome.Shell.Extensions"
+SHELL_PATH = "/org/gnome/Shell/Extensions"
+
 # The test double of ERPLibre's script/todo/system_resources.py, which
 # the Resources plugin loads from the checkout (install_fake_resources).
 FAKE_RESOURCES = ROOT / "tests" / "fixtures" / "system_resources_fake.py"
@@ -506,7 +511,8 @@ def gvariant_arg(arg):
 class FakeProcesses:
     """Answers commands by the longest matching prefix of their effect
     line. A gdbus line is "gdbus <Method> <args...>", once its
-    destination, path and interface are checked, its arguments as
+    destination, path and interface are checked, "gdbus-shell <Method>
+    <args...>" for GNOME Shell's extension service, its arguments as
     gdbus reads them (gvariant_arg); an argument gdbus would misread
     goes to `unknown`. Any other command is its shell-quoted argv."""
 
@@ -523,6 +529,19 @@ class FakeProcesses:
         argv = [str(a) for a in argv]
         if argv[:1] != ["gdbus"]:
             return normalize(shlex.join(argv))
+        if (
+            "--method" in argv
+            and argv[argv.index("--dest") + 1] == SHELL_DEST
+            and argv[argv.index("--object-path") + 1] == SHELL_PATH
+        ):
+            at = argv.index("--method") + 1
+            iface, _, method = argv[at].rpartition(".")
+            if iface != SHELL_IFACE:
+                self.unknown.append(shlex.join(argv))
+            return normalize(
+                "gdbus-shell "
+                + shlex.join([method] + self._args(argv, argv[at + 1 :]))
+            )
         ok = (
             argv[argv.index("--dest") + 1] == DBUS_DEST
             and argv[argv.index("--object-path") + 1] == DBUS_PATH

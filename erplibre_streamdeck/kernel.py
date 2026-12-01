@@ -21,8 +21,22 @@ page still leaves for the home screen.
 
 A plugin's polls (plugin.Poll) feed its renders: read() runs in the loop
 thread with the lock released, so a slow process never holds the keys,
-and store() keeps the result under the lock."""
+and store() keeps the result under the lock.
 
+Every failure the kernel sees goes into the alert book (alerts.py), as
+the problem `plugin.<id>` of its plugin: an exception, when the journal
+writes it, and an ERR flash that carries a reason (Context.flash). A
+reason that reads as the extension's D-Bus object gone (DBUS_FAILURE)
+is held DBUS_GRACE_SEC first: the extension's object vanishes for a few
+seconds while it reloads, so the failure is recorded only when the
+interface is still missing once the delay has passed. A missing method
+on a present object is a contract mismatch, recorded at once, and so is
+a failure its caller marks without grace (a call to GNOME Shell's own
+extension service). Plugins report their own problems by id
+(Context.report). The book has its own lock; the loop writes its
+history (AlertBook.flush) with the kernel lock released."""
+
+import re
 import sys
 import threading
 import time
@@ -31,7 +45,9 @@ import types
 
 import deck_lock
 
+from erplibre_streamdeck import alerts as alerts_mod
 from erplibre_streamdeck import dbus as dbus_mod
+from erplibre_streamdeck import paths
 from erplibre_streamdeck.context import Context
 from erplibre_streamdeck.plugin import Geometry, KeyFace
 from erplibre_streamdeck.ui import colors, render
@@ -43,6 +59,30 @@ RESULT_FLASH_SEC = 0.5
 # While the extension's D-Bus interface is missing, look for it again
 # this often: the service can start before GNOME Shell exports it.
 DBUS_RECHECK_SEC = 5.0
+# While it is present, look again this often: a hot reload or a
+# disabled extension removes it, and the home screen then shows NO EXT.
+DBUS_OK_RECHECK_SEC = 30.0
+# A failure that reads as the extension's D-Bus object missing waits
+# this long before it is recorded, and is dropped when the interface is
+# back by then.
+DBUS_GRACE_SEC = dbus_mod.GRACE_SEC
+# The object gone (GDBus answers UnknownMethod "Object does not exist"
+# for an unexported path), or the Shell slow to answer while it reloads
+# the extension. gdbus's own errors are English (C.UTF-8); the Shell's
+# are in its locale, so an UnknownMethod that quotes the extension's
+# object path or interface name reads as the object gone in any
+# language. UnknownMethod "No such method", which quotes only the
+# method, is not among them.
+DBUS_FAILURE = re.compile(
+    r"UnknownObject|UnknownInterface|ServiceUnknown|NoReply"
+    r"|No such interface|Object does not exist|Timeout was reached"
+    r"|Error connecting|extension not found"
+    rf"|UnknownMethod\b.*(?:{re.escape(dbus_mod.PATH)}"
+    rf"|{re.escape(dbus_mod.IFACE)})",
+    re.IGNORECASE,
+)
+# The history file of the alert book, under paths.state_dir().
+ALERTS_FILE = "alerts.json"
 # The home screen redraws this often: the mic and the session tiles
 # follow the system without a tick of their own.
 HOME_REFRESH_SEC = 2.0
@@ -68,11 +108,28 @@ class ErrorLog:
         self._last.pop((plugin_id, what), None)
 
 
+_DEFAULT = object()
+
+
 class Kernel:
-    def __init__(self, deck, plugins, settings=None, layout=None):
+    def __init__(
+        self, deck, plugins, settings=None, layout=None, alerts_path=_DEFAULT
+    ):
         """`layout`: the keymap.Entry list of the home screen, or None
-        for its automatic layout (see home)."""
+        for its automatic layout (see home). `alerts_path`: the alert
+        history file, paths.state_dir()/ALERTS_FILE by default, None to
+        keep it in memory."""
         from erplibre_streamdeck import home
+
+        if alerts_path is _DEFAULT:
+            alerts_path = paths.state_dir() / ALERTS_FILE
+        self.alerts = alerts_mod.AlertBook(alerts_path)
+        # (due, plugin id, reason, severity, detail) of the D-Bus
+        # failures in their grace delay, under _held_lock: the loop
+        # thread adds to it without the kernel lock when a poll's read
+        # raises.
+        self._held = []
+        self._held_lock = threading.Lock()
 
         self.deck = deck
         # Read-only deck settings (Context.setting); set before any
@@ -174,6 +231,79 @@ class Kernel:
                 file=sys.stderr,
                 flush=True,
             )
+            self.record_failure(
+                plugin_id, f"{what} failed: {exc!r}", "broken", trace
+            )
+
+    # -- alerts
+
+    def record_failure(self, plugin_id, reason, severity="degraded",
+                       detail="", grace=True):
+        """Record a failure of `plugin_id` as its problem plugin.<id>,
+        held FLASH_HOLD_SEC; a D-Bus failure waits its grace delay
+        first (settle_held), unless `grace` is False. Never raises: a
+        failure to record is only journaled. Safe without the kernel
+        lock."""
+        if grace and DBUS_FAILURE.search(reason or ""):
+            with self._held_lock:
+                self._held.append(
+                    (time.monotonic() + DBUS_GRACE_SEC, plugin_id, reason,
+                     severity, detail)
+                )
+            return
+        self._record(plugin_id, reason, severity, detail)
+
+    def _record(self, plugin_id, reason, severity, detail):
+        problem = alerts_mod.plugin_problem(plugin_id)
+        if problem is None:
+            return
+        try:
+            self.alerts.report(
+                problem, severity, reason, detail, group=problem,
+                source="deck", plugin=plugin_id,
+                hold=alerts_mod.FLASH_HOLD_SEC, each_message=True,
+            )
+        except Exception as exc:
+            print(
+                f"[erplibre-home] kernel: alert not recorded: {exc!r}",
+                file=sys.stderr,
+                flush=True,
+            )
+
+    def report(self, plugin_id, problem_id, severity, message="",
+               detail="", group=None, source="deck", title=""):
+        """A problem a plugin reports by id (Context.report); True when
+        the book changed. Raises ValueError on a bad id or severity."""
+        return self.alerts.report(
+            problem_id, severity, message, detail, group=group,
+            source=source, plugin=plugin_id, title=title,
+        )
+
+    def _due_held(self, now):
+        """The held failures whose grace delay has ended, taken out."""
+        with self._held_lock:
+            due = [h for h in self._held if h[0] <= now]
+            self._held = [h for h in self._held if h[0] > now]
+        return due
+
+    def settle_held(self, due, present, now):
+        """Record the held failures `due` unless the interface is
+        `present` again; `present` also updates dbus_ok. Under the
+        lock; True when the deck must redraw."""
+        changed = present != self.dbus_ok
+        self.dbus_ok = present
+        self._dbus_checked_at = now
+        for _, plugin_id, reason, severity, detail in due:
+            if present:
+                print(
+                    f"[erplibre-home] {plugin_id}: within the D-Bus "
+                    f"grace delay, not recorded: {reason}",
+                    file=sys.stderr,
+                    flush=True,
+                )
+                continue
+            self._record(plugin_id, reason, severity, detail)
+        return changed
 
     def paint(self, key, face):
         """Paint a KeyFace; raises what render.set_key raises on a bad
@@ -380,14 +510,17 @@ class Kernel:
     # -- loop
 
     def recheck_dbus(self, now):
-        """While the extension is missing, look for it again every
-        DBUS_RECHECK_SEC; True when it has just appeared, so the caller
-        redraws. Once found it is never checked again."""
-        if self.dbus_ok or now - self._dbus_checked_at < DBUS_RECHECK_SEC:
+        """Look for the extension again, every DBUS_RECHECK_SEC while it
+        is missing and every DBUS_OK_RECHECK_SEC while it is present;
+        True when it has just appeared or vanished, so the caller
+        redraws."""
+        period = DBUS_OK_RECHECK_SEC if self.dbus_ok else DBUS_RECHECK_SEC
+        if now - self._dbus_checked_at < period:
             return False
         self._dbus_checked_at = now
+        was = self.dbus_ok
         self.dbus_ok = self.dbus.available()
-        return self.dbus_ok
+        return self.dbus_ok != was
 
     def _due(self, name, period, now):
         if now - self._schedule.get(name, 0.0) >= period:
@@ -399,8 +532,9 @@ class Kernel:
         """One loop pass. Under the lock: a recorded flash ends the pass
         (rendered once expired); finished jobs are handed back, and a
         flash they record ends the pass too; the due polls are chosen.
-        Outside it: the D-Bus recheck (gdbus may take its 3 s timeout)
-        and the polls' read(). Under it again: their store(), then the
+        Outside it: the D-Bus recheck (gdbus may take its 3 s timeout),
+        the one that settles the held D-Bus failures, and the polls'
+        read(). Under it again: their store(), then the
         page's tick, or on the home screen the due home ticks, with at
         most one render for the polls and the home step together. A
         busy plugin's polls and ticks are skipped."""
@@ -413,13 +547,20 @@ class Kernel:
             if self.flash_result:
                 return
             due = self._due_polls(now)
+            held = self._due_held(now)
         if self.recheck_dbus(now):
             with self.lock:
                 self.render()
+        if held:
+            present = self.dbus.available()
+            with self.lock:
+                if self.settle_held(held, present, now) and self.running:
+                    self.render()
         reads = [
             (lp, i, poll, self.guard(lp.id, f"poll {i} read", poll.read))
             for lp, i, poll in due
         ]
+        self.alerts.flush()
         with self.lock:
             # A key press may have flashed, or a shutdown stopped the
             # kernel, while the lock was released.
@@ -504,3 +645,4 @@ class Kernel:
                 self.guard(
                     lp.id, "shutdown", lp.plugin.shutdown, self.ctx(lp.id)
                 )
+        self.alerts.flush(force=True)

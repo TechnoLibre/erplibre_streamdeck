@@ -1013,7 +1013,7 @@ class CachedRenderTest(unittest.TestCase):
         )
 
     def test_timer_page_and_tiles_read_the_cache(self):
-        h = self.start(P.full_world)
+        h = self.start(P.full_world, 8, 4)  # the timer tiles fit at 8x4
         h.loop(1)
         self.assert_render_runs_nothing(h, "idle")
         tiles = [f[1] for f in h.deck.rendering() if f and f[2] == "timer"]

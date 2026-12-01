@@ -274,6 +274,37 @@ def icon_gear(draw, w, h):
     )
 
 
+def icon_surveillance(draw, w, h):
+    """An eye: an almond outline around a filled pupil."""
+    stroke = max(2, int(w * 0.05))
+    draw.arc(
+        (w * 0.12, h * 0.28, w * 0.88, h * 0.92), 200, 340,
+        fill=colors.ICON_WHITE, width=stroke,
+    )
+    draw.arc(
+        (w * 0.12, h * 0.08, w * 0.88, h * 0.72), 20, 160,
+        fill=colors.ICON_WHITE, width=stroke,
+    )
+    r = min(w, h) * 0.12
+    cx, cy = w / 2, h / 2
+    draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=colors.ICON_WHITE)
+
+
+def icon_doctor(draw, w, h):
+    """A medical cross in a ring."""
+    cx, cy = w / 2, h / 2
+    r = min(w, h) * 0.36
+    draw.ellipse(
+        (cx - r, cy - r, cx + r, cy + r),
+        outline=colors.ICON_WHITE, width=max(2, int(w * 0.05)),
+    )
+    arm, half = r * 0.62, r * 0.2
+    draw.rectangle((cx - half, cy - arm, cx + half, cy + arm),
+                   fill=colors.ICON_WHITE)
+    draw.rectangle((cx - arm, cy - half, cx + arm, cy + half),
+                   fill=colors.ICON_WHITE)
+
+
 ICONS = {
     "mic_on": icon_mic,
     "mic_off": icon_mic_off,
@@ -288,4 +319,6 @@ ICONS = {
     "robot": icon_robot,
     "resources": icon_resources,
     "gear": icon_gear,
+    "surveillance": icon_surveillance,
+    "doctor": icon_doctor,
 }

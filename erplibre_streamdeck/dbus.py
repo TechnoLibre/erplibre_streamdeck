@@ -21,7 +21,12 @@ D-Bus error name and the names it quotes are the same everywhere
 (Reply.lacks).
 The Reply's stdout and stderr are stripped: gdbus ends its error with
 a newline, which a journal line quoting it would turn into an empty
-line. The callers read the reply the way their method answers."""
+line. The callers read the reply the way their method answers.
+
+shell_call() is the same client for GNOME Shell's own extension
+service, org.gnome.Shell.Extensions (InstallRemoteExtension,
+EnableExtension), which the doctor's repairs call: those methods are
+GNOME's, not the ERPLibre Home extension's contract."""
 
 import os
 import re
@@ -31,9 +36,15 @@ from dataclasses import dataclass
 DEST = "org.gnome.Shell"
 PATH = "/org/gnome/Shell/Extensions/ERPLibreHome"
 IFACE = "org.gnome.Shell.Extensions.ERPLibreHome"
+SHELL_EXTENSIONS_DEST = "org.gnome.Shell.Extensions"
+SHELL_EXTENSIONS_PATH = "/org/gnome/Shell/Extensions"
+SHELL_EXTENSIONS_IFACE = "org.gnome.Shell.Extensions"
 # The D-Bus error name of a missing method, interface or object; its
 # message is translated, the name is not.
 UNKNOWN_METHOD = "org.freedesktop.DBus.Error.UnknownMethod"
+# How long the extension's object may vanish while it hot reloads: a
+# failure of that kind is an alert only once it outlasts this delay.
+GRACE_SEC = 10.0
 # The subprocess outlives gdbus's own timeout by this much, so the
 # answer is gdbus's error rather than a killed process.
 SUBPROCESS_MARGIN_SEC = 5
@@ -110,6 +121,16 @@ class Reply:
 
 def call(method, *args, timeout=3):
     return _gdbus_call(DEST, PATH, IFACE, method, args, timeout)
+
+
+def shell_call(method, *args, timeout=3):
+    """call() on org.gnome.Shell.Extensions. InstallRemoteExtension
+    answers once the user has answered GNOME's consent dialog: give it a
+    timeout of minutes."""
+    return _gdbus_call(
+        SHELL_EXTENSIONS_DEST, SHELL_EXTENSIONS_PATH,
+        SHELL_EXTENSIONS_IFACE, method, args, timeout,
+    )
 
 
 def _gdbus_call(dest, path, iface, method, args, timeout):

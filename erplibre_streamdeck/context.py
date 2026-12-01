@@ -57,12 +57,46 @@ class Context:
             self._kernel.deck, key, color, text, icon, extra_draw
         )
 
-    def flash(self, ok, reason=None):
+    def flash(self, ok, reason=None, grace=True):
         """Record the OK/ERR flash on the last pressed key; a reason for
-        a failure goes to the journal. Does not render."""
+        a failure goes to the journal and to the alert book, as this
+        plugin's problem (Kernel.record_failure). `grace` False records
+        it at once even when it reads as the extension's object gone:
+        for a failure that is not the extension's D-Bus. Does not
+        render."""
         if not ok and reason:
             self.log(reason)
+            self._kernel.record_failure(
+                self.plugin_id, str(reason), grace=grace
+            )
         self._kernel.set_flash(ok)
+
+    def report(self, problem_id, severity="broken", message="", detail="",
+               group=None, title="", source="deck"):
+        """Open `problem_id` in the alert book, with severity "broken"
+        or "degraded", or resolve it with "ok"; True when the book
+        changed. A report repeating the open problem only refreshes it.
+        `group` names the Surveillance key that carries it (the
+        problem id itself by default); `source` is "deck" for what this
+        plugin saw, "probe" for what a probe found. Raises ValueError
+        on an id outside [a-z][a-z0-9_.-]{0,63} or another severity.
+        Does not render."""
+        return self._kernel.report(
+            self.plugin_id, problem_id, severity, message, detail,
+            group, source, title,
+        )
+
+    def alerts(self):
+        """The alert book as copies: {"open": {id: problem}, "history":
+        [entry], newest first, "probed": {group: time}, "revision"}
+        (alerts.AlertBook.snapshot)."""
+        return self._kernel.alerts.snapshot()
+
+    @property
+    def dbus_ok(self):
+        """The extension's D-Bus interface was present at the kernel's
+        last check."""
+        return self._kernel.dbus_ok
 
     def goto(self, page_id):
         self._kernel.goto(page_id)

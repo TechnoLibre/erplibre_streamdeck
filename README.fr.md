@@ -101,12 +101,16 @@ erplibre_streamdeck/
 ├── loader.py     # discovery of the plugins / découverte
 ├── plugin.py     # Plugin, Page, HomeButton, Fixture, TileProvider
 ├── context.py    # Context, the one object a plugin receives
+├── alerts.py     # alert book: open problems, history / alertes
+├── doctor_client.py  # ERPLibre's doctor, run by the deck / docteur
+├── probe_log.py  # the extension's log windows / fenêtres de journal
 ├── paths.py, settings.py, dbus.py
 ├── ui/           # rendering, colours, gauges, i18n / rendu,
 │                 # couleurs, jauges, i18n
 └── plugins/      # a11y, bluetooth, claude_sessions, dev_reload,
-                  # layouts, mpv_sessions, resources, sound, tiling,
-                  # timers, todo_terminals, translate
+                  # doctor, layouts, mpv_sessions, resources, sound,
+                  # surveillance, tiling, timers, todo_terminals,
+                  # translate
 ```
 
 
@@ -127,6 +131,15 @@ Le bouton d'accueil RESS ouvre les jauges du poste, et trace la part du processe
 JAUGE ouvre le style de jauge : une barre verticale remplie par le bas (par défaut), un anneau, ou une fine ligne le long du bord inférieur ; le choix est `resources_gauge` dans `~/.config/erplibre-home/settings.json`.
 
 Les métriques viennent de `script/todo/system_resources.py` d'ERPLibre, partagé avec TODO, lu toutes les 2 s tant que la page est affichée ; il ne lit que `/proc` et `/sys`. nvidia-smi (toutes les 4 s) et `nmcli networking connectivity` (toutes les 30 s) tournent dans un fil du plugin, eux aussi seulement pendant que la page est affichée, et seulement sur un poste qui les a. Seul, sans checkout ERPLibre, la page montre CPU, RAM, DISQ et RÉS en N/D, et le journal dit pourquoi une fois.
+
+
+### Surveillance et docteur
+
+Le deck tient un registre d'alertes : les problèmes ouverts et l'historique des alertes, les 200 plus récentes, gardé dans `$XDG_STATE_HOME/erplibre-home/alerts.json` d'un démarrage à l'autre. Deux sources le remplissent. Le docteur d'ERPLibre, `script/todo/erplibre_home_doctor.py --json`, que le deck lance avec `.venv.erplibre` dans un fil chaque minute, sonde les problèmes connus avant tout appui (l'extension, le tracker, le service du deck, les réglages, les outils dont les plugins ont besoin), avec des identifiants stables partagés avec TODO › ERPLibre Home › Diagnostic. Le deck consigne lui-même ce qui échoue pendant qu'il tourne : un clignotement ERR qui porte une raison, une exception d'un plugin, et les problèmes qu'un plugin signale par identifiant, comme le plugin des minuteurs avec la raison que l'extension donne pour le tracker (`tracker_absent`, `tracker_disabled`, `tracker_error`, `tracker_api_changed`). Un échec qui se lit comme l'objet D-Bus de l'extension absent est retenu 10 s et abandonné quand l'objet est revenu entre-temps : un rechargement à chaud de l'extension le retire quelques secondes. De même, le docteur n'ouvre un problème de l'interface D-Bus de l'extension que si une seconde sonde, 10 s plus tard, le trouve encore. Une méthode absente d'un objet présent est un écart de contrat, consigné aussitôt.
+
+SURV, une touche d'accueil permanente (aussi sur la dernière touche du deck sur chaque page d'accueil qui ne montre pas son bouton), est rouge tant qu'un problème cassé est ouvert, orange tant que seuls des problèmes dégradés le sont. Sa page a une touche par groupe de sondes (extension, tracker, service, réglages, outils, traducteur, hooks, puis chaque plugin qui a échoué) : éteinte quand rien n'est ouvert, rouge ou orange avec le nombre de problèmes ouverts sinon. Une touche de groupe ouvre, dans l'extension ERPLibre Home, le journal de ce groupe : ses problèmes ouverts avec les commandes qui les réparent, et ses alertes. HIST montre les alertes les plus récentes, leur âge et leur groupe, une par touche, et ouvre tout l'historique dans l'extension.
+
+La tuile DOCTEUR n'apparaît sur le tableau de bord de l'accueil que tant qu'un problème ouvert a une réparation que le deck sait lancer. Sa page liste les problèmes ouverts, en rouge ou en orange ; un problème ouvre une page de confirmation : ANNULER, le problème (son journal), et une touche par réparation, OK pour celles que le deck lance. Le tracker absent en propose deux : la fenêtre d'installation de GNOME pour le tracker seul (sans sudo), ou tout le lot d'extensions GNOME suggérées dans un terminal. Une réparation qui demande sudo passe toujours par un terminal (ptyxis, gnome-terminal, kgx, puis xterm) qui lance `--run-repair` du docteur : il montre la commande exacte et demande avant de la lancer ; le mot de passe se tape là, jamais par le deck, et rien ne passe par pkexec. Après une réparation, le docteur sonde de nouveau : un problème réglé disparaît, un qui demande une nouvelle session reste orange en RECONN.
 
 
 ### Disposition des touches d'accueil (`keymap.json`)
@@ -279,6 +292,11 @@ PLUGIN = Plugin(
     setup=_setup,
 )
 ```
+
+
+#### Signaler un problème
+
+`ctx.report(problem_id, severity="broken", message="", detail="", group=None)` ouvre un problème dans le registre d'alertes du deck, montré sur la page Surveillance ; `"degraded"` est la gravité moindre, et `"ok"` résout le problème. Un signalement qui répète le problème ouvert ne fait que le rafraîchir : un sondage peut signaler à chaque passage. L'identifiant suit `[a-z][a-z0-9_.-]{0,63}` : un de ceux du catalogue du docteur quand le problème est l'un des siens, pour que le docteur propose sa réparation. `ctx.flash(False, reason)` consigne aussi la raison comme alerte du plugin, pour 10 minutes ; `grace=False` saute le délai de grâce D-Bus de 10 s, pour un échec qui ne vient pas du D-Bus de l'extension. `ctx.alerts()` lit le registre. Ce sont des ajouts à `PLUGIN_API` 1 : un plugin qui les ignore marche comme avant.
 
 
 ## Traducteur

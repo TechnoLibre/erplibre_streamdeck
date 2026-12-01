@@ -66,3 +66,13 @@ GAUGE_WARN = (230, 140, 0)
 GAUGE_CRIT = (210, 30, 30)
 GAUGE_NA = (110, 110, 110)
 GAUGE_CHOSEN = (0, 70, 120)
+# Surveillance and doctor: the home button, and the faces of a probe or
+# a problem by its state. SURV_OK is a probe that found nothing, dim;
+# SURV_UNKNOWN one never probed.
+SURV_TITLE = (50, 70, 110)
+SURV_BROKEN = (190, 30, 30)
+SURV_DEGRADED = (215, 120, 0)
+SURV_OK = (25, 55, 40)
+SURV_UNKNOWN = (38, 38, 46)
+SURV_HISTORY = (60, 70, 130)
+REPAIR_MANUAL = (70, 70, 85)

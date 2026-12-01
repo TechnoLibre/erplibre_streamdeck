@@ -168,8 +168,13 @@ deck flashes ERR, and key 0 of the controller prints a line.
      history.
    - `$XDG_STATE_HOME/erplibre-home/` (`~/.local/state` when unset):
      `todo_terminals.json`, the TODO terminals the deck opened, and
-     `todo/`, their logs, both written by the deck; `claude/` and `mpv/`,
-     records the deck reads, as the extension's contract states.
+     `todo/`, their logs, both written by the deck; `alerts.json`, the
+     deck's alert history (format 1: `{"format": 1, "entries":
+     [<entry>]}`, the 200 newest, oldest first, an entry being `{"time",
+     "severity", "probe_id", "problem_id", "message", "detail",
+     "source", "plugin"}`), written by the deck only and replaced
+     atomically; `claude/` and `mpv/`, records the deck reads, as the
+     extension's contract states.
 8. **Python modules** ERPLibre imports, with the repository root on
    `sys.path`: `erplibre_streamdeck.keymap` (`FORMAT`, `MAX_MODELS`,
    `LABEL_MAX`, `PLUGIN_ID`, `FIXED_ACTIONS`, `Entry`, `load`,
@@ -180,7 +185,9 @@ deck flashes ERR, and key 0 of the controller prints a line.
    `erplibre_streamdeck.paths` import only the standard library. The deck
    calls the extension only through `erplibre_streamdeck/dbus.py`
    (`dbus.call("<Method>", …)` with a literal method name) and
-   `translator.py`, which ERPLibre's tests read to check those names.
+   `translator.py`, which ERPLibre's tests read to check those names;
+   GNOME Shell's own `org.gnome.Shell.Extensions` service, outside the
+   extension's contract, only through `dbus.shell_call`.
 
 ## What the deck relies on
 
@@ -212,12 +219,38 @@ deck flashes ERR, and key 0 of the controller prints a line.
      `internet_metric()` (None without nmcli), which the deck calls from
      a thread of its own. Without the file, or when it lacks one of these
      names, the Resources page shows its gauges as N/A and the rest of
-     the deck works.
+     the deck works;
+   - `script/todo/erplibre_home_doctor.py`, run with
+     `.venv.erplibre/bin/python` from the checkout: `--json` prints the
+     catalogue of problems (format `version` 1: `problems`, each with
+     `id` and `group` of the pattern `[a-z][a-z0-9_.-]{0,63}`,
+     `severity` `broken` or `degraded`, `source`, `title`, `detail`,
+     `probe_ok` true, false or null, and its `repairs`, each with `id`,
+     `kind`, `label`, `command`, `sudo`, and `uuid`, `method` or `argv`
+     by kind); `--repair-command <repair-id>` prints the exact command
+     of a terminal repair, exit 0, and exits 2 for any other; and
+     `--run-repair <repair-id>`, run inside a terminal the deck opens,
+     shows the command, asks before running it and exits 1 when
+     declined, 2 when the repair is not a terminal one. `--json` reads
+     the journal and calls gdbus and systemctl: the deck runs it every
+     minute in a thread, away from the kernel lock. The kinds the deck
+     runs are `dbus_install_extension`, `gnome_extension_enable`,
+     `extension_hot_exit`, `extension_reload`, `systemctl_user` (verbs
+     `start`, `restart`, `reset-failed`) and `terminal`; `manual` is
+     shown, never run. Without the file the Surveillance page shows
+     what the deck records itself, and the doctor tile never shows.
 2. **From the GNOME extension:** the D-Bus object `/org/gnome/Shell/
    Extensions/ERPLibreHome`, interface
    `org.gnome.Shell.Extensions.ERPLibreHome`, on `org.gnome.Shell`, and
    the methods of its contract's table. Without the extension a key that
-   needs it flashes ERR; the rest of the deck works.
+   needs it flashes ERR; the rest of the deck works. The Surveillance
+   and doctor pages open `ShowProbeLog` and `ShowAlertHistory` (the
+   extension's contract 1.6); with an older extension the log windows
+   do not open.
+3. **From GNOME Shell,** on `org.gnome.Shell.Extensions`, object
+   `/org/gnome/Shell/Extensions`: `InstallRemoteExtension(uuid)`, whose
+   consent dialog the user answers, and `EnableExtension(uuid)`, both
+   only on a repair the user confirmed on the deck.
 
 ## Changing this contract
 

@@ -363,6 +363,17 @@ class DbusTimeoutTest(unittest.TestCase):
         argv = run.call_args.args[0]
         self.assertEqual("3", argv[argv.index("--timeout") + 1])
 
+    def test_gdbus_waits_the_timeout_it_is_given(self):
+        # Without --timeout, gdbus ends at D-Bus's 25 s default a call
+        # that waits on a consent dialog.
+        done = subprocess.CompletedProcess([], 0, "('successful',)\n", "")
+        with mock.patch("subprocess.run", return_value=done) as run:
+            dbus.shell_call("InstallRemoteExtension", "x@example.org",
+                            timeout=600)
+        argv = run.call_args.args[0]
+        self.assertEqual("600", argv[argv.index("--timeout") + 1])
+        self.assertGreater(run.call_args.kwargs["timeout"], 600)
+
 
 if __name__ == "__main__":
     unittest.main()
