@@ -82,14 +82,33 @@ deck flashes ERR, and key 0 of the controller prints a line.
      `erplibre_streamdeck.ui.icons.ICONS`. The models are every deck with
      a screen the Stream Deck library knows, by USB product id in 4
      lowercase hex digits. What a plugin prints at import goes to stderr;
+   - `--preflight`: imports every module of the package and the plugins
+     the loader loads, as a start does, then exits 0; an import error
+     exits 1 with its traceback on stderr;
    - `-h`, `--help`: the usage, the settings file and the exit codes on
      stdout, exit 0;
-   - any other argument, or `--list-plugins` with `--catalog`: the usage
-     on stderr, exit 2.
+   - any other argument, or two of `--list-plugins`, `--catalog` and
+     `--preflight`: the usage on stderr, exit 2.
 
-   `--list-plugins`, `--catalog` and `--help` neither open a deck nor
+   `--list-plugins`, `--catalog`, `--preflight` and `--help` neither
+   open a deck nor
    take the deck lock; `--help` and a bad argument import neither the
    Stream Deck library nor Pillow.
+
+   **Reload.** Without an option, SIGHUP reloads the program: once every
+   watched file compiles and `--preflight` exits 0, the deck is reset
+   and closed as on SIGTERM and the process execs the same interpreter
+   and arguments, keeping its PID, then takes the deck lock again.
+   Broken code is journaled and the old code keeps running. A change of
+   one of its `.py` files does the same by itself, once the files have
+   held still for 1 s, unless `ERPLIBRE_STREAMDECK_HOT_RELOAD` is `0`,
+   `off`, `false` or `no`. While no deck is plugged in, the reload waits
+   for one. A process started by a reload whose start still fails does
+   not exit: it keeps its PID and the lock, journals the error with the
+   deck dark, and reloads on the next change or SIGHUP. SIGHUP is
+   ignored from the exec until the new process can answer it, and
+   `erplibre_home_deck.sh` starts the program with SIGHUP ignored. The
+   controller answers SIGHUP with a line on stderr and keeps running.
 3. **Controller command line,** `python erplibre_controller.py`: no
    option takes the deck lock as `controller` and drives every deck with
    a screen; `-h` and `--help` print the usage and exit 0, any other

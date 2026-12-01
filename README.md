@@ -89,7 +89,7 @@ python erplibre_streamdeck --help
 ```
 
 
-`--list-plugins` prints what the loader finds (one line per plugin: `active`, `off`, `replaced by user` or `refused` with its reason; `unreadable` for a plugin directory it cannot list) without opening the deck or taking its lock. `-h` and `--help` print the usage, the settings file and the exit codes (2: deck lock held or bad option, 3: no Stream Deck with a screen, 143: SIGTERM), then exit 0; any other argument prints the usage on stderr and exits 2. Neither takes the lock nor needs the Stream Deck library. `--catalog` prints, as JSON, what a `keymap.json` layout may name (see below); it reads the deck models from the Stream Deck library without opening any deck, and takes no lock. Layout of the package:
+`--list-plugins` prints what the loader finds (one line per plugin: `active`, `off`, `replaced by user` or `refused` with its reason; `unreadable` for a plugin directory it cannot list) without opening the deck or taking its lock. `-h` and `--help` print the usage, the settings file and the exit codes (2: deck lock held or bad option, 3: no Stream Deck with a screen, 143: SIGTERM), then exit 0; any other argument prints the usage on stderr and exits 2. Neither takes the lock nor needs the Stream Deck library. `--catalog` prints, as JSON, what a `keymap.json` layout may name (see below); it reads the deck models from the Stream Deck library without opening any deck, and takes no lock. `--preflight` imports every module and plugin a start imports, without the lock or a deck, and exits 0 when all import: the check a hot reload runs. Layout of the package:
 
 
 ```
@@ -103,6 +103,7 @@ erplibre_streamdeck/
 ├── plugin.py     # Plugin, Page, HomeButton, Fixture, TileProvider
 ├── context.py    # Context, the one object a plugin receives
 ├── alerts.py     # alert book: open problems, history / alertes
+├── hot_reload.py # source watcher, SIGHUP, exec / rechargement à chaud
 ├── doctor_client.py  # ERPLibre's doctor, run by the deck / docteur
 ├── probe_log.py  # the extension's log windows / fenêtres de journal
 ├── paths.py, settings.py, dbus.py
@@ -113,6 +114,19 @@ erplibre_streamdeck/
                   # surveillance, tiling, timers, todo_terminals,
                   # translate, workspaces
 ```
+
+
+### Hot reload
+
+The deck program reloads its own code: when a `.py` file of `erplibre_streamdeck/` (plugins and `ui/` included), of the user plugin directory, or a module it imported from the repository root such as `deck_lock.py` or from the ERPLibre checkout's `script/` such as `script/todo/system_resources.py` changes, it waits until the files have held still for 1 s, compiles the changed files in memory and imports the program once more with `--preflight` (every module and plugin a start imports). When both pass, it shuts the plugins down, resets the deck as on a stop, and replaces itself with the same command (`os.execv`): same PID, so systemd sees neither a stop nor a start, and the deck shows its home screen again. When either fails, the journal says why, once, and the old code keeps running until the next change. If the new code still fails while starting, the process does not exit: it journals the error, leaves the deck dark and reloads as soon as a fixed file has settled. `__pycache__`, files starting with `.` and other suffixes are ignored; data files such as `settings.json` and `keymap.json` are not watched.
+
+SIGHUP does the same after checking every watched file, so the service reloads with:
+
+```bash
+systemctl --user reload erplibre-home-streamdeck.service
+```
+
+`ERPLIBRE_STREAMDECK_HOT_RELOAD=0` (or `off`, `false`, `no`) in the program's environment turns the file watcher off; SIGHUP still reloads. While no deck is plugged in, a reload waits for the deck to come back. The controller has no hot reload: it answers SIGHUP with a line on stderr and keeps running.
 
 
 ### Turning plugins off

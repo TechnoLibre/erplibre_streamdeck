@@ -8,6 +8,19 @@ version that matters to ERPLibre and the GNOME extension is the one of
 ## [Unreleased]
 
 ### Added
+- Hot reload of the deck program, module `hot_reload`: when a `.py`
+  file of the package, of the user plugin directory or an imported
+  module of the repository root or of the ERPLibre checkout's
+  `script/` changes and the files have held still for 1 s, the changed
+  files are compiled in memory and the program imported once with
+  `--preflight` (every module and plugin a start imports); if both
+  pass, the deck is reset as on a stop and the process execs its new
+  code under the same PID. Broken code is journaled once and the old
+  code keeps running; a reloaded process whose start still fails waits
+  for a fix with the deck dark instead of exiting. SIGHUP does the same
+  (`systemctl --user reload`) and is ignored across the exec;
+  `ERPLIBRE_STREAMDECK_HOT_RELOAD=0` turns the file watcher off. The
+  controller now survives a SIGHUP; contract 1.3.
 - The Workspaces button and page, plugin `workspaces`: the home button
   shows the active GNOME workspace's top-bar label, row or column
   prefix included, on its colour, read every second from the

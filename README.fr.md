@@ -88,7 +88,7 @@ python erplibre_streamdeck --help
 ```
 
 
-`--list-plugins` affiche ce que le chargeur trouve (une ligne par plugin : `active`, `off`, `replaced by user` ou `refused` avec sa raison ; `unreadable` pour un répertoire de plugins illisible) sans ouvrir le deck ni prendre son verrou. `-h` et `--help` affichent l'usage, le fichier de réglages et les codes de sortie (2 : verrou du deck tenu ou option invalide, 3 : aucun Stream Deck à écran, 143 : SIGTERM), puis sortent en 0 ; tout autre argument affiche l'usage sur la sortie d'erreur et sort en 2. Ni l'un ni l'autre ne prend le verrou ni n'a besoin de la bibliothèque Stream Deck. `--catalog` affiche en JSON ce qu'une disposition de `keymap.json` peut nommer (voir plus bas) ; il lit les modèles de deck dans la bibliothèque Stream Deck sans ouvrir aucun deck, et ne prend pas de verrou. Disposition du paquet :
+`--list-plugins` affiche ce que le chargeur trouve (une ligne par plugin : `active`, `off`, `replaced by user` ou `refused` avec sa raison ; `unreadable` pour un répertoire de plugins illisible) sans ouvrir le deck ni prendre son verrou. `-h` et `--help` affichent l'usage, le fichier de réglages et les codes de sortie (2 : verrou du deck tenu ou option invalide, 3 : aucun Stream Deck à écran, 143 : SIGTERM), puis sortent en 0 ; tout autre argument affiche l'usage sur la sortie d'erreur et sort en 2. Ni l'un ni l'autre ne prend le verrou ni n'a besoin de la bibliothèque Stream Deck. `--catalog` affiche en JSON ce qu'une disposition de `keymap.json` peut nommer (voir plus bas) ; il lit les modèles de deck dans la bibliothèque Stream Deck sans ouvrir aucun deck, et ne prend pas de verrou. `--preflight` importe tous les modules et plugins qu'un démarrage importe, sans verrou ni deck, et sort en 0 quand tous s'importent : la vérification que fait un rechargement à chaud. Disposition du paquet :
 
 
 ```
@@ -102,6 +102,7 @@ erplibre_streamdeck/
 ├── plugin.py     # Plugin, Page, HomeButton, Fixture, TileProvider
 ├── context.py    # Context, the one object a plugin receives
 ├── alerts.py     # alert book: open problems, history / alertes
+├── hot_reload.py # source watcher, SIGHUP, exec / rechargement à chaud
 ├── doctor_client.py  # ERPLibre's doctor, run by the deck / docteur
 ├── probe_log.py  # the extension's log windows / fenêtres de journal
 ├── paths.py, settings.py, dbus.py
@@ -112,6 +113,19 @@ erplibre_streamdeck/
                   # surveillance, tiling, timers, todo_terminals,
                   # translate, workspaces
 ```
+
+
+### Rechargement à chaud
+
+Le programme du deck recharge son propre code : quand un fichier `.py` de `erplibre_streamdeck/` (plugins et `ui/` compris), du répertoire de plugins de l'utilisateur, ou un module qu'il a importé de la racine du dépôt comme `deck_lock.py` ou du `script/` du dépôt ERPLibre comme `script/todo/system_resources.py` change, il attend que les fichiers soient restés immobiles 1 s, compile en mémoire les fichiers changés et importe une fois de plus le programme avec `--preflight` (tous les modules et plugins qu'un démarrage importe). Quand les deux passent, il arrête les plugins, remet le deck à zéro comme à un arrêt, et se remplace par la même commande (`os.execv`) : même PID, si bien que systemd ne voit ni arrêt ni démarrage, et le deck revient à son écran d'accueil. Quand l'une échoue, le journal dit pourquoi, une fois, et l'ancien code continue jusqu'à la modification suivante. Si le nouveau code échoue encore au démarrage, le processus ne sort pas : il journalise l'erreur, laisse le deck éteint et recharge dès qu'un fichier corrigé s'est stabilisé. `__pycache__`, les fichiers qui commencent par `.` et les autres suffixes sont ignorés ; les fichiers de données comme `settings.json` et `keymap.json` ne sont pas surveillés.
+
+SIGHUP fait de même après avoir vérifié tous les fichiers surveillés, si bien que le service se recharge par :
+
+```bash
+systemctl --user reload erplibre-home-streamdeck.service
+```
+
+`ERPLIBRE_STREAMDECK_HOT_RELOAD=0` (ou `off`, `false`, `no`) dans l'environnement du programme coupe la surveillance des fichiers ; SIGHUP recharge toujours. Tant qu'aucun deck n'est branché, un rechargement attend le retour du deck. Le contrôleur n'a pas de rechargement à chaud : il répond à SIGHUP par une ligne sur la sortie d'erreur et continue.
 
 
 ### Couper des plugins
