@@ -247,6 +247,8 @@ def _actions(h):
     ):
         answer(f"gdbus {method}", TRUE)
     answer("gdbus AddTrackerTimer", S.gvariant_string("t4"))
+    answer("gdbus AddTrackerTimerWithReason", S.gvariant_string(
+        json.dumps({"ok": True, "reason": "", "id": "t4"})))
     answer("gdbus HotReload", S.gvariant_string("reloaded"))
     answer("gdbus ApplyLayout", "(2,)\n")
     answer("gdbus ShowProbeLog", TRUE)
@@ -268,6 +270,7 @@ def empty_world(h):
     answer = h.proc.answer
     answer("gdbus introspect", INTROSPECT_OK)
     answer("gdbus ListTrackerTimers", S.gvariant_string("[]"))
+    answer("gdbus TrackerStatus", tracker_status([]))
     answer("gdbus ListWindows", S.gvariant_string("[]"))
     answer("wpctl get-volume", returncode=1)
     answer("wpctl status", returncode=1)
@@ -285,6 +288,7 @@ def full_world(h):
     empty_world(h)
     answer = h.proc.answer
     answer("gdbus ListTrackerTimers", S.gvariant_string(json.dumps(TIMERS)))
+    answer("gdbus TrackerStatus", tracker_status(TIMERS))
     answer("gdbus ListWindows", S.gvariant_string(json.dumps(WINDOWS)))
     answer("wpctl get-volume @DEFAULT_AUDIO_SINK@", "Volume: 0.40\n")
     answer("wpctl get-volume @DEFAULT_AUDIO_SOURCE@",

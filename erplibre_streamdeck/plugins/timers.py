@@ -9,7 +9,19 @@ home dashboard and the TIMER page both draw from it. A poll reads it
 every 2 s, away from the lock, while either shows; it writes a failed
 read once, not on every pass, while the extension stays absent. Every
 job (toggle, NEW, RFSH, export, reset) reads it again after its
-action, and its result stores that read."""
+action, and its result stores that read.
+
+The read is TrackerStatus, which also says why the tracker does not
+answer: `state().reason` is "" when it answers, one of the extension's
+reasons (TRACKER_REASONS, or another the reader takes as a failure)
+when it does not, None when the deck cannot tell. A reason is reported
+to the alert book as the problem of that id, in the group "tracker",
+and the page shows it in place of NO TIMERS; a read that answers
+resolves those problems. NEW calls AddTrackerTimerWithReason and
+reports its reason the same way. An extension without these methods
+(older than its contract 1.6) is read through ListTrackerTimers and
+AddTrackerTimer, without a reason, and TrackerStatus is asked again
+LEGACY_RETRY_SEC later."""
 
 import csv
 import json
@@ -17,7 +29,9 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 
+from erplibre_streamdeck import alerts
 from erplibre_streamdeck import dbus as dbus_mod
 from erplibre_streamdeck.plugin import (
     PLUGIN_API, HomeButton, KeyFace, Page, Plugin, Poll, RepeatLog,
@@ -28,10 +42,29 @@ from erplibre_streamdeck.ui import colors
 LIST = "timer_list"
 CONFIRM = "timer_reset_confirm"
 REFRESH_SEC = 2.0
+GROUP = "tracker"
+# The reasons the extension's TrackerStatus and AddTrackerTimerWithReason
+# give, which are also problem ids of ERPLibre's doctor catalogue.
+TRACKER_REASONS = (
+    "tracker_absent", "tracker_disabled", "tracker_error",
+    "tracker_api_changed",
+)
+# What key 1 of the page shows, without timers, for each reason.
+REASON_LABELS = {
+    "tracker_absent": "NO\nTRACKER",
+    "tracker_disabled": "TRACKER\nOFF",
+    "tracker_error": "TRACKER\nERROR",
+    "tracker_api_changed": "TRACKER\nAPI?",
+}
+# After TrackerStatus failed and ListTrackerTimers answered (an older
+# extension), the reads use the old method this long.
+LEGACY_RETRY_SEC = 60.0
+_LEGACY = {"until": float("-inf")}
 
 
 def _list_timers(dbus, log):
-    """The tracker's timers as a list of dicts; [] when unavailable."""
+    """The tracker's timers as a list of dicts; [] when unavailable.
+    Through ListTrackerTimers, the method older extensions offer."""
     r = dbus.call("ListTrackerTimers")
     if not r.ok:
         log(f"Timer list dbus: {r.stderr}")
@@ -46,6 +79,53 @@ def _list_timers(dbus, log):
         return []
 
 
+def _reason(data):
+    """The failure reason of a TrackerStatus or AddTrackerTimerWithReason
+    answer: one that does not read as an id is a tracker_error."""
+    reason = data.get("reason")
+    return reason if alerts.valid_id(reason) else "tracker_error"
+
+
+def _status(dbus, log):
+    """{"timers": [...], "reason": "" | <reason> | None}: TrackerStatus,
+    or ListTrackerTimers (reason None) when it fails."""
+    if time.monotonic() >= _LEGACY["until"]:
+        r = dbus.call("TrackerStatus")
+        data = None
+        if r.ok:
+            try:
+                data = json.loads(r.string or "")
+            except ValueError:
+                data = None
+        if isinstance(data, dict):
+            if data.get("ok"):
+                timers = data.get("timers")
+                return {
+                    "timers": timers if isinstance(timers, list) else [],
+                    "reason": "",
+                }
+            return {"timers": [], "reason": _reason(data)}
+        if r.ok:
+            log(f"TrackerStatus answer unreadable: {r.stdout}")
+        else:
+            log(f"TrackerStatus dbus: {r.stderr}")
+    old = dbus.call("ListTrackerTimers")
+    if old.ok and time.monotonic() >= _LEGACY["until"]:
+        _LEGACY["until"] = time.monotonic() + LEGACY_RETRY_SEC
+    timers = []
+    if not old.ok:
+        log(f"Timer list dbus: {old.stderr}")
+    elif old.string:
+        try:
+            timers = json.loads(old.string)
+        except ValueError as e:
+            log(f"Timer list error: {e}")
+    return {
+        "timers": timers if isinstance(timers, list) else [],
+        "reason": None,
+    }
+
+
 def _log(msg):
     """Context.log's line, for the poll's read, which has no Context."""
     print(f"[erplibre-home] timers: {msg}", file=sys.stderr, flush=True)
@@ -58,7 +138,7 @@ def _read():
     """The poll's read: the timers, without Context or lock. Its
     failure is written once while it repeats (see RepeatLog)."""
     with _POLL_LOG.watch() as log:
-        return _list_timers(dbus_mod, log)
+        return _status(dbus_mod, log)
 
 
 # The three tracker actions run as jobs, outside the lock: they use
@@ -73,12 +153,32 @@ def _toggle_timer(dbus, log, timer_id):
 
 
 def _add_timer(dbus, log):
-    """Id answered by AddTrackerTimer, '' on failure."""
+    """(id, reason, error) of NEW: the id of the new timer, '' on
+    failure; the extension's reason, None when it gave none; the D-Bus
+    error text. AddTrackerTimerWithReason, or AddTrackerTimer when the
+    extension lacks it (Reply.lacks, an older extension): neither call
+    is idempotent, so any other failure, which may come after the Shell
+    added the timer, is not retried."""
+    r = dbus.call("AddTrackerTimerWithReason")
+    if r.ok:
+        try:
+            data = json.loads(r.string or "")
+        except ValueError:
+            data = None
+        if isinstance(data, dict):
+            if data.get("ok") and data.get("id"):
+                return str(data["id"]), "", ""
+            return "", _reason(data), ""
+        log(f"Timer add: unreadable answer {r.stdout}")
+        return "", None, f"unreadable answer {r.stdout}"
+    if not r.lacks("AddTrackerTimerWithReason"):
+        log(f"Timer add dbus: {r.stderr}")
+        return "", None, r.stderr
     r = dbus.call("AddTrackerTimer")
     if not r.ok:
         log(f"Timer add dbus: {r.stderr}")
-        return ""
-    return r.string or ""
+        return "", None, r.stderr
+    return r.string or "", None, ""
 
 
 def _reset_all_timers(dbus, log):
@@ -145,12 +245,12 @@ def _export_timers_csv(path, rows):
 def _export(dbus, log):
     """The list read, the save dialog, then the CSV write: one job,
     outside the lock. (None when the dialog is cancelled, else whether
-    the write succeeded; the timers read)."""
-    timers = _list_timers(dbus, log)
+    the write succeeded; the status read)."""
+    status = _status(dbus, log)
     path = _ask_save_path()
     if not path:
-        return None, timers
-    return _export_timers_csv(path, _csv_rows(timers)), timers
+        return None, status
+    return _export_timers_csv(path, _csv_rows(status["timers"])), status
 
 
 def _label_for_timer(timer):
@@ -168,6 +268,8 @@ def _label_for_timer(timer):
 def _setup(ctx):
     st = ctx.state()
     st.timers = []
+    st.reason = None
+    _LEGACY["until"] = float("-inf")
     st.key_map = {}
     st.hidden = set()
 
@@ -182,12 +284,28 @@ def _list_keys(geo):
     }
 
 
-def _store(ctx, timers):
-    """Keep the timers in the state and map them onto the slots; True
-    when the list changed."""
+def _report_reason(ctx, reason, what):
+    """Report `reason` (open) and resolve the other tracker reasons;
+    "" resolves them all, None reports nothing."""
+    if reason is None:
+        return
+    for other in TRACKER_REASONS:
+        if other != reason:
+            ctx.report(other, "ok")
+    if reason:
+        ctx.report(reason, "broken", f"{what}: {reason}", group=GROUP)
+
+
+def _store(ctx, status):
+    """Keep a status read (_status) in the state, report its reason,
+    and map the timers onto the slots; True when the list or the reason
+    changed."""
     st = ctx.state()
-    changed = st.timers != timers
+    timers, reason = status["timers"], status["reason"]
+    _report_reason(ctx, reason, "TrackerStatus")
+    changed = st.timers != timers or st.reason != reason
     st.timers = timers
+    st.reason = reason
     st.key_map = {}
     slots = _list_keys(ctx.geo)["slots"]
     for idx, timer in enumerate(st.timers):
@@ -203,7 +321,7 @@ def _then_read(action, dbus, log):
     left. Runs outside the lock: only its arguments."""
 
     def work():
-        return action(), _list_timers(dbus, log)
+        return action(), _status(dbus, log)
 
     return work
 
@@ -244,7 +362,12 @@ def _render_list(ctx):
         timer_id = st.key_map.get(key)
         if not timer_id:
             # Empty slot: the hint shows only when no timer exists.
-            if not st.timers and key == 1:
+            if not st.timers and key == 1 and st.reason:
+                ctx.set_key(
+                    key, colors.SURV_BROKEN,
+                    ctx.t(REASON_LABELS.get(st.reason, "TRACKER\nERROR")),
+                )
+            elif not st.timers and key == 1:
                 ctx.set_key(key, colors.EMPTY, ctx.t("NO\nTIMERS"))
             else:
                 ctx.set_key(key, colors.EMPTY, "")
@@ -268,8 +391,8 @@ def _stored(ctx, result, error):
     job raised."""
     if error is not None:
         return None
-    ok, timers = result
-    _store(ctx, timers)
+    ok, status = result
+    _store(ctx, status)
     return ok
 
 
@@ -286,10 +409,33 @@ def _render_or_flash(reason):
     return then
 
 
-def _refreshed(ctx, timers, error):
-    """then() of RFSH: the list read goes into the cache; renders."""
+def _refreshed(ctx, status, error):
+    """then() of RFSH: the status read goes into the cache; renders."""
     if error is None:
-        _store(ctx, timers)
+        _store(ctx, status)
+    ctx.render()
+
+
+def _added(ctx, result, error):
+    """then() of NEW: the status read after it goes into the cache. A
+    failure with a reason reports that problem and flashes ERR; one
+    without, from an older extension or D-Bus, flashes ERR with its
+    reason, an alert of this plugin. Renders."""
+    outcome = _stored(ctx, result, error)
+    if error is not None:
+        ctx.flash(False, f"AddTrackerTimer failed: {error!r}")
+    elif not outcome[0]:
+        _, reason, failure = outcome
+        if reason:
+            _report_reason(ctx, reason, "Timer NEW")
+            ctx.log(f"AddTrackerTimerWithReason: {reason}")
+            ctx.flash(False)
+        else:
+            ctx.flash(
+                False,
+                "AddTrackerTimer returned no id"
+                + (f": {failure}" if failure else ""),
+            )
     ctx.render()
 
 
@@ -312,12 +458,12 @@ def _handle_list(ctx, key):
         return
     dbus, log = ctx.dbus, ctx.log
     if key == k["refresh"]:
-        ctx.run_blocking(lambda: _list_timers(dbus, log), _refreshed)
+        ctx.run_blocking(lambda: _status(dbus, log), _refreshed)
         return
     if key == k["new"]:
         ctx.run_blocking(
             _then_read(lambda: _add_timer(dbus, log), dbus, log),
-            _render_or_flash("AddTrackerTimer returned no id"),
+            _added,
         )
         return
     if key == k["export"]:

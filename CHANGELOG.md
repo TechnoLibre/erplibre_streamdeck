@@ -61,6 +61,11 @@ version that matters to ERPLibre and the GNOME extension is the one of
   interpreter of the tests that run the real Stream Deck library.
 
 ### Changed
+- The timers read `TrackerStatus` and add with
+  `AddTrackerTimerWithReason` (extension contract 1.6): a tracker that
+  does not answer shows its reason on the TIMER page in place of NO
+  TIMERS, and is reported as that problem; an older extension is read
+  as before.
 - The translator reports a missing speech-to-text backend or recorder
   as the problem `translator_deps`, and resolves it once a recording
   starts; REC looks for a backend again when it had none.
@@ -86,6 +91,8 @@ version that matters to ERPLibre and the GNOME extension is the one of
   of `InstallRemoteExtension` is no longer cut at D-Bus's 25 s default.
   gdbus runs under `LC_ALL=C.UTF-8`, so its errors read the same under
   any locale.
+- NEW adds one timer: `AddTrackerTimer` is tried only when the
+  extension lacks `AddTrackerTimerWithReason`, not after a timeout.
 - On their own, `translator_doctor.py`, `translator_test.py` and
   `translator_stream.py` name the manual steps of `TRANSLATOR.md`, or
   the whisper.cpp model download, instead of ERPLibre's make targets;

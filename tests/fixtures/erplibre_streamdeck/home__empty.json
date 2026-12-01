@@ -45,8 +45,8 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
     ],
     "files": {},
@@ -139,8 +139,8 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
     ],
     "files": {},
@@ -278,8 +278,8 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
     ],
     "files": {},
@@ -537,8 +537,8 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
     ],
     "files": {},

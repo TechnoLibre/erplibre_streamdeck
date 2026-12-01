@@ -45,8 +45,8 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
     ],
     "files": {},
@@ -78,7 +78,7 @@
       null
      ],
      [
-      "32466e",
+      "be1e1e",
       "SURV",
       "surveillance"
      ]
@@ -118,7 +118,7 @@
       null
      ],
      [
-      "32466e",
+      "be1e1e",
       "SURV",
       "surveillance"
      ]
@@ -203,7 +203,7 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ShowProbeLog tracker '{\"title\": \"Surveillance: tracker\", \"state\": \"broken\", \"summary\": \"Open problems: Tracker absent\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent\", \"detail\": \"Tracker absent: demo detail\\n\\nRepairs:\\n- Install the tracker extension\\n  gdbus call InstallRemoteExtension demo-tracker@example.org\\n- Install the suggested extensions\\n  sudo -v && echo demo\"}, {\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent: demo detail\", \"detail\": \"Tracker absent: demo detail\"}]}'"
+     "gdbus ShowProbeLog tracker '{\"title\": \"Surveillance: tracker\", \"state\": \"broken\", \"summary\": \"Open problems: Tracker absent\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent\", \"detail\": \"Tracker absent: demo detail\\n\\nRepairs:\\n- Install the tracker extension\\n  gdbus call InstallRemoteExtension demo-tracker@example.org\\n- Install the suggested extensions\\n  sudo -v && echo demo\"}, {\"time\": 1800000000.0, \"severity\": \"broken\", \"message\": \"TrackerStatus: tracker_absent\", \"detail\": \"\"}]}'"
     ],
     "files": {},
     "page": "surveillance",
@@ -322,7 +322,7 @@
     "do": "threads",
     "effects": [
      "<REPO>/.venv.erplibre/bin/python <REPO>/script/todo/erplibre_home_doctor.py --json",
-     "gdbus ShowAlertHistory '{\"title\": \"Alert history\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"degraded\", \"message\": \"Demo toggle failed\", \"detail\": \"\", \"probe_id\": \"plugin.timers\", \"probe_title\": \"Surveillance: plugin.timers\"}, {\"time\": 1800000000.3, \"severity\": \"degraded\", \"message\": \"Service other checkout: demo detail\", \"detail\": \"Service other checkout: demo detail\", \"probe_id\": \"service\", \"probe_title\": \"Surveillance: service\"}, {\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent: demo detail\", \"detail\": \"Tracker absent: demo detail\", \"probe_id\": \"tracker\", \"probe_title\": \"Surveillance: tracker\"}]}'"
+     "gdbus ShowAlertHistory '{\"title\": \"Alert history\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"degraded\", \"message\": \"Demo toggle failed\", \"detail\": \"\", \"probe_id\": \"plugin.timers\", \"probe_title\": \"Surveillance: plugin.timers\"}, {\"time\": 1800000000.3, \"severity\": \"degraded\", \"message\": \"Service other checkout: demo detail\", \"detail\": \"Service other checkout: demo detail\", \"probe_id\": \"service\", \"probe_title\": \"Surveillance: service\"}, {\"time\": 1800000000.0, \"severity\": \"broken\", \"message\": \"TrackerStatus: tracker_absent\", \"detail\": \"\", \"probe_id\": \"tracker\", \"probe_title\": \"Surveillance: tracker\"}]}'"
     ],
     "files": {},
     "page": "surveillance_history",
@@ -644,8 +644,8 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
     ],
     "files": {},
@@ -687,7 +687,7 @@
       null
      ],
      [
-      "32466e",
+      "be1e1e",
       "SURV",
       "surveillance"
      ]
@@ -737,7 +737,7 @@
       null
      ],
      [
-      "32466e",
+      "be1e1e",
       "SURV",
       "surveillance"
      ]
@@ -842,7 +842,7 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ShowProbeLog tracker '{\"title\": \"Surveillance: tracker\", \"state\": \"broken\", \"summary\": \"Open problems: Tracker absent\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent\", \"detail\": \"Tracker absent: demo detail\\n\\nRepairs:\\n- Install the tracker extension\\n  gdbus call InstallRemoteExtension demo-tracker@example.org\\n- Install the suggested extensions\\n  sudo -v && echo demo\"}, {\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent: demo detail\", \"detail\": \"Tracker absent: demo detail\"}]}'"
+     "gdbus ShowProbeLog tracker '{\"title\": \"Surveillance: tracker\", \"state\": \"broken\", \"summary\": \"Open problems: Tracker absent\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent\", \"detail\": \"Tracker absent: demo detail\\n\\nRepairs:\\n- Install the tracker extension\\n  gdbus call InstallRemoteExtension demo-tracker@example.org\\n- Install the suggested extensions\\n  sudo -v && echo demo\"}, {\"time\": 1800000000.0, \"severity\": \"broken\", \"message\": \"TrackerStatus: tracker_absent\", \"detail\": \"\"}]}'"
     ],
     "files": {},
     "page": "surveillance",
@@ -991,7 +991,7 @@
     "do": "threads",
     "effects": [
      "<REPO>/.venv.erplibre/bin/python <REPO>/script/todo/erplibre_home_doctor.py --json",
-     "gdbus ShowAlertHistory '{\"title\": \"Alert history\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"degraded\", \"message\": \"Demo toggle failed\", \"detail\": \"\", \"probe_id\": \"plugin.timers\", \"probe_title\": \"Surveillance: plugin.timers\"}, {\"time\": 1800000000.3, \"severity\": \"degraded\", \"message\": \"Service other checkout: demo detail\", \"detail\": \"Service other checkout: demo detail\", \"probe_id\": \"service\", \"probe_title\": \"Surveillance: service\"}, {\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent: demo detail\", \"detail\": \"Tracker absent: demo detail\", \"probe_id\": \"tracker\", \"probe_title\": \"Surveillance: tracker\"}]}'"
+     "gdbus ShowAlertHistory '{\"title\": \"Alert history\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"degraded\", \"message\": \"Demo toggle failed\", \"detail\": \"\", \"probe_id\": \"plugin.timers\", \"probe_title\": \"Surveillance: plugin.timers\"}, {\"time\": 1800000000.3, \"severity\": \"degraded\", \"message\": \"Service other checkout: demo detail\", \"detail\": \"Service other checkout: demo detail\", \"probe_id\": \"service\", \"probe_title\": \"Surveillance: service\"}, {\"time\": 1800000000.0, \"severity\": \"broken\", \"message\": \"TrackerStatus: tracker_absent\", \"detail\": \"\", \"probe_id\": \"tracker\", \"probe_title\": \"Surveillance: tracker\"}]}'"
     ],
     "files": {},
     "page": "surveillance_history",
@@ -1418,8 +1418,8 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
     ],
     "files": {},
@@ -1496,7 +1496,7 @@
       null
      ],
      [
-      "32466e",
+      "be1e1e",
       "SURV",
       "surveillance"
      ]
@@ -1581,7 +1581,7 @@
       null
      ],
      [
-      "32466e",
+      "be1e1e",
       "SURV",
       "surveillance"
      ]
@@ -1756,7 +1756,7 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ShowProbeLog tracker '{\"title\": \"Surveillance: tracker\", \"state\": \"broken\", \"summary\": \"Open problems: Tracker absent\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent\", \"detail\": \"Tracker absent: demo detail\\n\\nRepairs:\\n- Install the tracker extension\\n  gdbus call InstallRemoteExtension demo-tracker@example.org\\n- Install the suggested extensions\\n  sudo -v && echo demo\"}, {\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent: demo detail\", \"detail\": \"Tracker absent: demo detail\"}]}'"
+     "gdbus ShowProbeLog tracker '{\"title\": \"Surveillance: tracker\", \"state\": \"broken\", \"summary\": \"Open problems: Tracker absent\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent\", \"detail\": \"Tracker absent: demo detail\\n\\nRepairs:\\n- Install the tracker extension\\n  gdbus call InstallRemoteExtension demo-tracker@example.org\\n- Install the suggested extensions\\n  sudo -v && echo demo\"}, {\"time\": 1800000000.0, \"severity\": \"broken\", \"message\": \"TrackerStatus: tracker_absent\", \"detail\": \"\"}]}'"
     ],
     "files": {},
     "page": "surveillance",
@@ -2010,7 +2010,7 @@
     "do": "threads",
     "effects": [
      "<REPO>/.venv.erplibre/bin/python <REPO>/script/todo/erplibre_home_doctor.py --json",
-     "gdbus ShowAlertHistory '{\"title\": \"Alert history\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"degraded\", \"message\": \"Demo toggle failed\", \"detail\": \"\", \"probe_id\": \"plugin.timers\", \"probe_title\": \"Surveillance: plugin.timers\"}, {\"time\": 1800000000.3, \"severity\": \"degraded\", \"message\": \"Service other checkout: demo detail\", \"detail\": \"Service other checkout: demo detail\", \"probe_id\": \"service\", \"probe_title\": \"Surveillance: service\"}, {\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent: demo detail\", \"detail\": \"Tracker absent: demo detail\", \"probe_id\": \"tracker\", \"probe_title\": \"Surveillance: tracker\"}]}'"
+     "gdbus ShowAlertHistory '{\"title\": \"Alert history\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"degraded\", \"message\": \"Demo toggle failed\", \"detail\": \"\", \"probe_id\": \"plugin.timers\", \"probe_title\": \"Surveillance: plugin.timers\"}, {\"time\": 1800000000.3, \"severity\": \"degraded\", \"message\": \"Service other checkout: demo detail\", \"detail\": \"Service other checkout: demo detail\", \"probe_id\": \"service\", \"probe_title\": \"Surveillance: service\"}, {\"time\": 1800000000.0, \"severity\": \"broken\", \"message\": \"TrackerStatus: tracker_absent\", \"detail\": \"\", \"probe_id\": \"tracker\", \"probe_title\": \"Surveillance: tracker\"}]}'"
     ],
     "files": {},
     "page": "surveillance_history",
@@ -2767,8 +2767,8 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
     ],
     "files": {},
@@ -2825,7 +2825,7 @@
       "resources"
      ],
      [
-      "32466e",
+      "be1e1e",
       "SURV",
       "surveillance"
      ],
@@ -2995,7 +2995,7 @@
       "resources"
      ],
      [
-      "32466e",
+      "be1e1e",
       "SURV",
       "surveillance"
      ],
@@ -3445,7 +3445,7 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ShowProbeLog tracker '{\"title\": \"Surveillance: tracker\", \"state\": \"broken\", \"summary\": \"Open problems: Tracker absent\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent\", \"detail\": \"Tracker absent: demo detail\\n\\nRepairs:\\n- Install the tracker extension\\n  gdbus call InstallRemoteExtension demo-tracker@example.org\\n- Install the suggested extensions\\n  sudo -v && echo demo\"}, {\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent: demo detail\", \"detail\": \"Tracker absent: demo detail\"}]}'"
+     "gdbus ShowProbeLog tracker '{\"title\": \"Surveillance: tracker\", \"state\": \"broken\", \"summary\": \"Open problems: Tracker absent\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent\", \"detail\": \"Tracker absent: demo detail\\n\\nRepairs:\\n- Install the tracker extension\\n  gdbus call InstallRemoteExtension demo-tracker@example.org\\n- Install the suggested extensions\\n  sudo -v && echo demo\"}, {\"time\": 1800000000.0, \"severity\": \"broken\", \"message\": \"TrackerStatus: tracker_absent\", \"detail\": \"\"}]}'"
     ],
     "files": {},
     "page": "surveillance",
@@ -3954,7 +3954,7 @@
     "do": "threads",
     "effects": [
      "<REPO>/.venv.erplibre/bin/python <REPO>/script/todo/erplibre_home_doctor.py --json",
-     "gdbus ShowAlertHistory '{\"title\": \"Alert history\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"degraded\", \"message\": \"Demo toggle failed\", \"detail\": \"\", \"probe_id\": \"plugin.timers\", \"probe_title\": \"Surveillance: plugin.timers\"}, {\"time\": 1800000000.3, \"severity\": \"degraded\", \"message\": \"Service other checkout: demo detail\", \"detail\": \"Service other checkout: demo detail\", \"probe_id\": \"service\", \"probe_title\": \"Surveillance: service\"}, {\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent: demo detail\", \"detail\": \"Tracker absent: demo detail\", \"probe_id\": \"tracker\", \"probe_title\": \"Surveillance: tracker\"}]}'"
+     "gdbus ShowAlertHistory '{\"title\": \"Alert history\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"degraded\", \"message\": \"Demo toggle failed\", \"detail\": \"\", \"probe_id\": \"plugin.timers\", \"probe_title\": \"Surveillance: plugin.timers\"}, {\"time\": 1800000000.3, \"severity\": \"degraded\", \"message\": \"Service other checkout: demo detail\", \"detail\": \"Service other checkout: demo detail\", \"probe_id\": \"service\", \"probe_title\": \"Surveillance: service\"}, {\"time\": 1800000000.0, \"severity\": \"broken\", \"message\": \"TrackerStatus: tracker_absent\", \"detail\": \"\", \"probe_id\": \"tracker\", \"probe_title\": \"Surveillance: tracker\"}]}'"
     ],
     "files": {},
     "page": "surveillance_history",

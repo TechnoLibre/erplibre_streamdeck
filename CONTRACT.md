@@ -243,10 +243,13 @@ deck flashes ERR, and key 0 of the controller prints a line.
    Extensions/ERPLibreHome`, interface
    `org.gnome.Shell.Extensions.ERPLibreHome`, on `org.gnome.Shell`, and
    the methods of its contract's table. Without the extension a key that
-   needs it flashes ERR; the rest of the deck works. The Surveillance
-   and doctor pages open `ShowProbeLog` and `ShowAlertHistory` (the
-   extension's contract 1.6); with an older extension the log windows
-   do not open.
+   needs it flashes ERR; the rest of the deck works. The timers read
+   `TrackerStatus` and add with `AddTrackerTimerWithReason`, and the
+   Surveillance and doctor pages open `ShowProbeLog` and
+   `ShowAlertHistory` (the extension's contract 1.6); with an older
+   extension the timers fall back to `ListTrackerTimers` and
+   `AddTrackerTimer`, without a reason, and the log windows do not
+   open.
 3. **From GNOME Shell,** on `org.gnome.Shell.Extensions`, object
    `/org/gnome/Shell/Extensions`: `InstallRemoteExtension(uuid)`, whose
    consent dialog the user answers, and `EnableExtension(uuid)`, both

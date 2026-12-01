@@ -275,23 +275,65 @@ class TimersTest(unittest.TestCase):
         gone = subprocess.CompletedProcess(
             [], 1, "", "Error: GDBus.Error: UnknownMethod\n"
         )
-        answer = done("('[]',)\n")
+        answer = done(
+            "('{\"ok\": true, \"reason\": \"\", \"timers\": []}',)\n"
+        )
         fresh = RepeatLog(timers._log, "Timer list")
+        unknown = {"timers": [], "reason": None}
         with mock.patch.object(timers, "_POLL_LOG", fresh), \
+                mock.patch.dict(timers._LEGACY, until=float("-inf")), \
                 mock.patch("sys.stderr", new_callable=io.StringIO) as err:
             with mock.patch("subprocess.run", return_value=gone):
                 for _ in range(4):
-                    self.assertEqual([], timers._read())
+                    self.assertEqual(unknown, timers._read())
             with mock.patch("subprocess.run", return_value=answer):
                 for _ in range(3):
-                    timers._read()
+                    self.assertEqual(
+                        {"timers": [], "reason": ""}, timers._read()
+                    )
         self.assertEqual(
             [
+                "[erplibre-home] timers: TrackerStatus dbus: "
+                "Error: GDBus.Error: UnknownMethod",
                 "[erplibre-home] timers: Timer list dbus: "
                 "Error: GDBus.Error: UnknownMethod",
                 "[erplibre-home] timers: Timer list: recovered",
             ],
             err.getvalue().splitlines(),
+        )
+
+    def test_status_gives_the_tracker_reason(self):
+        absent = done(
+            "('{\"ok\": false, \"reason\": \"tracker_absent\", "
+            "\"state\": -1, \"timers\": []}',)\n"
+        )
+        with mock.patch("subprocess.run", return_value=absent), \
+                mock.patch.dict(timers._LEGACY, until=float("-inf")):
+            self.assertEqual(
+                {"timers": [], "reason": "tracker_absent"},
+                timers._status(dbus, lambda msg: None),
+            )
+
+    def test_an_older_extension_is_read_through_list_timers(self):
+        def run(argv, **kw):
+            if argv[-1].endswith(".TrackerStatus"):
+                return subprocess.CompletedProcess(
+                    argv, 1, "", "Error: UnknownMethod No such method"
+                )
+            return done('(\'[{"id": "t1"}]\',)\n')
+
+        calls = []
+        with mock.patch("subprocess.run", side_effect=lambda a, **k: (
+                calls.append(a[-1].rpartition(".")[2]) or run(a, **k))), \
+                mock.patch.dict(timers._LEGACY, until=float("-inf")):
+            first = timers._status(dbus, lambda msg: None)
+            second = timers._status(dbus, lambda msg: None)
+        self.assertEqual({"timers": [{"id": "t1"}], "reason": None}, first)
+        self.assertEqual(first, second)
+        # TrackerStatus is not asked again before LEGACY_RETRY_SEC.
+        self.assertEqual(
+            ["TrackerStatus", "ListTrackerTimers", "ListTrackerTimers"],
+            calls,
         )
 
 
@@ -511,7 +553,7 @@ class SlowKeyTest(unittest.TestCase):
         self.assertEqual([], press["effects"])
         # The job reads the list again after the toggle.
         self.assertEqual(
-            ["gdbus ListTrackerTimers", "gdbus ToggleTrackerTimer t1"],
+            ["gdbus ToggleTrackerTimer t1", "gdbus TrackerStatus"],
             threads["effects"],
         )
         self.assertEqual("timer_list", loop["page"])
@@ -531,19 +573,75 @@ class SlowKeyTest(unittest.TestCase):
         h = self.timer_page()
         press, threads, loop = self.press_slow(h, 12)  # NEW
         self.assertEqual(
-            ["gdbus AddTrackerTimer", "gdbus ListTrackerTimers"],
+            ["gdbus AddTrackerTimerWithReason", "gdbus TrackerStatus"],
             threads["effects"],
         )
         self.assert_no_flash(h)
 
-    def test_timer_add_without_id_flashes_err(self):
+    def test_timer_add_reports_the_tracker_reason(self):
         h = self.timer_page()
-        h.proc.answer("gdbus AddTrackerTimer", S.gvariant_string(""))
+        h.proc.answer("gdbus AddTrackerTimerWithReason", S.gvariant_string(
+            json.dumps({"ok": False, "reason": "tracker_absent", "id": ""})))
+        h.proc.answer("gdbus TrackerStatus",
+                      P.tracker_status([], "tracker_absent"))
         self.press_slow(h, 12)
         self.assert_flash(h, 12, "ERR")
+        book = h.target.kernel.alerts.snapshot()
+        self.assertEqual(["tracker_absent"], sorted(book["open"]))
+        self.assertEqual("tracker", book["open"]["tracker_absent"]["group"])
+        # No alert of the plugin itself: the reason is the problem.
+        self.assertNotIn("plugin.timers", book["open"])
+        h.wait(P.FLASH_GAP)
+        h.target.render()
+        self.assertEqual("NO\nTRACKER", h.deck.screen[1][1])
+
+    def test_timer_add_without_id_flashes_err(self):
+        # An older extension: no AddTrackerTimerWithReason.
+        h = self.timer_page()
+        h.proc.answer(
+            "gdbus AddTrackerTimerWithReason", returncode=1,
+            stderr="Error: GDBus.Error:org.freedesktop.DBus.Error."
+            "UnknownMethod: No such method “AddTrackerTimerWithReason”",
+        )
+        h.proc.answer("gdbus AddTrackerTimer", S.gvariant_string(""))
+        _, threads, _ = self.press_slow(h, 12)
+        self.assert_flash(h, 12, "ERR")
+        self.assertIn("gdbus AddTrackerTimer", threads["effects"])
         self.assertIn(
             "AddTrackerTimer returned no id", h.journal.getvalue()
         )
+        book = h.target.kernel.alerts.snapshot()
+        self.assertEqual(["plugin.timers"], sorted(book["open"]))
+
+    def test_timer_add_is_not_retried_after_a_timeout(self):
+        # The Shell may have added the timer before the call timed out:
+        # AddTrackerTimer would add a second one.
+        h = self.timer_page()
+        h.proc.answer(
+            "gdbus AddTrackerTimerWithReason", returncode=1,
+            stderr="Error: Timeout was reached",
+        )
+        h.proc.answer("gdbus AddTrackerTimer", S.gvariant_string("t9"))
+        _, threads, _ = self.press_slow(h, 12)
+        self.assert_flash(h, 12, "ERR")
+        self.assertIn("gdbus AddTrackerTimerWithReason", threads["effects"])
+        self.assertNotIn("gdbus AddTrackerTimer", threads["effects"])
+
+    def test_a_tracker_answering_again_resolves_its_problem(self):
+        h = self.timer_page()
+        h.proc.answer("gdbus TrackerStatus",
+                      P.tracker_status([], "tracker_disabled"))
+        h.wait(2.1)
+        h.loop(1)
+        self.assertIn("tracker_disabled", h.target.kernel.alerts.open)
+        self.assertEqual("TRACKER\nOFF", h.deck.screen[1][1])
+        h.proc.answer("gdbus TrackerStatus", P.tracker_status(P.TIMERS))
+        h.wait(2.1)
+        h.loop(1)
+        self.assertEqual({}, h.target.kernel.alerts.open)
+        history = h.target.kernel.alerts.snapshot()["history"]
+        self.assertEqual(["ok", "broken"],
+                         [e["severity"] for e in history[:2]])
 
     def test_timer_export_dialog_and_write_are_one_job(self):
         h = self.timer_page()
@@ -552,7 +650,7 @@ class SlowKeyTest(unittest.TestCase):
         # The list is read in the job, before the dialog opens.
         self.assertEqual([], press["effects"])
         self.assertEqual(
-            ["gdbus ListTrackerTimers", "zenity"],
+            ["gdbus TrackerStatus", "zenity"],
             [e.split(" --")[0] for e in threads["effects"]],
         )
         self.assertEqual(P.TIMERS_CSV, csv_path.read_bytes().decode())
@@ -581,7 +679,7 @@ class SlowKeyTest(unittest.TestCase):
         press, threads, loop = self.press_slow(h, 14)  # OK
         self.assertEqual("timer_reset_confirm", press["page"])
         self.assertEqual(
-            ["gdbus ListTrackerTimers", "gdbus ResetAllTrackerTimers"],
+            ["gdbus ResetAllTrackerTimers", "gdbus TrackerStatus"],
             threads["effects"],
         )
         self.assertEqual([], loop["effects"])
@@ -1034,12 +1132,15 @@ class CachedRenderTest(unittest.TestCase):
     def test_timer_poll_reads_the_tracker_and_stores_changes(self):
         h = self.start(P.full_world)
         poll = self.poll(timers, 0)
-        self.assertEqual(P.TIMERS, poll.read())
+        status = {"timers": P.TIMERS, "reason": ""}
+        self.assertEqual(status, poll.read())
         ctx = h.target.kernel.ctx("timers")
-        self.assertTrue(poll.store(ctx, P.TIMERS))
+        self.assertTrue(poll.store(ctx, status))
         self.assertEqual("t2", ctx.state().key_map[2])
-        self.assertFalse(poll.store(ctx, P.TIMERS))
-        self.assertTrue(poll.store(ctx, P.TIMERS[:1]))
+        self.assertFalse(poll.store(ctx, status))
+        self.assertTrue(
+            poll.store(ctx, {"timers": P.TIMERS[:1], "reason": ""})
+        )
         self.assertEqual({1: "t1"}, ctx.state().key_map)
 
     def test_timer_poll_runs_on_home_and_the_list(self):
@@ -1170,8 +1271,7 @@ class CachedRenderTest(unittest.TestCase):
         h.goto("timer_list")
         h.loop(1)
         paused = [dict(P.TIMERS[0], running=False)]
-        h.proc.answer("gdbus ListTrackerTimers",
-                      S.gvariant_string(json.dumps(paused)))
+        h.proc.answer("gdbus TrackerStatus", P.tracker_status(paused))
         h.press(1)  # toggle t1
         self.finish_job(h)
         self.assertEqual("32466e", h.deck.screen[1][0])  # paused
@@ -1181,13 +1281,13 @@ class CachedRenderTest(unittest.TestCase):
         h = self.start(P.full_world)
         h.goto("timer_list")
         h.loop(1)
-        h.proc.answer("gdbus ListTrackerTimers", S.gvariant_string("[]"))
+        h.proc.answer("gdbus TrackerStatus", P.tracker_status([]))
         h.press(14)  # RFSH
         self.assertEqual([], h.steps[-1]["effects"])
         self.assertEqual(1, len(S.FakeThread.queue))
         self.finish_job(h)
         self.assertEqual(
-            ["gdbus ListTrackerTimers"], h.steps[-1]["effects"]
+            ["gdbus TrackerStatus"], h.steps[-1]["effects"]
         )
         self.assertEqual("NO\nTIMERS", h.deck.screen[1][1])
 

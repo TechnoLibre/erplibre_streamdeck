@@ -141,7 +141,7 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers"
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -210,7 +210,7 @@
    {
     "do": "loop 7",
     "effects": [
-     "gdbus ListTrackerTimers"
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -413,8 +413,8 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus AddTrackerTimer",
-     "gdbus ListTrackerTimers"
+     "gdbus AddTrackerTimerWithReason",
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -483,7 +483,7 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers"
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -619,7 +619,7 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ListTrackerTimers",
+     "gdbus TrackerStatus",
      "zenity --file-selection --save --confirm-overwrite '--file-filter=CSV files | *.csv' --filename=timers.csv"
     ],
     "files": {
@@ -890,8 +890,8 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ListTrackerTimers",
-     "gdbus ResetAllTrackerTimers"
+     "gdbus ResetAllTrackerTimers",
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -1319,7 +1319,7 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers"
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -1475,8 +1475,8 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ListTrackerTimers",
-     "gdbus ToggleTrackerTimer t1"
+     "gdbus ToggleTrackerTimer t1",
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -1555,7 +1555,7 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers"
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -1634,7 +1634,7 @@
    {
     "do": "loop 7",
     "effects": [
-     "gdbus ListTrackerTimers"
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -1867,8 +1867,8 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus AddTrackerTimer",
-     "gdbus ListTrackerTimers"
+     "gdbus AddTrackerTimerWithReason",
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -1947,7 +1947,7 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers"
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -2103,7 +2103,7 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ListTrackerTimers",
+     "gdbus TrackerStatus",
      "zenity --file-selection --save --confirm-overwrite '--file-filter=CSV files | *.csv' --filename=timers.csv"
     ],
     "files": {
@@ -2414,8 +2414,8 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ListTrackerTimers",
-     "gdbus ResetAllTrackerTimers"
+     "gdbus ResetAllTrackerTimers",
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -2953,7 +2953,7 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers"
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -3179,8 +3179,8 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ListTrackerTimers",
-     "gdbus ToggleTrackerTimer t1"
+     "gdbus ToggleTrackerTimer t1",
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -3294,7 +3294,7 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers"
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -3408,7 +3408,7 @@
    {
     "do": "loop 7",
     "effects": [
-     "gdbus ListTrackerTimers"
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -3746,8 +3746,8 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus AddTrackerTimer",
-     "gdbus ListTrackerTimers"
+     "gdbus AddTrackerTimerWithReason",
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -3861,7 +3861,7 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers"
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -4087,7 +4087,7 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ListTrackerTimers",
+     "gdbus TrackerStatus",
      "zenity --file-selection --save --confirm-overwrite '--file-filter=CSV files | *.csv' --filename=timers.csv"
     ],
     "files": {
@@ -4538,8 +4538,8 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ListTrackerTimers",
-     "gdbus ResetAllTrackerTimers"
+     "gdbus ResetAllTrackerTimers",
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -5387,7 +5387,7 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers"
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -5783,8 +5783,8 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ListTrackerTimers",
-     "gdbus ToggleTrackerTimer t1"
+     "gdbus ToggleTrackerTimer t1",
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -5983,7 +5983,7 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers"
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -6182,7 +6182,7 @@
    {
     "do": "loop 7",
     "effects": [
-     "gdbus ListTrackerTimers"
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -6775,8 +6775,8 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus AddTrackerTimer",
-     "gdbus ListTrackerTimers"
+     "gdbus AddTrackerTimerWithReason",
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -6975,7 +6975,7 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers"
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -7371,7 +7371,7 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ListTrackerTimers",
+     "gdbus TrackerStatus",
      "zenity --file-selection --save --confirm-overwrite '--file-filter=CSV files | *.csv' --filename=timers.csv"
     ],
     "files": {
@@ -8162,8 +8162,8 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ListTrackerTimers",
-     "gdbus ResetAllTrackerTimers"
+     "gdbus ResetAllTrackerTimers",
+     "gdbus TrackerStatus"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
