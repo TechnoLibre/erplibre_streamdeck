@@ -21,9 +21,9 @@
       "timer"
      ],
      [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
+      "465a82",
+      "MORE\n1/6",
+      null
      ],
      [
       "642828",
@@ -33,6 +33,346 @@
      [
       "14141e",
       "",
+      null
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ]
+    ]
+   },
+   {
+    "do": "press 2",
+    "effects": [],
+    "files": {},
+    "page": "idle",
+    "screen": [
+     [
+      "a02878",
+      "DEV\nRELOAD",
+      "dev_reload"
+     ],
+     [
+      "643cb4",
+      "SOUND",
+      "sound"
+     ],
+     [
+      "465a82",
+      "MORE\n2/6",
+      null
+     ],
+     [
+      "642828",
+      "MIC\nN/A",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ]
+    ]
+   },
+   {
+    "do": "press 2",
+    "effects": [],
+    "files": {},
+    "page": "idle",
+    "screen": [
+     [
+      "509650",
+      "LAYOUT",
+      "layout"
+     ],
+     [
+      "b4a03c",
+      "A11Y",
+      "a11y"
+     ],
+     [
+      "465a82",
+      "MORE\n3/6",
+      null
+     ],
+     [
+      "642828",
+      "MIC\nN/A",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ]
+    ]
+   },
+   {
+    "do": "press 2",
+    "effects": [],
+    "files": {},
+    "page": "idle",
+    "screen": [
+     [
+      "0064c8",
+      "BT",
+      "bt"
+     ],
+     [
+      "a05ac8",
+      "TRANSL",
+      "translator"
+     ],
+     [
+      "465a82",
+      "MORE\n4/6",
+      null
+     ],
+     [
+      "642828",
+      "MIC\nN/A",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ]
+    ]
+   },
+   {
+    "do": "press 2",
+    "effects": [],
+    "files": {},
+    "page": "idle",
+    "screen": [
+     [
+      "783c00",
+      "TODO",
+      null
+     ],
+     [
+      "3c5a78",
+      "WKSP",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n5/6",
+      null
+     ],
+     [
+      "642828",
+      "MIC\nN/A",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ]
+    ]
+   },
+   {
+    "do": "press 0",
+    "effects": [],
+    "files": {},
+    "page": "idle",
+    "screen": [
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "3c5a78",
+      "WKSP",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n5/6",
+      null
+     ],
+     [
+      "642828",
+      "MIC\nN/A",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ]
+    ]
+   },
+   {
+    "do": "threads",
+    "effects": [
+     "popen [\"gnome-terminal\", \"--working-directory\", \"<REPO>\", \"--\", \"bash\", \"-lc\", \"script -fqc 'source '\\\"'\\\"'<REPO>/.venv.erplibre/bin/activate'\\\"'\\\"' && python3 -u '\\\"'\\\"'<REPO>/script/todo/todo.py'\\\"'\\\"'' <SANDBOX>/home/.local/state/erplibre-home/todo/todo-1800000002.log\"]"
+    ],
+    "files": {},
+    "page": "idle",
+    "screen": [
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "3c5a78",
+      "WKSP",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n5/6",
+      null
+     ],
+     [
+      "642828",
+      "MIC\nN/A",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [],
+    "files": {},
+    "page": "idle",
+    "screen": [
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n5/6",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ]
+    ]
+   },
+   {
+    "do": "loop 5",
+    "effects": [
+     "gdbus GetFocusedWindowId",
+     "gdbus GetWorkspaces",
+     "gdbus ListWindows",
+     "gdbus ListWindows",
+     "gdbus TrackerStatus",
+     "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
+    ],
+    "files": {
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-1800000002.log",
+       "name": "TODO 1",
+       "opened_at": 1800000003.6,
+       "window_id": "201"
+      }
+     ]
+    },
+    "page": "idle",
+    "screen": [
+     [
+      "783c00",
+      "TODO",
+      null
+     ],
+     [
+      "27405e",
+      "Workspace\n1",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         79,
+         11
+        ],
+        {
+         "fill": [
+          98,
+          160,
+          234
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "465a82",
+      "MORE\n5/6",
+      null
+     ],
+     [
+      "642828",
+      "MIC\nN/A",
+      null
+     ],
+     [
+      "8c5a32",
+      "TODO 1",
       null
      ],
      [
@@ -68,9 +408,9 @@
       "dev_reload"
      ],
      [
-      "643cb4",
-      "SOUND",
-      "sound"
+      "465a82",
+      "MORE\n1/4",
+      null
      ],
      [
       "642828",
@@ -80,6 +420,311 @@
      [
       "14141e",
       "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ]
+    ]
+   },
+   {
+    "do": "press 3",
+    "effects": [],
+    "files": {},
+    "page": "idle",
+    "screen": [
+     [
+      "643cb4",
+      "SOUND",
+      "sound"
+     ],
+     [
+      "509650",
+      "LAYOUT",
+      "layout"
+     ],
+     [
+      "b4a03c",
+      "A11Y",
+      "a11y"
+     ],
+     [
+      "465a82",
+      "MORE\n2/4",
+      null
+     ],
+     [
+      "642828",
+      "MIC\nN/A",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ]
+    ]
+   },
+   {
+    "do": "press 3",
+    "effects": [],
+    "files": {},
+    "page": "idle",
+    "screen": [
+     [
+      "0064c8",
+      "BT",
+      "bt"
+     ],
+     [
+      "a05ac8",
+      "TRANSL",
+      "translator"
+     ],
+     [
+      "783c00",
+      "TODO",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n3/4",
+      null
+     ],
+     [
+      "642828",
+      "MIC\nN/A",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ]
+    ]
+   },
+   {
+    "do": "press 2",
+    "effects": [],
+    "files": {},
+    "page": "idle",
+    "screen": [
+     [
+      "0064c8",
+      "BT",
+      "bt"
+     ],
+     [
+      "a05ac8",
+      "TRANSL",
+      "translator"
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n3/4",
+      null
+     ],
+     [
+      "642828",
+      "MIC\nN/A",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ]
+    ]
+   },
+   {
+    "do": "threads",
+    "effects": [
+     "popen [\"gnome-terminal\", \"--working-directory\", \"<REPO>\", \"--\", \"bash\", \"-lc\", \"script -fqc 'source '\\\"'\\\"'<REPO>/.venv.erplibre/bin/activate'\\\"'\\\"' && python3 -u '\\\"'\\\"'<REPO>/script/todo/todo.py'\\\"'\\\"'' <SANDBOX>/home/.local/state/erplibre-home/todo/todo-1800000001.log\"]"
+    ],
+    "files": {},
+    "page": "idle",
+    "screen": [
+     [
+      "0064c8",
+      "BT",
+      "bt"
+     ],
+     [
+      "a05ac8",
+      "TRANSL",
+      "translator"
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n3/4",
+      null
+     ],
+     [
+      "642828",
+      "MIC\nN/A",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [],
+    "files": {},
+    "page": "idle",
+    "screen": [
+     [
+      "0064c8",
+      "BT",
+      "bt"
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "642828",
+      "MIC\nN/A",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ]
+    ]
+   },
+   {
+    "do": "loop 5",
+    "effects": [
+     "gdbus GetFocusedWindowId",
+     "gdbus ListWindows",
+     "gdbus ListWindows",
+     "gdbus TrackerStatus",
+     "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
+    ],
+    "files": {
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-1800000001.log",
+       "name": "TODO 1",
+       "opened_at": 1800000002.4,
+       "window_id": "201"
+      }
+     ]
+    },
+    "page": "idle",
+    "screen": [
+     [
+      "0064c8",
+      "BT",
+      "bt"
+     ],
+     [
+      "a05ac8",
+      "TRANSL",
+      "translator"
+     ],
+     [
+      "783c00",
+      "TODO",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n3/4",
+      null
+     ],
+     [
+      "642828",
+      "MIC\nN/A",
+      null
+     ],
+     [
+      "8c5a32",
+      "TODO 1",
       null
      ],
      [
@@ -150,8 +795,8 @@
       null
      ],
      [
-      "3c5a78",
-      "WKSP",
+      "465a82",
+      "MORE\n1/2",
       null
      ],
      [
@@ -233,8 +878,8 @@
       null
      ],
      [
-      "3c5a78",
-      "WKSP",
+      "465a82",
+      "MORE\n1/2",
       null
      ],
      [
@@ -318,8 +963,8 @@
       null
      ],
      [
-      "3c5a78",
-      "WKSP",
+      "465a82",
+      "MORE\n1/2",
       null
      ],
      [
@@ -436,7 +1081,6 @@
     "do": "loop 5",
     "effects": [
      "gdbus GetFocusedWindowId",
-     "gdbus GetWorkspaces",
      "gdbus ListWindows",
      "gdbus ListWindows",
      "gdbus TrackerStatus",
@@ -500,27 +1144,9 @@
       null
      ],
      [
-      "27405e",
-      "Workspace\n1",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         10
-        ],
-        {
-         "fill": [
-          98,
-          160,
-          234
-         ]
-        }
-       ]
-      ]
+      "465a82",
+      "MORE\n1/2",
+      null
      ],
      [
       "642828",

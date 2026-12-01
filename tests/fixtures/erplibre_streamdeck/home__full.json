@@ -50,9 +50,9 @@
       "timer"
      ],
      [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
+      "465a82",
+      "MORE\n1/6",
+      null
      ],
      [
       "642828",
@@ -121,9 +121,9 @@
       "timer"
      ],
      [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
+      "465a82",
+      "MORE\n1/6",
+      null
      ],
      [
       "c80000",
@@ -192,9 +192,9 @@
       "timer"
      ],
      [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
+      "465a82",
+      "MORE\n1/6",
+      null
      ],
      [
       "c80000",
@@ -268,9 +268,9 @@
       "dev_reload"
      ],
      [
-      "643cb4",
-      "SOUND",
-      "sound"
+      "465a82",
+      "MORE\n1/4",
+      null
      ],
      [
       "642828",
@@ -349,9 +349,9 @@
       "dev_reload"
      ],
      [
-      "643cb4",
-      "SOUND",
-      "sound"
+      "465a82",
+      "MORE\n1/4",
+      null
      ],
      [
       "c80000",
@@ -430,9 +430,9 @@
       "dev_reload"
      ],
      [
-      "643cb4",
-      "SOUND",
-      "sound"
+      "465a82",
+      "MORE\n1/4",
+      null
      ],
      [
       "c80000",
@@ -541,8 +541,8 @@
       null
      ],
      [
-      "3c5a78",
-      "WKSP",
+      "465a82",
+      "MORE\n1/2",
       null
      ],
      [
@@ -575,7 +575,6 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus GetWorkspaces",
      "gdbus ListWindows",
      "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
@@ -658,27 +657,9 @@
       null
      ],
      [
-      "235b37",
-      "R2 · Code",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         10
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
+      "465a82",
+      "MORE\n1/2",
+      null
      ],
      [
       "c80000",
@@ -710,7 +691,6 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus GetWorkspaces",
      "gdbus ListWindows",
      "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
@@ -793,27 +773,9 @@
       null
      ],
      [
-      "235b37",
-      "R2 · Code",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         10
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
+      "465a82",
+      "MORE\n1/2",
+      null
      ],
      [
       "c80000",

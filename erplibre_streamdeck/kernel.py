@@ -473,10 +473,15 @@ class Kernel:
         return True
 
     def _paint_busy(self):
-        """Paint "…" on the key of each job started on the page shown."""
-        for page_id, key in self.busy.values():
-            if key is not None and page_id == self.page_id:
-                self.paint(key, KeyFace(colors.BUSY, "…"))
+        """Paint "…" on the key of each job started on the page shown;
+        on the home screen, only while that key still shows the plugin:
+        another home page puts another button there."""
+        for plugin_id, (page_id, key) in self.busy.items():
+            if key is None or page_id != self.page_id:
+                continue
+            if page_id == HOME and self.home.owner(key) != plugin_id:
+                continue
+            self.paint(key, KeyFace(colors.BUSY, "…"))
 
     def drain_jobs(self):
         """Hand finished jobs to their plugins; True when one ran. Once

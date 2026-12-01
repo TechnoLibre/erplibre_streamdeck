@@ -150,7 +150,7 @@ The DOCTOR tile appears on the home dashboard only while an open problem has a r
 
 ### Home key layout (`keymap.json`)
 
-Without a layout, the home buttons take row 0 in their order (and row 1 on a deck of three rows or more), and the dashboard every other key from row 1 on. `~/.config/erplibre-home/keymap.json` replaces that for the deck models it names. The GNOME extension writes it, from a layout Odoo offers and the employee applies; the deck program reads it each time it starts, or its deck comes back. Format 1:
+Without a layout, the home buttons take row 0 in their order (and row 1 on a deck of three rows or more), and the dashboard every other key from row 1 on. When the buttons outnumber those rows, none is dropped: the last key of the button rows is MORE, with the page and the page count (`MORE 1/2`), and each press shows the next buttons, the first again after the last. The keys a page leaves free in the button rows stay empty, so the dashboard keeps its keys on every page, and coming back from a button's page shows the home page that holds it. A deck whose buttons fit, such as the XL, shows no MORE. The layout shortcuts, three keys of the last row under LAYOUT, show only on a deck of three rows or more: on a two-row deck that row holds the mic and SURV. `~/.config/erplibre-home/keymap.json` replaces that for the deck models it names. The GNOME extension writes it, from a layout Odoo offers and the employee applies; the deck program reads it each time it starts, or its deck comes back. Format 1:
 
 
 ```json

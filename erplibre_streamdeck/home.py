@@ -3,25 +3,35 @@
 """The home screen: home buttons, fixtures, and the dashboard.
 
 Home buttons take row 0 in their order, left to right; on a deck of
-three rows or more the overflow takes row 1 from column 0 until it is
-full; the rest get no key. Fixtures are then placed in their order,
-skipping keys already taken. The dashboard is every other key from row
-1 on, in reading order, filled by the tile providers in their order.
-A render stores which item each dashboard key shows, and a tap reads
-that: it opens what the key showed. A face whose paint raises leaves
-its key empty.
+three rows or more the overflow takes row 1 from column 0. When they
+outnumber those keys (the button rows), the home screen has pages
+(ui/pager.py): the last key of the button rows is MORE, each page shows
+the next buttons on the others, and after the last page comes the
+first. A key of the button rows a page leaves free stays empty, so the
+dashboard keys are the same on every page. The page shown lives as
+long as the Home: a render keeps it, and so does a visit to a plugin's
+page, so coming back shows the page of the button pressed. home_keys
+and the fixtures follow the page shown: a button of another page has
+no key (-1).
+
+Fixtures are then placed in their order, skipping keys already taken.
+The dashboard is every other key from row 1 on (from the row after the
+button rows when they have pages), in reading order, filled by the
+tile providers in their order. A render stores which item each
+dashboard key shows, and a tap reads that: it opens what the key
+showed. A face whose paint raises leaves its key empty.
 
 A keymap.json layout (keymap.layout_for's entries) replaces the rules
-above: a plugin's home button goes to the key its "plugin:<id>" entry
-names, and a plugin the layout does not name gets no key; fixtures are
-placed on keys the layout does not name; the dashboard takes the
-"tiles" keys, in key order, then every key left, from key 0. An entry's
-icon and label replace those of its button's face."""
+above, without pages: a plugin's home button goes to the key its
+"plugin:<id>" entry names, and a plugin the layout does not name gets
+no key; fixtures are placed on keys the layout does not name; the
+dashboard takes the "tiles" keys, in key order, then every key left,
+from key 0. An entry's icon and label replace those of its button's face."""
 
 from dataclasses import dataclass, field, replace
 
 from erplibre_streamdeck.plugin import KeyFace
-from erplibre_streamdeck.ui import colors, i18n
+from erplibre_streamdeck.ui import colors, i18n, pager
 
 EMPTY = KeyFace(colors.EMPTY, "")
 
@@ -34,6 +44,12 @@ class Allocation:
     pool: list = field(default_factory=list)
     # Key -> (icon, label) of a layout entry, None for what it keeps.
     faces: dict = field(default_factory=dict)
+    # The MORE key, None when the buttons need one page; the first
+    # button the page shows, the page index and the page count.
+    more: int | None = None
+    first: int = 0
+    page: int = 0
+    pages: int = 1
 
 
 def _validated_place(fx, geo, home_keys):
@@ -44,23 +60,27 @@ def _validated_place(fx, geo, home_keys):
     return keys
 
 
-def _automatic_buttons(geo, with_button, alloc):
-    """Row 0, then row 1 on a deck of three rows or more."""
+def button_rows(geo):
+    """The keys home buttons take: row 0, and row 1 on a deck of three
+    rows or more."""
+    return list(range(geo.cols * (2 if geo.rows >= 3 else 1)))
+
+
+def _automatic_buttons(geo, with_button, alloc, offset):
+    """The buttons of the home page that holds button `offset` (page 0
+    for an offset past the end) on button_rows, and MORE when they do
+    not fit."""
+    keys, more, first, page, pages = pager.paging(
+        len(with_button), button_rows(geo), offset
+    )
+    alloc.more, alloc.first, alloc.page, alloc.pages = (
+        more, first, page, pages
+    )
     for i, lp in enumerate(with_button):
-        alloc.home_keys[lp.id] = i if i < geo.cols else -1
-    if geo.rows >= 3:
-        nxt, end = geo.cols, geo.cols * 2
-        for lp in with_button:
-            if alloc.home_keys[lp.id] >= 0:
-                continue
-            if nxt >= end:
-                break
-            alloc.home_keys[lp.id] = nxt
-            nxt += 1
-    for lp in with_button:
-        key = alloc.home_keys[lp.id]
-        if key >= 0:
-            alloc.buttons[key] = (lp.id, lp.plugin.home_button)
+        at = i - first
+        alloc.home_keys[lp.id] = keys[at] if 0 <= at < len(keys) else -1
+        if alloc.home_keys[lp.id] >= 0:
+            alloc.buttons[keys[at]] = (lp.id, lp.plugin.home_button)
 
 
 def _laid_out_buttons(geo, with_button, alloc, layout):
@@ -90,19 +110,22 @@ def _laid_out_buttons(geo, with_button, alloc, layout):
     return named, sorted(tiles)
 
 
-def allocate(geo, plugins, guard=None, layout=None):
-    """Lay out `plugins` on `geo`, by the automatic rules or, when
-    `layout` is a list of keymap.Entry, by it. With `guard`
-    (kernel.guard's signature) a fixture whose place raises is
-    skipped."""
+def allocate(geo, plugins, guard=None, layout=None, offset=0):
+    """Lay out `plugins` on `geo`, by the automatic rules on the home
+    page that holds button `offset` or, when `layout` is a list of
+    keymap.Entry, by it. With `guard` (kernel.guard's signature) a
+    fixture whose place raises is skipped."""
     alloc = Allocation()
     with_button = sorted(
         (lp for lp in plugins if lp.plugin.home_button is not None),
         key=lambda lp: (lp.plugin.home_button.order, lp.id),
     )
     if layout is None:
-        _automatic_buttons(geo, with_button, alloc)
+        _automatic_buttons(geo, with_button, alloc, offset)
         taken, tiles, first_free = set(alloc.buttons), [], geo.cols
+        if alloc.more is not None:
+            taken.add(alloc.more)
+            first_free = len(button_rows(geo))
     else:
         named, tiles = _laid_out_buttons(geo, with_button, alloc, layout)
         taken, first_free = set(named), 0
@@ -135,12 +158,10 @@ def allocate(geo, plugins, guard=None, layout=None):
 class Home:
     def __init__(self, geo, plugins, guard=None, layout=None):
         self.geo = geo
-        alloc = allocate(geo, plugins, guard, layout)
-        self.home_keys = alloc.home_keys
-        self.buttons = alloc.buttons
-        self.fixtures = alloc.fixtures
-        self.pool = alloc.pool
-        self.faces = alloc.faces
+        self._plugins = list(plugins)
+        self._guard = guard
+        self._layout = layout
+        self._allocate(0)
         self.providers = sorted(
             (
                 (tp.order, lp.id, tp)
@@ -150,6 +171,29 @@ class Home:
             key=lambda t: (t[0], t[1]),
         )
         self.tile_map = {}
+
+    def _allocate(self, offset):
+        alloc = allocate(
+            self.geo, self._plugins, self._guard, self._layout, offset
+        )
+        self.home_keys = alloc.home_keys
+        self.buttons = alloc.buttons
+        self.fixtures = alloc.fixtures
+        self.pool = alloc.pool
+        self.faces = alloc.faces
+        self.more = alloc.more
+        self.first = alloc.first
+        self.page = alloc.page
+        self.pages = alloc.pages
+
+    def next_page(self):
+        """Show the next home page, the first after the last. home_keys
+        names every plugin with a home button, on a page or not."""
+        self._allocate(
+            pager.next_offset(
+                len(self.home_keys), button_rows(self.geo), self.first
+            )
+        )
 
     def _fill(self, kernel):
         """items() of every provider, every render, even with no free
@@ -195,6 +239,11 @@ class Home:
             ok, face = kernel.guard(
                 pid, f"tile face {key}", tp.face, kernel.ctx(pid), item
             )
+        elif key == self.more:
+            return "kernel", KeyFace(
+                colors.MORE,
+                f"{i18n.t('MORE')}\n{self.page + 1}/{self.pages}",
+            )
         elif key == 0 and not kernel.dbus_ok:
             return "kernel", KeyFace(colors.ERR, i18n.t("NO\nEXT"))
         else:
@@ -223,7 +272,11 @@ class Home:
 
     def press(self, kernel, key):
         """The press of what `key` showed; the callee renders. A press
-        that raises flashes ERR."""
+        that raises flashes ERR. MORE shows the next home page."""
+        if key == self.more:
+            self.next_page()
+            kernel.render()
+            return
         if key in self.buttons:
             pid, button = self.buttons[key]
             call = (pid, "home press", button.press, kernel.ctx(pid))

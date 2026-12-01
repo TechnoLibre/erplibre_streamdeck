@@ -447,6 +447,26 @@ def face_key(h, text):
     return None
 
 
+def home_key(h, text):
+    """The key showing `text` on the home screen, tapping MORE through
+    the home pages until one shows it; None after a whole round. On a
+    deck whose home buttons fit, no MORE shows and nothing is pressed."""
+    key = face_key(h, text)
+    seen = set()
+    while key is None:
+        more = next(
+            (k for k, f in enumerate(h.deck.rendering())
+             if f and f[1].startswith("MORE\n")),
+            None,
+        )
+        if more is None or h.deck.rendering()[more][1] in seen:
+            return None
+        seen.add(h.deck.rendering()[more][1])
+        tap(h, more)
+        key = face_key(h, text)
+    return key
+
+
 def shown_keys(h):
     """Keys whose face carries a label, in key order."""
     return [k for k, f in enumerate(h.deck.rendering()) if f and f[1]]
@@ -514,14 +534,14 @@ class Scenarios:
     def test_home_presses(self):
         def script(h):
             for label in HOME_LABELS:
-                key = face_key(h, label)
+                key = home_key(h, label)
                 if key is None:
                     continue
                 (tap_job if label in HOME_JOBS else tap)(h, key)
                 h.goto("idle")
             h.loop(1)  # the mic poll reads the source
             tap(h, face_key(h, "MIC\nOFF"))
-            key = face_key(h, "*\n1")
+            key = home_key(h, "*\n1")
             if key is not None:
                 tap_job(h, key)
 
@@ -542,7 +562,7 @@ class Scenarios:
 
     def test_flash(self):
         def script(h):
-            key = face_key(h, "DEV\nRELOAD")
+            key = home_key(h, "DEV\nRELOAD")
             h.press(key)
             h.run_threads()
             h.loop(1)  # the result flashes OK
@@ -554,7 +574,7 @@ class Scenarios:
 
     def test_todo_launch(self):
         def script(h):
-            key = face_key(h, "TODO")
+            key = home_key(h, "TODO")
             if key is None:
                 return
             # The terminal starts as a job; its result, back at +0 s,

@@ -31,7 +31,8 @@ class Context:
 
     @property
     def home_keys(self):
-        """Plugin id -> its home button key, -1 when it has none."""
+        """Plugin id -> its home button key on the home page shown, -1
+        when that page does not show it."""
         return dict(self._kernel.home.home_keys)
 
     @property

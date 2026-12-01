@@ -76,6 +76,21 @@ version that matters to ERPLibre and the GNOME extension is the one of
   interpreter of the tests that run the real Stream Deck library.
 
 ### Changed
+- The home screen pages its buttons when they outnumber the button
+  rows (row 0, and row 1 on a deck of three rows or more): the last
+  key of those rows is MORE with the page and the page count, and
+  each press shows the next buttons, the first after the last. A
+  button is no longer dropped by its order on a small deck (3x2, 4x2,
+  5x3). The dashboard keeps the same keys on every page; the page
+  shown survives renders and a visit to a plugin's page, and a new
+  kernel starts on the first. `Context.home_keys` and a fixture's
+  `place` see the page shown: a button of another page is -1. A deck
+  whose buttons fit, the XL among them, is unchanged; a keymap.json
+  layout has no pages. The SURV fixture takes the last key before the
+  other fixtures (order 5, was 90), so every home page without the
+  SURV button shows the alert colour; the layout shortcuts show only
+  on a deck of three rows or more, whose last row is not the one
+  holding the mic and that fixture.
 - The timers read `TrackerStatus` and add with
   `AddTrackerTimerWithReason` (extension contract 1.6): a tracker that
   does not answer shows its reason on the TIMER page in place of NO
