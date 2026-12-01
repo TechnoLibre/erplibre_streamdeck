@@ -78,7 +78,7 @@ def _send(dbus, log, pid, command):
     """MpvSendCommand(pid, command); True when the extension answers
     `true`. A failure goes to the journal. Runs as a job, outside the
     lock: only `dbus`, `log` and its arguments."""
-    r = dbus.call("MpvSendCommand", str(int(pid)), command, timeout=2)
+    r = dbus.call("MpvSendCommand", int(pid), command, timeout=2)
     if not r.true:
         out = (r.stdout + r.stderr).strip()
         verb = "returned" if r.ok else "failed"

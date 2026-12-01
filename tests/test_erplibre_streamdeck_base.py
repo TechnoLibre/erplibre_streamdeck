@@ -57,15 +57,27 @@ class DbusTest(unittest.TestCase):
             reply = dbus.call("TileWindow", 4, 2, 0, 0, 1, 1, timeout=3)
         argv = r.call_args.args[0]
         self.assertEqual(
-            argv[:8],
+            argv[:10],
             [
-                "gdbus", "call", "--session", "--dest", dbus.DEST,
-                "--object-path", dbus.PATH, "--method",
+                "gdbus", "call", "--session", "--timeout", "3",
+                "--dest", dbus.DEST, "--object-path", dbus.PATH, "--method",
             ],
         )
-        self.assertEqual(argv[8], f"{dbus.IFACE}.TileWindow")
-        self.assertEqual(argv[9:], ["4", "2", "0", "0", "1", "1"])
+        self.assertEqual(argv[10], f"{dbus.IFACE}.TileWindow")
+        self.assertEqual(argv[11:], ["4", "2", "0", "0", "1", "1"])
         self.assertTrue(reply.true)
+        self.assertEqual("C.UTF-8", r.call_args.kwargs["env"]["LC_ALL"])
+
+    def test_str_arguments_are_gvariant_literals(self):
+        text = '{"detail": "l1\\nl2 \\\\ \\"q\\" it\'s \u00e9", "c": "\x01"}'
+        with self.run_with(returncode=0, stdout="(true,)\n", stderr="") as r:
+            dbus.call("ShowProbeLog", "plugin.x", text, 7)
+        args = r.call_args.args[0][11:]
+        self.assertEqual("7", args[2])
+        self.assertTrue(args[1].startswith("'") and "\x01" not in args[1])
+        self.assertEqual(
+            ["plugin.x", text], [S.gvariant_arg(a) for a in args[:2]]
+        )
 
     def test_call_never_raises(self):
         for exc in (
@@ -229,12 +241,127 @@ class UserPluginDirDefaultTest(unittest.TestCase):
                 )
 
 
+# A session bus service whose Echo(s, s) writes the two strings it
+# received, as a JSON line, to the file argv[2] and answers true; run
+# under dbus-run-session by DbusRealGdbusTest, it writes argv[1] once it
+# owns its name.
+ECHO_SERVICE = """
+import json, sys
+from gi.repository import Gio, GLib
+XML = (
+    '<node><interface name="org.example.Echo"><method name="Echo">'
+    '<arg type="s" direction="in" name="a"/>'
+    '<arg type="s" direction="in" name="b"/>'
+    '<arg type="b" direction="out" name="r"/>'
+    '</method></interface></node>'
+)
+info = Gio.DBusNodeInfo.new_for_xml(XML).interfaces[0]
+
+def call(conn, sender, path, iface, method, params, inv):
+    with open(sys.argv[2], "a") as f:
+        f.write(json.dumps(params.unpack()) + "\\n")
+    inv.return_value(GLib.Variant("(b)", (True,)))
+
+def acquired(conn, name):
+    conn.register_object("/org/example/Echo", info, call, None, None)
+    open(sys.argv[1], "w").write("ready")
+
+Gio.bus_own_name(Gio.BusType.SESSION, "org.example.Echo", 0, acquired,
+                 None, None)
+GLib.MainLoop().run()
+"""
+
+# Under dbus-run-session: start the service, wait for it, send each text
+# of argv[3] (a JSON list) through dbus._gdbus_call, and print as JSON
+# the replies and the pairs the service received.
+ECHO_CLIENT = """
+import json, os, subprocess, sys, time
+deck, gi_python, texts = sys.argv[1], sys.argv[2], json.loads(sys.argv[3])
+here = os.path.dirname(os.path.abspath(__file__))
+ready, got = os.path.join(here, "ready"), os.path.join(here, "got")
+svc = subprocess.Popen([gi_python, os.path.join(here, "echo.py"), ready, got])
+for _ in range(200):
+    if os.path.exists(ready):
+        break
+    time.sleep(0.05)
+sys.path.insert(0, deck)
+from erplibre_streamdeck import dbus
+replies = []
+for t in texts:
+    r = dbus._gdbus_call("org.example.Echo", "/org/example/Echo",
+                         "org.example.Echo", "Echo", ("id", t), 5)
+    replies.append([r.returncode, r.stderr])
+svc.kill()
+with open(got) as f:
+    received = [json.loads(line) for line in f]
+print(json.dumps({"replies": replies, "received": received}))
+"""
+
+
+def _gi_python():
+    """An interpreter that imports gi, or None."""
+    for python in (sys.executable, "/usr/bin/python3"):
+        try:
+            done = subprocess.run(
+                [python, "-c", "from gi.repository import Gio"],
+                capture_output=True, timeout=20,
+            )
+        except (OSError, subprocess.SubprocessError):
+            continue
+        if done.returncode == 0:
+            return python
+    return None
+
+
+class DbusRealGdbusTest(unittest.TestCase):
+    """The texts the deck sends go through the real gdbus and a real
+    session bus unchanged."""
+
+    def test_texts_round_trip_through_gdbus(self):
+        import json
+        import shutil
+        import tempfile
+
+        gi_python = _gi_python()
+        if not (shutil.which("dbus-run-session") and shutil.which("gdbus")
+                and gi_python):
+            self.skipTest("dbus-run-session, gdbus or PyGObject missing")
+        texts = [
+            json.dumps({"detail": "l1\nl2", "path": "a\\b",
+                        "title": 'say "hi"', "who": "it's"}),
+            json.dumps({"u": "\u00e9\u2713"}, ensure_ascii=False),
+            "tab\tline\nend \x01",
+            "",
+        ]
+        deck = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with tempfile.TemporaryDirectory() as tmp:
+            with open(os.path.join(tmp, "echo.py"), "w") as f:
+                f.write(ECHO_SERVICE)
+            with open(os.path.join(tmp, "client.py"), "w") as f:
+                f.write(ECHO_CLIENT)
+            done = subprocess.run(
+                ["dbus-run-session", "--", sys.executable,
+                 os.path.join(tmp, "client.py"), deck, gi_python,
+                 json.dumps(texts)],
+                capture_output=True, text=True, timeout=60,
+            )
+        self.assertEqual(0, done.returncode, done.stderr)
+        out = json.loads(done.stdout.strip().splitlines()[-1])
+        for code, stderr in out["replies"]:
+            self.assertEqual(0, code, stderr)
+        self.assertEqual([["id", t] for t in texts], out["received"])
+
+
 class DbusTimeoutTest(unittest.TestCase):
     def test_call_waits_three_seconds_by_default(self):
         done = subprocess.CompletedProcess([], 0, "(true,)\n", "")
         with mock.patch("subprocess.run", return_value=done) as run:
             dbus.call("HotReload")
-        self.assertEqual(3, run.call_args.kwargs["timeout"])
+        self.assertEqual(
+            3 + dbus.SUBPROCESS_MARGIN_SEC, run.call_args.kwargs["timeout"]
+        )
+        argv = run.call_args.args[0]
+        self.assertEqual("3", argv[argv.index("--timeout") + 1])
 
 
 if __name__ == "__main__":

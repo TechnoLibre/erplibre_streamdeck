@@ -238,7 +238,7 @@ class LayoutsTest(unittest.TestCase):
 
         def run(argv, **kwargs):
             calls.append(argv)
-            return answers[argv[8].rsplit(".", 1)[1]]
+            return answers[argv[argv.index("--method") + 1].rsplit(".", 1)[1]]
 
         import tempfile
         from pathlib import Path
@@ -257,7 +257,7 @@ class LayoutsTest(unittest.TestCase):
                 windows = layouts._slot_windows(2)
                 self.assertTrue(layouts._load_layout(dbus, log, windows))
                 self.assertIsNone(layouts._slot_windows(3))
-        self.assertTrue(calls[-1][-1].startswith('[{"id"'))
+        self.assertTrue(S.gvariant_arg(calls[-1][-1]).startswith('[{"id"'))
 
 
 class TimersTest(unittest.TestCase):

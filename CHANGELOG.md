@@ -41,6 +41,14 @@ version that matters to ERPLibre and the GNOME extension is the one of
 - The speech-to-text guide is `TRANSLATOR.md` (formerly `gpt.md`).
 
 ### Fixed
+- A text argument reaches the extension unchanged: `dbus.call()` passes
+  each `str` to gdbus as a GVariant string literal. A bare JSON text
+  lost its backslash escapes, and one holding an escaped double quote
+  was refused (`ShowProbeLog`, `ApplyLayout`, `SendKeysToWindow`).
+- gdbus gets the call's timeout (`--timeout`): GNOME's consent dialog
+  of `InstallRemoteExtension` is no longer cut at D-Bus's 25 s default.
+  gdbus runs under `LC_ALL=C.UTF-8`, so its errors read the same under
+  any locale.
 - On their own, `translator_doctor.py`, `translator_test.py` and
   `translator_stream.py` name the manual steps of `TRANSLATOR.md`, or
   the whisper.cpp model download, instead of ERPLibre's make targets;
