@@ -21,9 +21,9 @@
       "timer"
      ],
      [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
+      "465a82",
+      "MORE\n1/6",
+      null
      ],
      [
       "642828",
@@ -36,25 +36,15 @@
       null
      ],
      [
-      "14141e",
-      "",
-      null
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
    {
     "do": "loop 70",
     "effects": [
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
      "gdbus ListWindows",
      "gdbus ListWindows",
      "gdbus ListWindows",
@@ -65,6 +55,16 @@
      "gdbus ListWindows",
      "gdbus ListWindows",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
      "gdbus introspect",
      "gdbus introspect",
      "gdbus introspect",
@@ -93,9 +93,9 @@
       "timer"
      ],
      [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
+      "465a82",
+      "MORE\n1/6",
+      null
      ],
      [
       "642828",
@@ -108,9 +108,9 @@
       null
      ],
      [
-      "14141e",
-      "",
-      null
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    }
@@ -140,9 +140,9 @@
       "dev_reload"
      ],
      [
-      "643cb4",
-      "SOUND",
-      "sound"
+      "465a82",
+      "MORE\n1/4",
+      null
      ],
      [
       "642828",
@@ -160,25 +160,15 @@
       null
      ],
      [
-      "14141e",
-      "",
-      null
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
    {
     "do": "loop 70",
     "effects": [
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
      "gdbus ListWindows",
      "gdbus ListWindows",
      "gdbus ListWindows",
@@ -189,6 +179,16 @@
      "gdbus ListWindows",
      "gdbus ListWindows",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
      "gdbus introspect",
      "gdbus introspect",
      "gdbus introspect",
@@ -222,9 +222,9 @@
       "dev_reload"
      ],
      [
-      "643cb4",
-      "SOUND",
-      "sound"
+      "465a82",
+      "MORE\n1/4",
+      null
      ],
      [
       "642828",
@@ -242,9 +242,9 @@
       null
      ],
      [
-      "14141e",
-      "",
-      null
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    }
@@ -304,8 +304,8 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "465a82",
+      "MORE\n1/2",
       null
      ],
      [
@@ -329,25 +329,15 @@
       null
      ],
      [
-      "14141e",
-      "",
-      null
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
    {
     "do": "loop 70",
     "effects": [
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
      "gdbus ListWindows",
      "gdbus ListWindows",
      "gdbus ListWindows",
@@ -358,6 +348,16 @@
      "gdbus ListWindows",
      "gdbus ListWindows",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
      "gdbus introspect",
      "gdbus introspect",
      "gdbus introspect",
@@ -421,8 +421,8 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "465a82",
+      "MORE\n1/2",
       null
      ],
      [
@@ -446,9 +446,9 @@
       null
      ],
      [
-      "14141e",
-      "",
-      null
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    }
@@ -508,19 +508,19 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "463c3c",
+      "WKSP\nN/A",
       null
      ],
      [
-      "14141e",
-      "",
-      null
+      "1e786e",
+      "RSRC",
+      "resources"
      ],
      [
-      "14141e",
-      "",
-      null
+      "32466e",
+      "SURV",
+      "surveillance"
      ],
      [
       "14141e",
@@ -627,16 +627,11 @@
    {
     "do": "loop 70",
     "effects": [
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
-     "gdbus ListTrackerTimers",
+     "gdbus GetWorkspaces",
+     "gdbus GetWorkspaces",
+     "gdbus GetWorkspaces",
+     "gdbus GetWorkspaces",
+     "gdbus GetWorkspaces",
      "gdbus ListWindows",
      "gdbus ListWindows",
      "gdbus ListWindows",
@@ -647,6 +642,16 @@
      "gdbus ListWindows",
      "gdbus ListWindows",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
+     "gdbus TrackerStatus",
      "gdbus introspect",
      "gdbus introspect",
      "gdbus introspect",
@@ -710,19 +715,37 @@
       null
      ],
      [
-      "14141e",
-      "",
-      null
+      "27405e",
+      "Workspace\n1",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         13
+        ],
+        {
+         "fill": [
+          98,
+          160,
+          234
+         ]
+        }
+       ]
+      ]
      ],
      [
-      "14141e",
-      "",
-      null
+      "1e786e",
+      "RSRC",
+      "resources"
      ],
      [
-      "14141e",
-      "",
-      null
+      "32466e",
+      "SURV",
+      "surveillance"
      ],
      [
       "14141e",

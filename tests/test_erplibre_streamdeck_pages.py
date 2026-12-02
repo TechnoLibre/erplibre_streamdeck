@@ -114,7 +114,7 @@ DASHBOARD = {
 }
 HOME_LABELS = (
     "TILE", "TIMER", "DEV\nRELOAD", "SOUND", "LAYOUT", "A11Y", "BT",
-    "TRANSL", "TODO",
+    "TRANSL", "TODO", "WKSP", "SURV", "RSRC",
 )
 # Home keys whose press runs as a job (kernel run_blocking).
 HOME_JOBS = {"DEV\nRELOAD", "TODO"}
@@ -130,9 +130,142 @@ FULL = (
     "2 sinks 1 source, bluetooth on with 2 paired 1 connected"
 )
 NOEXT = "NOEXT: EMPTY, introspect without TileWindow until 11 s"
+RESOURCES = (
+    "RESOURCES: EMPTY, and the checkout holds the test double of "
+    "system_resources (14 metrics, IO of sda N/A, CPU 37 % between two "
+    "home reads)"
+)
+DOCTOR = (
+    "DOCTOR: EMPTY, the checkout holds ERPLibre's doctor, whose --json "
+    "finds the tracker absent (broken, 2 repairs) and the service run "
+    "from another checkout (degraded, 1 repair); TrackerStatus answers "
+    "tracker_absent"
+)
+# The fake doctor's command line, as FakeProcesses records it.
+DOCTOR_CMD = (
+    "<REPO>/.venv.erplibre/bin/python "
+    "<REPO>/script/todo/erplibre_home_doctor.py"
+)
+TRACKER_UUID = "demo-tracker@example.org"
+
+
+def workspaces_answer(names, colors, active, prefix=False):
+    """The extension's GetWorkspaces answer for workspaces `names` in a
+    grid of two fixed rows; `prefix` puts the row before each label."""
+    return S.gvariant_string(json.dumps({
+        "active": active, "count": len(names),
+        "workspaces": [
+            {"index": i, "name": name, "color": color,
+             "label": f"R{i % 2 + 1} · {name}" if prefix else name,
+             "row": i % 2, "col": i // 2}
+            for i, (name, color) in enumerate(zip(names, colors))
+        ],
+        "layout": {"mode": "grid", "fixed": "rows", "rows": 2,
+                   "columns": -(-len(names) // 2), "vertical": True},
+        "dynamic": True,
+    }))
+
+
+# Two unnamed workspaces, the first active, in their automatic colours.
+WORKSPACES_EMPTY = workspaces_answer(
+    ["Workspace 1", "Workspace 2"], ["#62a0ea", "#57e389"], 0
+)
+# Five workspaces, the second active; the third keeps the theme's colour.
+WORKSPACES_FULL = workspaces_answer(
+    ["Mail", "Code", "Docs", "Workspace 4", "Music"],
+    ["#62a0ea", "#57e389", "", "#ffa348", "#ffffff"], 1, prefix=True,
+)
+WORKSPACES_OLD = (
+    "GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No such method "
+    "\u201cGetWorkspaces\u201d"
+)
+
+
+def doctor_problem(pid, group, severity, probe_ok, repairs, source="probe"):
+    title = pid.replace("_", " ").capitalize()
+    return {
+        "id": pid, "group": group, "severity": severity,
+        "source": source, "title": title,
+        "detail": "" if probe_ok is not False else f"{title}: demo detail",
+        "probe_ok": probe_ok, "repairs": repairs,
+    }
+
+
+def doctor_report(tracker=False, service=False):
+    """The doctor's --json: `tracker` and `service` are the probe_ok of
+    tracker_absent and service_other_checkout."""
+    return {
+        "version": 1,
+        "root": "<REPO>",
+        "problems": [
+            doctor_problem("extension_disabled", "extension", "broken",
+                           True, [{
+                               "id": "extension_enable",
+                               "kind": "gnome_extension_enable",
+                               "label": "Enable the extension",
+                               "uuid": "demo-home@example.org",
+                               "command": "gnome-extensions enable "
+                                          "demo-home@example.org",
+                               "sudo": False,
+                           }]),
+            doctor_problem("tracker_absent", "tracker", "broken", tracker, [
+                {
+                    "id": "tracker_install",
+                    "kind": "dbus_install_extension",
+                    "label": "Install the tracker extension",
+                    "uuid": TRACKER_UUID,
+                    "command": "gdbus call InstallRemoteExtension "
+                               + TRACKER_UUID,
+                    "sudo": False,
+                },
+                {
+                    "id": "suggested_extensions",
+                    "kind": "terminal",
+                    "label": "Install the suggested extensions",
+                    "command": "sudo -v && echo demo",
+                    "sudo": True,
+                },
+            ]),
+            doctor_problem("tracker_api_changed", "tracker", "broken",
+                           None, [{
+                               "id": "tracker_update", "kind": "manual",
+                               "label": "Update the tracker",
+                               "command": "", "sudo": False,
+                           }], source="deck"),
+            doctor_problem("service_other_checkout", "service", "degraded",
+                           service, [{
+                               "id": "unit_restart",
+                               "kind": "systemctl_user",
+                               "label": "Restart the deck service",
+                               "argv": [["restart", "demo-deck.service"]],
+                               "command": "systemctl --user restart "
+                                          "demo-deck.service",
+                               "sudo": False,
+                           }]),
+        ],
+    }
+
+
+def install_fake_doctor():
+    """The doctor and the interpreter the deck runs it with, in the fake
+    checkout; FakeProcesses answers their command line."""
+    script = S.FAKE_REPO / "script" / "todo" / "erplibre_home_doctor.py"
+    script.write_text("", encoding="utf-8")
+    python = S.FAKE_REPO / ".venv.erplibre" / "bin" / "python"
+    python.write_text("", encoding="utf-8")
+    python.chmod(0o755)
 
 
 # ----------------------------------------------------------------- worlds
+
+
+def tracker_status(timers, reason=""):
+    """The extension's TrackerStatus answer: the timers when `reason`
+    is empty, the failure otherwise."""
+    return S.gvariant_string(json.dumps({
+        "ok": not reason, "reason": reason, "state": -1 if reason else 1,
+        "timers": [] if reason else timers,
+    }))
 
 
 def _actions(h):
@@ -146,9 +279,15 @@ def _actions(h):
     ):
         answer(f"gdbus {method}", TRUE)
     answer("gdbus AddTrackerTimer", S.gvariant_string("t4"))
+    answer("gdbus AddTrackerTimerWithReason", S.gvariant_string(
+        json.dumps({"ok": True, "reason": "", "id": "t4"})))
     answer("gdbus HotReload", S.gvariant_string("reloaded"))
     answer("gdbus ApplyLayout", "(2,)\n")
+    answer("gdbus ShowProbeLog", TRUE)
+    answer("gdbus ShowAlertHistory", TRUE)
     answer("gdbus GetFocusedWindowId", S.gvariant_string("201"))
+    answer("gdbus RenameWorkspace", TRUE)
+    answer("gdbus ActivateWorkspace", TRUE)
     for command in (
         "wpctl set-volume", "wpctl set-mute", "wpctl set-default",
         "bluetoothctl power", "bluetoothctl connect",
@@ -165,7 +304,9 @@ def empty_world(h):
     answer = h.proc.answer
     answer("gdbus introspect", INTROSPECT_OK)
     answer("gdbus ListTrackerTimers", S.gvariant_string("[]"))
+    answer("gdbus TrackerStatus", tracker_status([]))
     answer("gdbus ListWindows", S.gvariant_string("[]"))
+    answer("gdbus GetWorkspaces", WORKSPACES_EMPTY)
     answer("wpctl get-volume", returncode=1)
     answer("wpctl status", returncode=1)
     answer("bluetoothctl show", BT_SHOW.format("no"))
@@ -182,7 +323,9 @@ def full_world(h):
     empty_world(h)
     answer = h.proc.answer
     answer("gdbus ListTrackerTimers", S.gvariant_string(json.dumps(TIMERS)))
+    answer("gdbus TrackerStatus", tracker_status(TIMERS))
     answer("gdbus ListWindows", S.gvariant_string(json.dumps(WINDOWS)))
+    answer("gdbus GetWorkspaces", WORKSPACES_FULL)
     answer("wpctl get-volume @DEFAULT_AUDIO_SINK@", "Volume: 0.40\n")
     answer("wpctl get-volume @DEFAULT_AUDIO_SOURCE@",
            "Volume: 0.65 [MUTED]\n")
@@ -244,6 +387,30 @@ def history_world(h):
     S.TRANSLATOR.history = [dict(entry) for entry in HISTORY]
 
 
+def doctor_world(h):
+    empty_world(h)
+    install_fake_doctor()
+    h.proc.answer(f"{DOCTOR_CMD} --json", json.dumps(doctor_report()))
+    h.proc.answer("gdbus TrackerStatus", tracker_status([], "tracker_absent"))
+
+
+def resources_world(h):
+    empty_world(h)
+    S.install_fake_resources()
+
+
+def resources_fr_world(h):
+    resources_world(h)
+    h.lang = "fr"
+
+
+def old_ext_world(h):
+    """EMPTY, with an extension older than contract 1.7."""
+    empty_world(h)
+    h.proc.answer("gdbus GetWorkspaces", returncode=1,
+                  stderr=WORKSPACES_OLD)
+
+
 def launch_world(h):
     """EMPTY, and the terminal the TODO key opens is window 201."""
     empty_world(h)
@@ -278,6 +445,26 @@ def face_key(h, text):
         if face and face[1] == text:
             return key
     return None
+
+
+def home_key(h, text):
+    """The key showing `text` on the home screen, tapping MORE through
+    the home pages until one shows it; None after a whole round. On a
+    deck whose home buttons fit, no MORE shows and nothing is pressed."""
+    key = face_key(h, text)
+    seen = set()
+    while key is None:
+        more = next(
+            (k for k, f in enumerate(h.deck.rendering())
+             if f and f[1].startswith("MORE\n")),
+            None,
+        )
+        if more is None or h.deck.rendering()[more][1] in seen:
+            return None
+        seen.add(h.deck.rendering()[more][1])
+        tap(h, more)
+        key = face_key(h, text)
+    return key
 
 
 def shown_keys(h):
@@ -347,14 +534,14 @@ class Scenarios:
     def test_home_presses(self):
         def script(h):
             for label in HOME_LABELS:
-                key = face_key(h, label)
+                key = home_key(h, label)
                 if key is None:
                     continue
                 (tap_job if label in HOME_JOBS else tap)(h, key)
                 h.goto("idle")
             h.loop(1)  # the mic poll reads the source
             tap(h, face_key(h, "MIC\nOFF"))
-            key = face_key(h, "*\n1")
+            key = home_key(h, "*\n1")
             if key is not None:
                 tap_job(h, key)
 
@@ -375,7 +562,7 @@ class Scenarios:
 
     def test_flash(self):
         def script(h):
-            key = face_key(h, "DEV\nRELOAD")
+            key = home_key(h, "DEV\nRELOAD")
             h.press(key)
             h.run_threads()
             h.loop(1)  # the result flashes OK
@@ -387,7 +574,7 @@ class Scenarios:
 
     def test_todo_launch(self):
         def script(h):
-            key = face_key(h, "TODO")
+            key = home_key(h, "TODO")
             if key is None:
                 return
             # The terminal starts as a job; its result, back at +0 s,
@@ -431,7 +618,6 @@ class Scenarios:
             if total - 5 > 1:
                 tap_job(h, 1)
             h.loop(7)
-            tap(h, total - 5)  # CLEAN DASH
             tap_job(h, total - 3)  # NEW
             tap_job(h, total - 4)  # EXPT CSV
             csv_path = S.SANDBOX / "tmp" / "export" / "timers.csv"
@@ -590,6 +776,128 @@ class Scenarios:
 
         self.run_all("mpv_session__actions", FULL, full_world, script,
                      pages=("mpv_session",))
+
+    def test_resources_page(self):
+        def script(h):
+            total = h.deck.key_count()
+            gear, more = total - 1, total - 2
+            h.goto("resources")
+            h.loop(1)  # the page poll samples
+            for _ in range(4):  # MORE, past the last page back to 1
+                tap(h, more)
+            tap(h, gear)  # the gauge page
+            for key in (2, 0, gear, 3, 0):  # RING, BACK, GEAR, LINE, BACK
+                tap(h, key)
+            tap(h, 0)  # home
+
+        self.run_all("resources__page", RESOURCES, resources_world,
+                     script, pages=("resources", "resources_gauge"))
+
+    def test_resources_page_fr(self):
+        def script(h):
+            h.goto("resources")
+            h.loop(1)
+
+        self.run_all("resources__page_fr", RESOURCES + "; lang fr",
+                     resources_fr_world, script, pages=("resources",))
+
+    def test_resources_without_module(self):
+        def script(h):
+            h.goto("resources")
+            h.loop(1)
+            tap(h, h.deck.key_count() - 1)  # GEAR
+            tap(h, 1)  # BAR, the default, again
+            tap(h, 0)  # BACK
+
+        self.run_all("resources__na", EMPTY, empty_world, script,
+                     pages=("resources", "resources_gauge"))
+
+    def test_home_resources(self):
+        def script(h):
+            h.loop(1)  # the home poll's first CPU read
+            h.wait(2.1)
+            h.loop(1)  # the second: 37 %
+
+        self.run_all("home__resources", RESOURCES, resources_world, script)
+
+    def test_surveillance_page(self):
+        def script(h):
+            h.loop(1)  # the doctor's poll starts its probe
+            h.run_threads()  # --json: 2 problems open
+            h.target.kernel.record_failure("timers", "Demo toggle failed")
+            h.wait(120)
+            h.goto("surveillance")
+            tap_job(h, face_key(h, "TRACKER\n1"))  # ShowProbeLog
+            tap_job(h, h.deck.key_count() - 1)  # HIST: ShowAlertHistory
+            tap_job(h, 1)  # the newest alert: its group's log
+            tap(h, 0)  # BACK to the probes
+            tap(h, 0)  # home
+
+        self.run_all("surveillance__page", DOCTOR, doctor_world, script,
+                     pages=("surveillance", "surveillance_history"))
+
+    def test_surveillance_without_doctor(self):
+        def script(h):
+            h.goto("surveillance")
+            tap(h, h.deck.key_count() - 1)  # HIST: nothing yet
+
+        self.run_all("surveillance__empty", EMPTY, empty_world, script,
+                     pages=("surveillance", "surveillance_history"))
+
+    def test_doctor_repairs(self):
+        def script(h):
+            h.loop(1)
+            h.run_threads()
+            h.wait(2.1)
+            h.loop(1)  # the home render shows the DOCTOR tile
+            tap(h, face_key(h, "DOCTOR\n2"))
+            tap(h, face_key(h, "NO\nTRACKER"))
+            # OK TRACKER: GNOME's install, then --json finds it.
+            h.proc.answer(f"{DOCTOR_CMD} --json",
+                          json.dumps(doctor_report(tracker=True)))
+            h.proc.answer("gdbus TrackerStatus", tracker_status([]))
+            tap_job(h, face_key(h, "OK\nTRACKER"))
+            tap(h, face_key(h, "OTHER\nCOPY"))
+            h.proc.answer(f"{DOCTOR_CMD} --json", json.dumps(
+                doctor_report(tracker=True, service=True)))
+            tap_job(h, face_key(h, "OK\nRESTART"))  # then home
+
+        def world(h):
+            doctor_world(h)
+            h.proc.answer("gdbus-shell InstallRemoteExtension",
+                          S.gvariant_string("successful"))
+            h.proc.answer("systemctl --user restart demo-deck.service")
+
+        self.run_all("doctor__repairs", DOCTOR, world, script,
+                     pages=("doctor", "doctor_confirm"))
+
+    def test_workspaces_page(self):
+        def script(h):
+            total = h.deck.key_count()
+            h.goto("workspaces")
+            h.loop(1)  # the page poll reads the workspaces
+            more = face_key(h, "MORE\n1/2")
+            if more is not None:
+                tap(h, more)  # the second screen
+                tap(h, more)  # back to the first
+            tap_job(h, 2)  # the first workspace: ActivateWorkspace 0
+            tap_job(h, 1)  # RENAME: RenameWorkspace -1
+            tap(h, total - 1)
+            tap(h, 0)  # home
+            h.loop(1)  # the home poll reads them again
+
+        self.run_all("workspaces__page", FULL, full_world, script,
+                     pages=("workspaces",))
+
+    def test_workspaces_old_extension(self):
+        def script(h):
+            h.loop(1)  # the home poll: no such method
+            h.goto("workspaces")
+            tap(h, 1)  # RENAME: nothing to rename
+            h.loop(1)
+
+        self.run_all("workspaces__old", EMPTY + "; extension older than 1.7",
+                     old_ext_world, script, pages=("workspaces",))
 
     def test_todo_session_menu(self):
         def script(h):

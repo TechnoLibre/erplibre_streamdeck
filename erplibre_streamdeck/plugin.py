@@ -6,7 +6,13 @@ A plugin module exposes PLUGIN = Plugin(api=PLUGIN_API, ...). Its id is
 its file name; the loader sets it. Every callable receives a Context,
 and is called with the kernel lock held, except Poll.read (no Context,
 no lock) and threads the plugin starts itself (they take
-ctx.locked())."""
+ctx.locked()).
+
+PLUGIN_API 1 grows without breaking: what is added keeps the meaning of
+everything before it, and a plugin that ignores it works as before.
+Context.report() and Context.alerts() (the alert book, see alerts.py)
+and Context.dbus_ok are such additions; Context.flash(False, reason)
+now also records the reason as an alert of the plugin."""
 
 import time
 from contextlib import contextmanager
@@ -60,7 +66,8 @@ class HomeButton:
 class Fixture:
     """Keys a plugin places itself on the home screen.
     `place(geo, home_keys)` returns the keys, given each plugin's home
-    button key (-1 when it has none); face(ctx, key, index) returns a
+    button key on the home page shown (-1 when that page does not show
+    it), and runs again at each change of home page; face(ctx, key, index) returns a
     KeyFace or None (painted empty); press(ctx, key, index). A key
     already taken is skipped: ctx.fixture_keys are the keys the
     plugin's fixtures got."""

@@ -8,6 +8,67 @@ version that matters to ERPLibre and the GNOME extension is the one of
 ## [Unreleased]
 
 ### Added
+- Hot reload of the deck program, module `hot_reload`: when a `.py`
+  file of the package, of the user plugin directory or an imported
+  module of the repository root or of the ERPLibre checkout's
+  `script/` changes and the files have held still for 1 s, the changed
+  files are compiled in memory and the program imported once with
+  `--preflight` (every module and plugin a start imports); if both
+  pass, the deck is reset as on a stop and the process execs its new
+  code under the same PID. Broken code is journaled once and the old
+  code keeps running; a reloaded process whose start still fails waits
+  for a fix with the deck dark instead of exiting. SIGHUP does the same
+  (`systemctl --user reload`) and is ignored across the exec;
+  `ERPLIBRE_STREAMDECK_HOT_RELOAD=0` turns the file watcher off. The
+  controller now survives a SIGHUP; contract 1.3.
+- The Workspaces button and page, plugin `workspaces`: the home button
+  shows the active GNOME workspace's top-bar label, row or column
+  prefix included, on its colour, read every second from the
+  extension's `GetWorkspaces` while it shows. Its page has BACK,
+  RENAME, which opens the extension's rename dialog for the active
+  workspace (`RenameWorkspace(-1)`), and one key per workspace in its
+  colour, showing its `label` (its own row or column prefix included
+  when the extension's `workspace-grid-show-line` is on), the active
+  one framed, switching there on a press
+  (`ActivateWorkspace`); MORE pages through the workspaces a deck has
+  no room for. The deck now relies on the extension's contract 1.7;
+  contract 1.3. A negative argument of a D-Bus call now follows a
+  `--` on gdbus's command line, which otherwise reads it as an option.
+  The button and the page show no workspace while the extension's
+  interface is missing, rather than the last ones read.
+- An alert book in the kernel: the problems open now and the history of
+  the alerts, the 200 newest kept in
+  `$XDG_STATE_HOME/erplibre-home/alerts.json`. `Context.report()` opens
+  or resolves a problem by id and `Context.alerts()` reads the book;
+  `Context.flash(False, reason)` and a plugin's exception are recorded
+  as alerts of the plugin. A failure that reads as the extension's
+  D-Bus object missing is held 10 s and dropped when the object is
+  back. `PLUGIN_API` stays 1: these are additions.
+- The Surveillance page, plugin `surveillance`, home key SURV (the last
+  key when the home rows are full): one key per probe group, dim when
+  nothing is open, red or orange otherwise, opening its log in the
+  extension (`ShowProbeLog`); HIST lists the recent alerts and opens
+  them in the extension (`ShowAlertHistory`).
+- The doctor, plugin `doctor`: a dashboard tile while a problem it can
+  repair is open, a page of the open problems and a confirmation page
+  per problem. It runs ERPLibre's `erplibre_home_doctor.py --json`
+  every minute, and its repairs: GNOME's `InstallRemoteExtension` and
+  `EnableExtension`, the extension's `HotExit` and `HotReload`,
+  `systemctl --user`, and a terminal running `--run-repair`, which
+  shows the command and asks before any sudo. The deck relies on
+  `--repair-command` as well; contract 1.2.
+- The Resources page, plugin `resources`, home button RSRC: one gauge
+  per metric of ERPLibre's `script/todo/system_resources.py` (CPU, RAM,
+  disks, network, disk IO, temperatures, GPU, connectivity), coloured
+  green, orange or red by its share of its limits, grey N/A when it
+  cannot be read; MORE pages through the metrics a deck has no room
+  for. GEAR picks the gauge style, vertical bar (default), ring or
+  bottom line, kept as `resources_gauge` in `settings.json`; the RSRC
+  button draws the CPU share in the same style. nvidia-smi
+  and nmcli run in a thread of the plugin, only while the page shows.
+  The deck now relies on `system_resources.py` and on
+  `erplibre_home_doctor.py` (`--json`, `--run-repair`) of the checkout;
+  contract 1.2.
 - `deck_lock.py` runs as a command, `python3 -I deck_lock.py <program>
   <command> [arguments…]`: it holds the deck lock while the command and
   every process that inherits the lock run, passes SIGTERM and SIGINT to
@@ -29,6 +90,37 @@ version that matters to ERPLibre and the GNOME extension is the one of
   interpreter of the tests that run the real Stream Deck library.
 
 ### Changed
+- The TIMER home button is green while a tracker timer runs and brown
+  otherwise; the home dashboard no longer adds a tile per running
+  timer, and the timer page loses CLEAN DASH, which only hid those
+  tiles, giving its key back to the timer slots. Off the timer page,
+  the 2 s poll repaints only when a timer starts or stops.
+- The home screen pages its buttons when they outnumber the button
+  rows (row 0, and row 1 on a deck of three rows or more): the last
+  key of those rows is MORE with the page and the page count, and
+  each press shows the next buttons, the first after the last. A
+  button is no longer dropped by its order on a small deck (3x2, 4x2,
+  5x3). The dashboard keeps the same keys on every page; the page
+  shown survives renders and a visit to a plugin's page, and a new
+  kernel starts on the first. `Context.home_keys` and a fixture's
+  `place` see the page shown: a button of another page is -1. A deck
+  whose buttons fit, the XL among them, is unchanged; a keymap.json
+  layout has no pages. The SURV fixture takes the last key before the
+  other fixtures (order 5, was 90), so every home page without the
+  SURV button shows the alert colour; the layout shortcuts show only
+  on a deck of three rows or more, whose last row is not the one
+  holding the mic and that fixture.
+- The timers read `TrackerStatus` and add with
+  `AddTrackerTimerWithReason` (extension contract 1.6): a tracker that
+  does not answer shows its reason on the TIMER page in place of NO
+  TIMERS, and is reported as that problem; an older extension is read
+  as before.
+- The translator reports a missing speech-to-text backend or recorder
+  as the problem `translator_deps`, and resolves it once a recording
+  starts; REC looks for a backend again when it had none.
+- The TODO key tries ptyxis first, before gnome-terminal, kgx and xterm.
+- The home screen checks the extension's D-Bus interface every 30 s
+  while it is present, so NO EXT shows when it goes away.
 - `paths.STREAM_DECK_DIR` is now `paths.DECK_DIR`, the repository root;
   `paths.REPO_ROOT` and `paths.SETTINGS_LIB` are `None` without an
   ERPLibre checkout.
@@ -41,6 +133,22 @@ version that matters to ERPLibre and the GNOME extension is the one of
 - The speech-to-text guide is `TRANSLATOR.md` (formerly `gpt.md`).
 
 ### Fixed
+- A method an older extension lacks is now recognised whatever the
+  Shell's locale (`Reply.lacks`: the D-Bus error name and the method it
+  quotes, not the translated message), for Workspaces' EXT OLD and the
+  timers' fallback to `AddTrackerTimer`; an UnknownMethod quoting the
+  extension's object path or interface reads as the object gone, held
+  its grace delay, in any locale too.
+- A text argument reaches the extension unchanged: `dbus.call()` passes
+  each `str` to gdbus as a GVariant string literal. A bare JSON text
+  lost its backslash escapes, and one holding an escaped double quote
+  was refused (`ShowProbeLog`, `ApplyLayout`, `SendKeysToWindow`).
+- gdbus gets the call's timeout (`--timeout`): GNOME's consent dialog
+  of `InstallRemoteExtension` is no longer cut at D-Bus's 25 s default.
+  gdbus runs under `LC_ALL=C.UTF-8`, so its errors read the same under
+  any locale.
+- NEW adds one timer: `AddTrackerTimer` is tried only when the
+  extension lacks `AddTrackerTimerWithReason`, not after a timeout.
 - On their own, `translator_doctor.py`, `translator_test.py` and
   `translator_stream.py` name the manual steps of `TRANSLATOR.md`, or
   the whisper.cpp model download, instead of ERPLibre's make targets;

@@ -53,3 +53,33 @@ MPV_ACTIVE = (40, 100, 180)  # blue
 TODO_TERMINAL = (140, 90, 50)  # warm tan, distinct from claude/mpv
 ICON_WHITE = (255, 255, 255)
 ICON_RED = (220, 30, 30)
+TEXT_SHADOW = (0, 0, 0)
+# Resources page: its home button, the GEAR and MORE keys, and the
+# gauges. GAUGE_OK, GAUGE_WARN and GAUGE_CRIT follow system_resources'
+# level() ("ok", "warn", "crit"); GAUGE_NA is a gauge without a value.
+RES_TITLE = (30, 120, 110)
+GEAR = (70, 70, 90)
+MORE = (70, 90, 130)
+GAUGE_TRACK = (45, 45, 58)
+GAUGE_OK = (0, 170, 70)
+GAUGE_WARN = (230, 140, 0)
+GAUGE_CRIT = (210, 30, 30)
+GAUGE_NA = (110, 110, 110)
+GAUGE_CHOSEN = (0, 70, 120)
+# Surveillance and doctor: the home button, and the faces of a probe or
+# a problem by its state. SURV_OK is a probe that found nothing, dim;
+# SURV_UNKNOWN one never probed.
+SURV_TITLE = (50, 70, 110)
+SURV_BROKEN = (190, 30, 30)
+SURV_DEGRADED = (215, 120, 0)
+SURV_OK = (25, 55, 40)
+SURV_UNKNOWN = (38, 38, 46)
+SURV_HISTORY = (60, 70, 130)
+REPAIR_MANUAL = (70, 70, 85)
+# Workspaces: the home button before the first read, without an answer,
+# the RENAME key, and the colour that stands for the theme's (a
+# workspace without a colour of its own).
+WS_TITLE = (60, 90, 120)
+WS_NA = (70, 60, 60)
+WS_RENAME = (120, 90, 30)
+WS_THEME = (150, 150, 170)

@@ -10,6 +10,7 @@ import os
 import sys
 import random
 import shlex
+import signal
 import subprocess
 import threading
 import time
@@ -1320,9 +1321,21 @@ class StreamDeckController(object):
         return inter_webcam_thread
 
 
+def _sighup(_signum, _frame):
+    """SIGHUP is the service's reload (ExecReload), which the tiler
+    answers with a hot reload. The controller has none: it keeps running
+    instead of dying of the signal's default action."""
+    print(
+        "SIGHUP: the controller does not hot reload; restart the service",
+        file=sys.stderr,
+        flush=True,
+    )
+
+
 if __name__ == "__main__":
     deck_lock.acquire_or_exit("controller")
     deck_lock.exit_on_sigterm()
+    signal.signal(signal.SIGHUP, _sighup)
     _write_pidfile()
     atexit.register(_remove_pidfile)
     sdc = StreamDeckController()

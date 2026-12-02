@@ -547,16 +547,26 @@ class PollTest(KernelCase):
 
 
 class RecheckDbusTest(KernelCase):
-    def test_rechecks_while_missing_then_stops(self):
+    def test_rechecks_often_while_missing_then_slowly(self):
         dbus = FakeDbus(ok=False)
         k = self.kernel(dbus=dbus)
         self.assertEqual(1, dbus.checks)
         self.assertFalse(k.recheck_dbus(self.clock.now + 1))
         self.assertEqual(1, dbus.checks)
         dbus.ok = True
-        self.assertTrue(k.recheck_dbus(self.clock.now + K.DBUS_RECHECK_SEC))
-        self.assertFalse(k.recheck_dbus(self.clock.now + 100))
+        found_at = self.clock.now + K.DBUS_RECHECK_SEC
+        self.assertTrue(k.recheck_dbus(found_at))
+        self.assertFalse(k.recheck_dbus(found_at + K.DBUS_RECHECK_SEC))
         self.assertEqual(2, dbus.checks)
+        # Present, it is checked again every DBUS_OK_RECHECK_SEC: a
+        # reload that removes it shows on the deck.
+        self.assertFalse(k.recheck_dbus(found_at + K.DBUS_OK_RECHECK_SEC))
+        self.assertEqual(3, dbus.checks)
+        dbus.ok = False
+        self.assertTrue(
+            k.recheck_dbus(found_at + 2 * K.DBUS_OK_RECHECK_SEC)
+        )
+        self.assertFalse(k.dbus_ok)
 
     def test_recheck_runs_without_the_lock(self):
         """gdbus may wait for its timeout: a recheck under the lock

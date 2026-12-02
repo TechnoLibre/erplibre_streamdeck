@@ -54,9 +54,9 @@ GOLDEN_UPDATE = "update-from-package"
 # every one of them, so a missing plugin fails the scenarios.
 REPO_PLUGINS = frozenset(
     {
-        "a11y", "bluetooth", "claude_sessions", "dev_reload", "layouts",
-        "mpv_sessions", "sound", "timers", "tiling", "todo_terminals",
-        "translate",
+        "a11y", "bluetooth", "claude_sessions", "dev_reload", "doctor",
+        "layouts", "mpv_sessions", "resources", "sound", "surveillance",
+        "timers", "tiling", "todo_terminals", "translate", "workspaces",
     }
 )
 
@@ -68,6 +68,14 @@ GEOMETRIES = {(3, 2): 80, (4, 2): 120, (5, 3): 72, (8, 4): 96}
 DBUS_DEST = "org.gnome.Shell"
 DBUS_PATH = "/org/gnome/Shell/Extensions/ERPLibreHome"
 DBUS_IFACE = "org.gnome.Shell.Extensions.ERPLibreHome"
+# GNOME Shell's own extension service, which the doctor's repairs call:
+# its effect lines read "gdbus-shell <Method> <args...>".
+SHELL_DEST = SHELL_IFACE = "org.gnome.Shell.Extensions"
+SHELL_PATH = "/org/gnome/Shell/Extensions"
+
+# The test double of ERPLibre's script/todo/system_resources.py, which
+# the Resources plugin loads from the checkout (install_fake_resources).
+FAKE_RESOURCES = ROOT / "tests" / "fixtures" / "system_resources_fake.py"
 
 # The test double of ERPLibre's settings library, which the deck reads
 # streamdeck.conf through: install() puts it in paths.SETTINGS_LIB when
@@ -129,6 +137,14 @@ def wipe():
     ):
         (FAKE_REPO / name).write_text("", encoding="utf-8")
     (FAKE_DECK / "translator_stream.py").write_text("", encoding="utf-8")
+
+
+def install_fake_resources():
+    """Put FAKE_RESOURCES in the fake checkout as
+    script/todo/system_resources.py; wipe() removes it."""
+    target = FAKE_REPO / "script" / "todo" / "system_resources.py"
+    shutil.copyfile(FAKE_RESOURCES, target)
+    return target
 
 
 def normalize(text):
@@ -456,11 +472,49 @@ def gvariant_string(payload):
     return f"('{text}',)\n"
 
 
+_GVARIANT_ESCAPES = {
+    "\\": "\\", "'": "'", '"': '"', "n": "\n", "t": "\t", "r": "\r",
+    "b": "\b", "f": "\f",
+}
+
+
+def gvariant_arg(arg):
+    """The value gdbus reads from one argument of `gdbus call`, or None
+    when gdbus would not read it as the deck means it: an integer, or a
+    single-quoted GVariant string literal, decoded. A bare text is
+    None: gdbus quotes it without escaping its backslashes."""
+    if re.fullmatch(r"-?[0-9]+", arg):
+        return arg
+    if len(arg) < 2 or arg[0] != "'" or arg[-1] != "'":
+        return None
+    out, i, body = [], 0, arg[1:-1]
+    while i < len(body):
+        ch = body[i]
+        if ch == "'":
+            return None
+        if ch != "\\":
+            out.append(ch)
+            i += 1
+            continue
+        nxt = body[i + 1 : i + 2]
+        if nxt == "u" and re.fullmatch(r"[0-9a-fA-F]{4}", body[i + 2 : i + 6]):
+            out.append(chr(int(body[i + 2 : i + 6], 16)))
+            i += 6
+        elif nxt in _GVARIANT_ESCAPES:
+            out.append(_GVARIANT_ESCAPES[nxt])
+            i += 2
+        else:
+            return None
+    return "".join(out)
+
+
 class FakeProcesses:
     """Answers commands by the longest matching prefix of their effect
     line. A gdbus line is "gdbus <Method> <args...>", once its
-    destination, path and interface are checked; any other command is
-    its shell-quoted argv."""
+    destination, path and interface are checked, "gdbus-shell <Method>
+    <args...>" for GNOME Shell's extension service, its arguments as
+    gdbus reads them (gvariant_arg); an argument gdbus would misread
+    goes to `unknown`. Any other command is its shell-quoted argv."""
 
     def __init__(self):
         self.answers = {}
@@ -468,13 +522,26 @@ class FakeProcesses:
         self.unknown = []
         self.popens = []
 
-    def answer(self, prefix, stdout="", returncode=0):
-        self.answers[prefix] = (returncode, stdout)
+    def answer(self, prefix, stdout="", returncode=0, stderr=""):
+        self.answers[prefix] = (returncode, stdout, stderr)
 
     def line(self, argv):
         argv = [str(a) for a in argv]
         if argv[:1] != ["gdbus"]:
             return normalize(shlex.join(argv))
+        if (
+            "--method" in argv
+            and argv[argv.index("--dest") + 1] == SHELL_DEST
+            and argv[argv.index("--object-path") + 1] == SHELL_PATH
+        ):
+            at = argv.index("--method") + 1
+            iface, _, method = argv[at].rpartition(".")
+            if iface != SHELL_IFACE:
+                self.unknown.append(shlex.join(argv))
+            return normalize(
+                "gdbus-shell "
+                + shlex.join([method] + self._args(argv, argv[at + 1 :]))
+            )
         ok = (
             argv[argv.index("--dest") + 1] == DBUS_DEST
             and argv[argv.index("--object-path") + 1] == DBUS_PATH
@@ -483,12 +550,25 @@ class FakeProcesses:
             at = argv.index("--method") + 1
             iface, _, method = argv[at].rpartition(".")
             ok = ok and iface == DBUS_IFACE
-            words = [method] + argv[at + 1 :]
+            words = [method] + self._args(argv, argv[at + 1 :])
         else:
             words = [argv[1]]
         if not ok:
             self.unknown.append(shlex.join(argv))
         return normalize("gdbus " + shlex.join(words))
+
+    def _args(self, argv, args):
+        # "--" ends gdbus's options; what follows are the arguments.
+        if args[:1] == ["--"]:
+            args = args[1:]
+        out = []
+        for a in args:
+            value = gvariant_arg(a)
+            if value is None:
+                self.unknown.append("misread by gdbus: " + shlex.join(argv))
+                value = a
+            out.append(value)
+        return out
 
     def _lookup(self, line):
         self.calls.append(line)
@@ -496,17 +576,16 @@ class FakeProcesses:
             if line == prefix or line.startswith(prefix + " "):
                 return self.answers[prefix]
         self.unknown.append(line)
-        return 127, ""
+        return 127, "", ""
 
     def run(self, argv, capture_output=False, text=False, **kw):
-        code, out = self._lookup(self.line(argv))
+        code, out, err = self._lookup(self.line(argv))
         if not text:
-            out = out.encode()
-        empty = "" if text else b""
-        return subprocess.CompletedProcess(argv, code, out, empty)
+            out, err = out.encode(), err.encode()
+        return subprocess.CompletedProcess(argv, code, out, err)
 
     def check_output(self, argv, **kw):
-        code, out = self._lookup(self.line(argv))
+        code, out, _ = self._lookup(self.line(argv))
         if code:
             raise subprocess.CalledProcessError(code, argv, out.encode())
         return out.encode()

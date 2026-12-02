@@ -12,7 +12,13 @@ the plugins are shut down, DeviceManager is polled every
 REPLUG_POLL_SEC (more seldom for a deck that keeps vanishing as soon as
 it is back, see FLAP_SEC), and the first visual deck that answers gets
 a new kernel built with the same settings. The process, and the deck lock its
-caller took, stay for the whole wait; a SIGTERM or a Ctrl-C ends it."""
+caller took, stay for the whole wait; a SIGTERM or a Ctrl-C ends it.
+
+main(reloader) also asks a hot_reload.Reloader, while its deck is open
+and right after a deck comes back: a reload shuts down and resets the
+deck as on a stop, then replaces the process (hot_reload). While no deck
+is plugged in, a reload waits for one: the new process needs a deck to
+start on, and without one it would exit in NO_DECK_EXIT."""
 
 import subprocess
 import sys
@@ -234,7 +240,26 @@ def _run(deck, deck_settings):
     return kernel
 
 
-def main():
+class _Reload(Exception):
+    """Raised in main() to leave its loops for a reload; carries the
+    reason the journal gives."""
+
+
+def _ask(reloader):
+    """Raise _Reload when `reloader` (None: never) has a reason."""
+    if reloader is None:
+        return
+    reason = reloader.due()
+    if reason:
+        raise _Reload(reason)
+
+
+def main(reloader=None):
+    """Run the deck until a stop, a Ctrl-C or, with a `reloader`, a
+    reload: reloader.reexec() then runs after the deck is reset and
+    closed, and returns only when it is a test double. reloader.running
+    is set once the first kernel runs: what fails before is a failed
+    start (hot_reload.Reloader.wait_for_fix)."""
     deck = _first_visual()
     if not deck:
         print("No visual Stream Deck found.")
@@ -250,6 +275,7 @@ def main():
     # held was up (None for the deck found at start, which never counts
     # as a flap).
     poll_sec, back_at = REPLUG_POLL_SEC, None
+    reload_reason = None
     try:
         _open(deck)
         rows, cols = deck.key_layout()
@@ -257,6 +283,8 @@ def main():
 
         deck_settings = read_deck_settings()
         kernel = _run(deck, deck_settings)
+        if reloader is not None:
+            reloader.running = True
         if kernel.dbus_ok:
             print("D-Bus tiler extension detected!")
         else:
@@ -269,6 +297,7 @@ def main():
         while True:
             while deck.is_open():
                 time.sleep(OPEN_POLL_SEC)
+                _ask(reloader)
             gone, kernel, deck = kernel, None, None
             _shutdown_plugins(gone)
             if back_at is not None and time.monotonic() - back_at < FLAP_SEC:
@@ -276,11 +305,16 @@ def main():
             else:
                 poll_sec = REPLUG_POLL_SEC
             deck = _wait_for_deck(poll_sec)
+            _ask(reloader)
             kernel = _run(deck, deck_settings)
             back_at = time.monotonic()
             rows, cols = deck.key_layout()
             _journal(f"Stream Deck back: {deck.deck_type()} ({cols}x{rows})")
     except KeyboardInterrupt:
         pass
+    except _Reload as asked:
+        reload_reason = str(asked)
     finally:
         _shutdown(kernel, deck)
+    if reload_reason is not None:
+        reloader.reexec(reload_reason)

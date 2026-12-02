@@ -297,10 +297,13 @@ def _handle_confirm(ctx, key):
 
 def _shortcut_place(geo, home_keys):
     """The three slot shortcuts: last row, starting under the LAYOUT
-    key; none when the LAYOUT key is absent or the three do not fit
-    in the row."""
+    key; none when the LAYOUT key is absent, the three do not fit in
+    the row, or the deck has fewer than three rows. On a two-row deck
+    the last row is the one right under the buttons, where the mic
+    takes the first key and the SURV fixture the last: the shortcuts
+    would lose a slot there, so the LAYOUT page alone loads them."""
     lk = home_keys.get("layouts", -1)
-    if lk < 0 or geo.rows < 2 or lk + NUM_LAYOUT_SLOTS > geo.cols:
+    if lk < 0 or geo.rows < 3 or lk + NUM_LAYOUT_SLOTS > geo.cols:
         return []
     base = (geo.rows - 1) * geo.cols + lk
     return [base + i for i in range(NUM_LAYOUT_SLOTS)]

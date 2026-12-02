@@ -1,6 +1,6 @@
 # Contract between the deck program and ERPLibre
 
-**Contract version: 1.1**
+**Contract version: 1.3**
 
 The deck program runs on its own (see `README.md`). ERPLibre also clones
 this repository at `script/stream_deck/deck/`, by Google Repo or by
@@ -82,14 +82,33 @@ deck flashes ERR, and key 0 of the controller prints a line.
      `erplibre_streamdeck.ui.icons.ICONS`. The models are every deck with
      a screen the Stream Deck library knows, by USB product id in 4
      lowercase hex digits. What a plugin prints at import goes to stderr;
+   - `--preflight`: imports every module of the package and the plugins
+     the loader loads, as a start does, then exits 0; an import error
+     exits 1 with its traceback on stderr;
    - `-h`, `--help`: the usage, the settings file and the exit codes on
      stdout, exit 0;
-   - any other argument, or `--list-plugins` with `--catalog`: the usage
-     on stderr, exit 2.
+   - any other argument, or two of `--list-plugins`, `--catalog` and
+     `--preflight`: the usage on stderr, exit 2.
 
-   `--list-plugins`, `--catalog` and `--help` neither open a deck nor
+   `--list-plugins`, `--catalog`, `--preflight` and `--help` neither
+   open a deck nor
    take the deck lock; `--help` and a bad argument import neither the
    Stream Deck library nor Pillow.
+
+   **Reload.** Without an option, SIGHUP reloads the program: once every
+   watched file compiles and `--preflight` exits 0, the deck is reset
+   and closed as on SIGTERM and the process execs the same interpreter
+   and arguments, keeping its PID, then takes the deck lock again.
+   Broken code is journaled and the old code keeps running. A change of
+   one of its `.py` files does the same by itself, once the files have
+   held still for 1 s, unless `ERPLIBRE_STREAMDECK_HOT_RELOAD` is `0`,
+   `off`, `false` or `no`. While no deck is plugged in, the reload waits
+   for one. A process started by a reload whose start still fails does
+   not exit: it keeps its PID and the lock, journals the error with the
+   deck dark, and reloads on the next change or SIGHUP. SIGHUP is
+   ignored from the exec until the new process can answer it, and
+   `erplibre_home_deck.sh` starts the program with SIGHUP ignored. The
+   controller answers SIGHUP with a line on stderr and keeps running.
 3. **Controller command line,** `python erplibre_controller.py`: no
    option takes the deck lock as `controller` and drives every deck with
    a screen; `-h` and `--help` print the usage and exit 0, any other
@@ -158,16 +177,23 @@ deck flashes ERR, and key 0 of the controller prints a line.
      unreadable file, another `format`, or a model absent gives the
      automatic layout; an invalid entry is skipped. Dials and the touch
      screen are outside format 1; the controller ignores the file.
-   - `~/.config/erplibre-home/settings.json` (display style, accessibility
-     and `translator_*` keys) and `layouts.json` (window layouts): the
-     deck's own, each replaced atomically. Another program that writes
+   - `~/.config/erplibre-home/settings.json` (display style, accessibility,
+     `translator_*` keys and `resources_gauge`, the gauge style of the
+     Resources page: `bar`, `ring` or `line`, any other value reading as
+     `bar`) and `layouts.json` (window layouts): the deck's own, each
+     replaced atomically. Another program that writes
      `settings.json` reloads it and changes only its own keys.
    - `~/.config/erplibre-home/translator-history.json`: the translator's
      history.
    - `$XDG_STATE_HOME/erplibre-home/` (`~/.local/state` when unset):
      `todo_terminals.json`, the TODO terminals the deck opened, and
-     `todo/`, their logs, both written by the deck; `claude/` and `mpv/`,
-     records the deck reads, as the extension's contract states.
+     `todo/`, their logs, both written by the deck; `alerts.json`, the
+     deck's alert history (format 1: `{"format": 1, "entries":
+     [<entry>]}`, the 200 newest, oldest first, an entry being `{"time",
+     "severity", "probe_id", "problem_id", "message", "detail",
+     "source", "plugin"}`), written by the deck only and replaced
+     atomically; `claude/` and `mpv/`, records the deck reads, as the
+     extension's contract states.
 8. **Python modules** ERPLibre imports, with the repository root on
    `sys.path`: `erplibre_streamdeck.keymap` (`FORMAT`, `MAX_MODELS`,
    `LABEL_MAX`, `PLUGIN_ID`, `FIXED_ACTIONS`, `Entry`, `load`,
@@ -178,7 +204,9 @@ deck flashes ERR, and key 0 of the controller prints a line.
    `erplibre_streamdeck.paths` import only the standard library. The deck
    calls the extension only through `erplibre_streamdeck/dbus.py`
    (`dbus.call("<Method>", …)` with a literal method name) and
-   `translator.py`, which ERPLibre's tests read to check those names.
+   `translator.py`, which ERPLibre's tests read to check those names;
+   GNOME Shell's own `org.gnome.Shell.Extensions` service, outside the
+   extension's contract, only through `dbus.shell_call`.
 
 ## What the deck relies on
 
@@ -195,12 +223,59 @@ deck flashes ERR, and key 0 of the controller prints a line.
      terminals of the deck; `script/todo/source_todo.sh`, run from the
      checkout, for key 0 of the controller;
    - the make targets `streamdeck_translator_install_*`, which the
-     translator's messages name.
+     translator's messages name;
+   - `script/todo/system_resources.py`, the workstation's metrics, which
+     the Resources plugin loads by its path with `REPO_ROOT` appended to
+     `sys.path` (standard library only, plus `script.todo` modules of
+     the checkout). It names `Sampler(repo_root=…)` with `sample()`, a
+     list of metric dicts `{id, kind, label, value, low, high, unit,
+     text, available, device}` sorted by `ORDER`, a metric the host lacks
+     being absent and one unreadable this time `available` false;
+     `fraction(m)`, `level(m)` (`ok`, `warn`, `crit`, `na`), `metric(…)`,
+     `sort_metrics(metrics)`, `read_cpu_times()`, `cpu_percent(prev,
+     cur)`, `has_nvidia()`, and the two reads that run a command,
+     `nvidia_metrics()` (None without nvidia-smi, `[]` on failure) and
+     `internet_metric()` (None without nmcli), which the deck calls from
+     a thread of its own. Without the file, or when it lacks one of these
+     names, the Resources page shows its gauges as N/A and the rest of
+     the deck works;
+   - `script/todo/erplibre_home_doctor.py`, run with
+     `.venv.erplibre/bin/python` from the checkout: `--json` prints the
+     catalogue of problems (format `version` 1: `problems`, each with
+     `id` and `group` of the pattern `[a-z][a-z0-9_.-]{0,63}`,
+     `severity` `broken` or `degraded`, `source`, `title`, `detail`,
+     `probe_ok` true, false or null, and its `repairs`, each with `id`,
+     `kind`, `label`, `command`, `sudo`, and `uuid`, `method` or `argv`
+     by kind); `--repair-command <repair-id>` prints the exact command
+     of a terminal repair, exit 0, and exits 2 for any other; and
+     `--run-repair <repair-id>`, run inside a terminal the deck opens,
+     shows the command, asks before running it and exits 1 when
+     declined, 2 when the repair is not a terminal one. `--json` reads
+     the journal and calls gdbus and systemctl: the deck runs it every
+     minute in a thread, away from the kernel lock. The kinds the deck
+     runs are `dbus_install_extension`, `gnome_extension_enable`,
+     `extension_hot_exit`, `extension_reload`, `systemctl_user` (verbs
+     `start`, `restart`, `reset-failed`) and `terminal`; `manual` is
+     shown, never run. Without the file the Surveillance page shows
+     what the deck records itself, and the doctor tile never shows.
 2. **From the GNOME extension:** the D-Bus object `/org/gnome/Shell/
    Extensions/ERPLibreHome`, interface
    `org.gnome.Shell.Extensions.ERPLibreHome`, on `org.gnome.Shell`, and
    the methods of its contract's table. Without the extension a key that
-   needs it flashes ERR; the rest of the deck works.
+   needs it flashes ERR; the rest of the deck works. The timers read
+   `TrackerStatus` and add with `AddTrackerTimerWithReason`, and the
+   Surveillance and doctor pages open `ShowProbeLog` and
+   `ShowAlertHistory` (the extension's contract 1.6); with an older
+   extension the timers fall back to `ListTrackerTimers` and
+   `AddTrackerTimer`, without a reason, and the log windows do not
+   open. The Workspaces button and page read `GetWorkspaces`, rename
+   with `RenameWorkspace(-1)` and switch with `ActivateWorkspace`
+   (the extension's contract 1.7); with an older extension the button
+   reads EXT OLD and the page offers no workspace.
+3. **From GNOME Shell,** on `org.gnome.Shell.Extensions`, object
+   `/org/gnome/Shell/Extensions`: `InstallRemoteExtension(uuid)`, whose
+   consent dialog the user answers, and `EnableExtension(uuid)`, both
+   only on a repair the user confirmed on the deck.
 
 ## Changing this contract
 

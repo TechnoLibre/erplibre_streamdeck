@@ -25,11 +25,15 @@ from erplibre_streamdeck.plugin import (  # noqa: E402
     HomeButton,
     KeyFace,
     LoadedPlugin,
+    Page,
     Plugin,
     PLUGIN_API,
     TileProvider,
 )
 from erplibre_streamdeck.ui import render  # noqa: E402
+from erplibre_streamdeck.plugins import layouts  # noqa: E402
+from erplibre_streamdeck.plugins import sound  # noqa: E402
+from erplibre_streamdeck.plugins import surveillance  # noqa: E402
 
 # The repository's home buttons, by order, as the single file lays them.
 ORDERS = {
@@ -43,6 +47,13 @@ def face(label):
     return lambda ctx: KeyFace((1, 1, 1), label)
 
 
+def real_fixture(module, face_):
+    """The order and the place of `module`'s fixture, as the plugin
+    declares them, with a face that reads no state."""
+    fx = module.PLUGIN.fixtures[0]
+    return Fixture(fx.order, fx.place, face_, lambda ctx, key, i: None)
+
+
 def plugins(off=()):
     out = []
     for pid, order in ORDERS.items():
@@ -50,23 +61,12 @@ def plugins(off=()):
             continue
         fixtures = []
         if pid == "sound":
-            fixtures.append(Fixture(
-                10,
-                lambda geo, hk: (
-                    [(geo.rows - 1) * geo.cols] if geo.rows >= 2 else []
-                ),
-                lambda ctx, key, i: KeyFace((2, 2, 2), "MIC"),
-                lambda ctx, key, i: None,
+            fixtures.append(real_fixture(
+                sound, lambda ctx, key, i: KeyFace((2, 2, 2), "MIC"),
             ))
         if pid == "layouts":
-            def place(geo, hk):
-                lk = hk.get("layouts", -1)
-                if lk < 0 or geo.rows < 2 or lk + 3 > geo.cols:
-                    return []
-                base = (geo.rows - 1) * geo.cols + lk
-                return [base + i for i in range(3)]
-            fixtures.append(Fixture(
-                20, place, lambda ctx, key, i: None, lambda c, k, i: None,
+            fixtures.append(real_fixture(
+                layouts, lambda ctx, key, i: None,
             ))
         button = HomeButton(order, face(pid), lambda ctx: None)
         out.append(LoadedPlugin(
@@ -81,30 +81,38 @@ def plugins(off=()):
 class AllocationTest(unittest.TestCase):
     """The single file's facts (map-tests.md §4 "Geometry facts")."""
 
+    # (home keys of the first home page, fixture keys, pool, MORE key).
     EXPECT = {
-        (3, 2): ({"tiling": 0, "timers": 1, "dev_reload": 2}, [3], [4, 5]),
-        (4, 2): ({"sound": 3}, [4], [5, 6, 7]),
+        (3, 2): (
+            {"tiling": 0, "timers": 1, "dev_reload": -1}, [3], [4, 5], 2,
+        ),
+        (4, 2): (
+            {"timers": 1, "dev_reload": 2, "sound": -1}, [4], [5, 6, 7], 3,
+        ),
         (5, 3): (
             {"layouts": 4, "a11y": 5, "bluetooth": 6, "translate": 7,
              "todo_terminals": 8},
             [10],
             [9, 11, 12, 13, 14],
+            None,
         ),
         (8, 4): (
             {"translate": 7, "todo_terminals": 8},
             [24, 28, 29, 30],
             list(range(9, 24)) + [25, 26, 27, 31],
+            None,
         ),
     }
 
     def test_geometries(self):
-        for (cols, rows), (keys, fixed, pool) in self.EXPECT.items():
+        for (cols, rows), (keys, fixed, pool, more) in self.EXPECT.items():
             geo = Geometry(cols, rows, cols * rows)
             alloc = home.allocate(geo, plugins())
             for pid, key in keys.items():
                 self.assertEqual(key, alloc.home_keys[pid], (cols, pid))
             self.assertEqual(fixed, sorted(alloc.fixtures), (cols, rows))
             self.assertEqual(pool, alloc.pool, (cols, rows))
+            self.assertEqual(more, alloc.more, (cols, rows))
 
     def test_tile_and_timer_never_share_a_key(self):
         for cols, rows in S.GEOMETRIES:
@@ -132,6 +140,189 @@ class AllocationTest(unittest.TestCase):
         alloc = home.allocate(geo, plugins(off=("tiling", "sound")))
         self.assertEqual(2, alloc.home_keys["layouts"])
         self.assertEqual([26, 27, 28], sorted(alloc.fixtures))
+
+
+def twelve():
+    """plugins() and three buttons more, the last with a fixture on the
+    last key while the home page shown holds no button of its own, as
+    the repository's twelve home buttons."""
+    out = plugins()
+    for pid, order in (("workspaces", 95), ("resources", 100),
+                       ("surveillance", 105)):
+        fixtures = []
+        if pid == "surveillance":
+            fixtures.append(real_fixture(
+                surveillance, lambda ctx, key, i: KeyFace((4, 4, 4), "SURV"),
+            ))
+        out.append(LoadedPlugin(
+            pid,
+            Plugin(api=PLUGIN_API,
+                   home_button=HomeButton(order, face(pid), lambda c: None),
+                   fixtures=fixtures),
+            "repo",
+            Path(f"{pid}.py"),
+        ))
+    return out
+
+
+TWELVE = [lp.id for lp in sorted(
+    twelve(), key=lambda lp: lp.plugin.home_button.order
+)]
+
+
+class HomePagesTest(unittest.TestCase):
+    """Home buttons that outnumber the button rows page behind MORE."""
+
+    # Deck -> (MORE key, buttons per page, page count) for twelve().
+    EXPECT = {
+        (3, 2): (2, 2, 6),
+        (4, 2): (3, 3, 4),
+        (5, 3): (9, 9, 2),
+        (8, 4): (None, 16, 1),
+    }
+
+    def setUp(self):
+        stack = contextlib.ExitStack()
+        self.addCleanup(stack.close)
+        stack.enter_context(
+            mock.patch.object(render, "set_key", S.recorder())
+        )
+        stack.enter_context(contextlib.redirect_stderr(io.StringIO()))
+
+    def kernel(self, cols, rows, extra=()):
+        self.deck = S.FakeDeck(cols, rows)
+        with mock.patch.object(K, "dbus_mod", mock.Mock(available=bool)):
+            return K.Kernel(self.deck, twelve() + list(extra))
+
+    def shown(self, k):
+        """The plugin ids of the home page shown, in key order."""
+        return [pid for _, (pid, _) in sorted(k.home.buttons.items())]
+
+    def test_every_button_on_one_page_in_order(self):
+        for (cols, rows), (more, per, pages) in self.EXPECT.items():
+            with self.subTest(deck=f"{cols}x{rows}"):
+                k = self.kernel(cols, rows)
+                self.assertEqual(more, k.home.more)
+                self.assertEqual(pages, k.home.pages)
+                seen = []
+                for page in range(pages):
+                    k.render()
+                    ids = self.shown(k)
+                    self.assertLessEqual(len(ids), per)
+                    self.assertEqual(
+                        list(range(len(ids))), sorted(k.home.buttons)
+                    )
+                    if more is not None:
+                        self.assertEqual(
+                            f"MORE\n{page + 1}/{pages}",
+                            self.deck.rendering()[more][1],
+                        )
+                        self.assertIsNone(k.home.owner(more))
+                        k.handle_key(more, True)
+                    seen += ids
+                self.assertEqual(TWELVE, seen)
+                self.assertEqual(0, k.home.page, "after the last, the first")
+
+    def test_home_keys_follow_the_page_shown(self):
+        k = self.kernel(4, 2)
+        self.assertEqual(0, k.home.home_keys["tiling"])
+        self.assertEqual(-1, k.home.home_keys["sound"])
+        k.handle_key(3, True)
+        self.assertEqual(-1, k.home.home_keys["tiling"])
+        self.assertEqual(0, k.home.home_keys["sound"])
+        self.assertEqual(set(TWELVE), set(k.home.home_keys))
+
+    def test_the_dashboard_keys_stay_on_every_page(self):
+        """The last page leaves keys of the button rows free: they stay
+        empty, the dashboard does not move up into them."""
+        k = self.kernel(5, 3)
+        first = list(k.home.pool)
+        k.handle_key(9, True)
+        self.assertEqual(["workspaces", "resources", "surveillance"],
+                         self.shown(k))
+        # Key 14 joins the pool: SURV's fixture leaves it on the page
+        # that shows the SURV button.
+        self.assertEqual(first + [14], list(k.home.pool))
+        self.assertTrue(all(key >= 10 for key in k.home.pool))
+        self.assertEqual("", self.deck.rendering()[5][1])
+
+    def test_the_surv_fixture_shows_on_the_pages_without_surv(self):
+        k = self.kernel(5, 3)
+        self.assertEqual([14], sorted(k.home.fixtures)[-1:])
+        k.handle_key(9, True)
+        self.assertNotIn(14, k.home.fixtures)
+        self.assertIn(14, k.home.pool)
+
+    def test_every_page_shows_surv_and_whole_layout_shortcuts(self):
+        """The alert colour on every home page, as the SURV button or
+        its fixture on the last key, LAYOUT's page included; the layout
+        shortcuts come three or not at all, and never on a two-row
+        deck, whose last row holds the mic and the SURV fixture."""
+        for cols, rows in self.EXPECT:
+            with self.subTest(deck=f"{cols}x{rows}"):
+                k = self.kernel(cols, rows)
+                last = cols * rows - 1
+                for _ in range(k.home.pages):
+                    k.render()
+                    owners = {f[0] for f in k.home.fixtures.values()}
+                    if "surveillance" in self.shown(k):
+                        self.assertNotIn("surveillance", owners)
+                    else:
+                        self.assertEqual(
+                            "surveillance", k.home.fixtures[last][0]
+                        )
+                    shortcuts = [
+                        key for key, (pid, _, _) in k.home.fixtures.items()
+                        if pid == "layouts"
+                    ]
+                    self.assertIn(len(shortcuts), (0, 3))
+                    if rows < 3:
+                        self.assertEqual([], shortcuts)
+                    if k.home.more is not None:
+                        k.handle_key(k.home.more, True)
+
+    def test_back_home_shows_the_page_of_the_button_pressed(self):
+        pages = LoadedPlugin("pager_probe", Plugin(
+            api=PLUGIN_API,
+            pages=[Page("probe", None, lambda ctx: None,
+                        lambda ctx, key: ctx.home())],
+            home_button=HomeButton(
+                99, face("probe"), lambda ctx: ctx.goto("probe")
+            ),
+        ), "repo", Path("pager_probe.py"))
+        k = self.kernel(4, 2, extra=[pages])
+        while "pager_probe" not in self.shown(k):
+            k.handle_key(k.home.more, True)
+        page = k.home.page
+        key = k.home.home_keys["pager_probe"]
+        k.handle_key(key, True)
+        self.assertEqual("probe", k.page_id)
+        k.render()  # renders elsewhere keep the home page
+        k.handle_key(0, True)
+        self.assertEqual(K.HOME, k.page_id)
+        self.assertEqual(page, k.home.page)
+        self.assertEqual("probe", self.deck.rendering()[key][1])
+
+    def test_a_new_kernel_starts_on_the_first_page(self):
+        k = self.kernel(3, 2)
+        k.handle_key(2, True)
+        self.assertEqual(1, k.home.page)
+        self.assertEqual(0, self.kernel(3, 2).home.page)
+
+    def test_busy_mark_stays_with_its_button(self):
+        k = self.kernel(4, 2)
+        k.busy["timers"] = (K.HOME, 1)
+        k.render()
+        self.assertEqual("…", self.deck.rendering()[1][1])
+        k.handle_key(3, True)
+        self.assertNotEqual("…", self.deck.rendering()[1][1])
+
+    def test_a_layout_has_no_pages(self):
+        geo = Geometry(3, 2, 6)
+        layout = [keymap.Entry(0, "plugin:surveillance")]
+        alloc = home.allocate(geo, twelve(), layout=layout)
+        self.assertIsNone(alloc.more)
+        self.assertEqual(1, alloc.pages)
 
 
 class DashboardTest(unittest.TestCase):
@@ -397,7 +588,7 @@ class LayoutAllocationTest(unittest.TestCase):
         single file's facts is laid out as before."""
         with tempfile.TemporaryDirectory() as tmp:
             data = keymap.load(Path(tmp) / "keymap.json")
-        for (cols, rows), (keys, fixed, pool) in (
+        for (cols, rows), (keys, fixed, pool, _) in (
             AllocationTest.EXPECT.items()
         ):
             geo = Geometry(cols, rows, cols * rows)

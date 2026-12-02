@@ -50,9 +50,9 @@
       "timer"
      ],
      [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
+      "465a82",
+      "MORE\n1/6",
+      null
      ],
      [
       "642828",
@@ -65,9 +65,9 @@
       null
      ],
      [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
@@ -179,9 +179,9 @@
       "timer"
      ],
      [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
+      "465a82",
+      "MORE\n1/6",
+      null
      ],
      [
       "642828",
@@ -194,17 +194,17 @@
       null
      ],
      [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
     ],
     "files": {
@@ -238,14 +238,14 @@
       "tile"
      ],
      [
-      "783c00",
+      "00a028",
       "TIMER",
       "timer"
      ],
      [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
+      "465a82",
+      "MORE\n1/6",
+      null
      ],
      [
       "c80000",
@@ -258,9 +258,9 @@
       null
      ],
      [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    }
@@ -319,9 +319,9 @@
       "dev_reload"
      ],
      [
-      "643cb4",
-      "SOUND",
-      "sound"
+      "465a82",
+      "MORE\n1/4",
+      null
      ],
      [
       "642828",
@@ -339,9 +339,9 @@
       "robot"
      ],
      [
-      "00838f",
-      "Write the demo",
-      "robot"
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
@@ -468,9 +468,9 @@
       "dev_reload"
      ],
      [
-      "643cb4",
-      "SOUND",
-      "sound"
+      "465a82",
+      "MORE\n1/4",
+      null
      ],
      [
       "642828",
@@ -488,17 +488,17 @@
       "robot"
      ],
      [
-      "00838f",
-      "Write the demo",
-      "robot"
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
     ],
     "files": {
@@ -532,7 +532,7 @@
       "tile"
      ],
      [
-      "783c00",
+      "00a028",
       "TIMER",
       "timer"
      ],
@@ -542,9 +542,9 @@
       "dev_reload"
      ],
      [
-      "643cb4",
-      "SOUND",
-      "sound"
+      "465a82",
+      "MORE\n1/4",
+      null
      ],
      [
       "c80000",
@@ -562,9 +562,9 @@
       "robot"
      ],
      [
-      "00838f",
-      "Write the demo",
-      "robot"
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    }
@@ -653,13 +653,18 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
+      "465a82",
+      "MORE\n1/2",
       null
      ],
      [
       "642828",
       "MIC\nN/A",
+      null
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
       null
      ],
      [
@@ -673,14 +678,9 @@
       "robot"
      ],
      [
-      "8c5a32",
-      "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
@@ -872,13 +872,18 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
+      "465a82",
+      "MORE\n1/2",
       null
      ],
      [
       "642828",
       "MIC\nN/A",
+      null
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
       null
      ],
      [
@@ -892,22 +897,17 @@
       "robot"
      ],
      [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
     ],
     "files": {
@@ -941,7 +941,7 @@
       "tile"
      ],
      [
-      "783c00",
+      "00a028",
       "TIMER",
       "timer"
      ],
@@ -981,14 +981,19 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
+      "465a82",
+      "MORE\n1/2",
       null
      ],
      [
       "c80000",
       "MIC\nOFF",
       "mic_off"
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
+      null
      ],
      [
       "d4a017",
@@ -1001,14 +1006,9 @@
       "robot"
      ],
      [
-      "00a028",
-      "Writin\n02:05",
-      "timer"
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      "timer"
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    }
@@ -1097,6 +1097,21 @@
       null
      ],
      [
+      "3c5a78",
+      "WKSP",
+      null
+     ],
+     [
+      "1e786e",
+      "RSRC",
+      "resources"
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -1114,21 +1129,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -1486,6 +1486,21 @@
       null
      ],
      [
+      "3c5a78",
+      "WKSP",
+      null
+     ],
+     [
+      "1e786e",
+      "RSRC",
+      "resources"
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -1499,21 +1514,6 @@
       "00838f",
       "Write the demo",
       "robot"
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
      ],
      [
       "14141e",
@@ -1605,8 +1605,9 @@
    {
     "do": "loop 1",
     "effects": [
-     "gdbus ListTrackerTimers",
+     "gdbus GetWorkspaces",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
     ],
     "files": {
@@ -1640,7 +1641,7 @@
       "tile"
      ],
      [
-      "783c00",
+      "00a028",
       "TIMER",
       "timer"
      ],
@@ -1680,6 +1681,39 @@
       null
      ],
      [
+      "235b37",
+      "R2 · Code",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         13
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "1e786e",
+      "RSRC",
+      "resources"
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -1693,21 +1727,6 @@
       "00838f",
       "Write the demo",
       "robot"
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      "timer"
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      "timer"
-     ],
-     [
-      "14141e",
-      "",
-      null
      ],
      [
       "14141e",

@@ -3,6 +3,8 @@
 """Icon painters of the deck keys. A painter takes (draw, w, h) and draws
 in the key's pixel box; ICONS maps a name to its painter."""
 
+import math
+
 from erplibre_streamdeck.ui import colors
 
 
@@ -68,7 +70,6 @@ def icon_dev_reload(draw, w, h):
     # Arc ~300° leaving a gap top-right for the arrowhead
     draw.arc(box, 30, 320, fill=colors.ICON_WHITE, width=stroke)
     # Arrowhead at the end of the arc (top-right area, angle 30°)
-    import math
     a = math.radians(30)
     tip = (cx + r * math.cos(a), cy + r * math.sin(a))
     size = w * 0.13
@@ -238,6 +239,72 @@ def icon_robot(draw, w, h):
     )
 
 
+def icon_resources(draw, w, h):
+    """Three bars of a bar chart on a baseline."""
+    base = h * 0.78
+    for x0, top in ((0.18, 0.48), (0.41, 0.24), (0.64, 0.36)):
+        draw.rectangle(
+            (w * x0, h * top, w * (x0 + 0.18), base),
+            fill=colors.ICON_WHITE,
+        )
+    draw.line(
+        (w * 0.12, base, w * 0.88, base),
+        fill=colors.ICON_WHITE, width=max(2, int(w * 0.04)),
+    )
+
+
+def icon_gear(draw, w, h):
+    """A ring with eight teeth around a hole: the settings key."""
+    cx, cy = w / 2, h / 2
+    r = min(w, h) * 0.24
+    stroke = max(3, int(w * 0.09))
+    tooth = max(3, int(w * 0.10))
+    for i in range(8):
+        a = math.radians(i * 45)
+        draw.line(
+            (
+                cx + r * math.cos(a), cy + r * math.sin(a),
+                cx + r * 1.45 * math.cos(a), cy + r * 1.45 * math.sin(a),
+            ),
+            fill=colors.ICON_WHITE, width=tooth,
+        )
+    draw.ellipse(
+        (cx - r, cy - r, cx + r, cy + r),
+        outline=colors.ICON_WHITE, width=stroke,
+    )
+
+
+def icon_surveillance(draw, w, h):
+    """An eye: an almond outline around a filled pupil."""
+    stroke = max(2, int(w * 0.05))
+    draw.arc(
+        (w * 0.12, h * 0.28, w * 0.88, h * 0.92), 200, 340,
+        fill=colors.ICON_WHITE, width=stroke,
+    )
+    draw.arc(
+        (w * 0.12, h * 0.08, w * 0.88, h * 0.72), 20, 160,
+        fill=colors.ICON_WHITE, width=stroke,
+    )
+    r = min(w, h) * 0.12
+    cx, cy = w / 2, h / 2
+    draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=colors.ICON_WHITE)
+
+
+def icon_doctor(draw, w, h):
+    """A medical cross in a ring."""
+    cx, cy = w / 2, h / 2
+    r = min(w, h) * 0.36
+    draw.ellipse(
+        (cx - r, cy - r, cx + r, cy + r),
+        outline=colors.ICON_WHITE, width=max(2, int(w * 0.05)),
+    )
+    arm, half = r * 0.62, r * 0.2
+    draw.rectangle((cx - half, cy - arm, cx + half, cy + arm),
+                   fill=colors.ICON_WHITE)
+    draw.rectangle((cx - arm, cy - half, cx + arm, cy + half),
+                   fill=colors.ICON_WHITE)
+
+
 ICONS = {
     "mic_on": icon_mic,
     "mic_off": icon_mic_off,
@@ -250,4 +317,8 @@ ICONS = {
     "bt": icon_bt,
     "translator": icon_translator,
     "robot": icon_robot,
+    "resources": icon_resources,
+    "gear": icon_gear,
+    "surveillance": icon_surveillance,
+    "doctor": icon_doctor,
 }

@@ -50,9 +50,9 @@
       "timer"
      ],
      [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
+      "465a82",
+      "MORE\n1/6",
+      null
      ],
      [
       "642828",
@@ -65,9 +65,9 @@
       null
      ],
      [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
@@ -107,18 +107,18 @@
     "page": "idle",
     "screen": [
      [
-      "0050a0",
-      "TILE",
-      "tile"
+      "a02878",
+      "DEV\nRELOAD",
+      "dev_reload"
      ],
      [
-      "783c00",
-      "TIMER",
-      "timer"
+      "643cb4",
+      "SOUND",
+      "sound"
      ],
      [
-      "5a5a28",
-      "…",
+      "465a82",
+      "MORE\n2/6",
       null
      ],
      [
@@ -132,9 +132,76 @@
       null
      ],
      [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
+      "32466e",
+      "SURV",
+      "surveillance"
+     ]
+    ]
+   },
+   {
+    "do": "press 0",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "idle",
+    "screen": [
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "643cb4",
+      "SOUND",
+      "sound"
+     ],
+     [
+      "465a82",
+      "MORE\n2/6",
+      null
+     ],
+     [
+      "642828",
+      "MIC\nN/A",
+      null
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
+      null
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
@@ -176,18 +243,18 @@
     "page": "idle",
     "screen": [
      [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
       "5a5a28",
       "…",
+      null
+     ],
+     [
+      "643cb4",
+      "SOUND",
+      "sound"
+     ],
+     [
+      "465a82",
+      "MORE\n2/6",
       null
      ],
      [
@@ -201,9 +268,9 @@
       null
      ],
      [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
@@ -243,11 +310,6 @@
     "page": "idle",
     "screen": [
      [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
       "00c83c",
       "OK!",
       null
@@ -258,8 +320,13 @@
       null
      ],
      [
-      "642828",
-      "MIC\nN/A",
+      "465a82",
+      "MORE\n2/6",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
       null
      ],
      [
@@ -268,14 +335,14 @@
       null
      ],
      [
-      "00c83c",
-      "OK!",
-      null
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
    {
-    "do": "press 2",
+    "do": "press 0",
     "effects": [],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -310,11 +377,6 @@
     "page": "idle",
     "screen": [
      [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
       "00c83c",
       "OK!",
       null
@@ -325,8 +387,13 @@
       null
      ],
      [
-      "642828",
-      "MIC\nN/A",
+      "465a82",
+      "MORE\n2/6",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
       null
      ],
      [
@@ -335,17 +402,17 @@
       null
      ],
      [
-      "00c83c",
-      "OK!",
-      null
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
    {
     "do": "loop 2",
     "effects": [
-     "gdbus ListTrackerTimers",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
     ],
     "files": {
@@ -381,19 +448,19 @@
     "page": "idle",
     "screen": [
      [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
       "a02878",
       "DEV\nRELOAD",
       "dev_reload"
+     ],
+     [
+      "643cb4",
+      "SOUND",
+      "sound"
+     ],
+     [
+      "465a82",
+      "MORE\n2/6",
+      null
      ],
      [
       "c80000",
@@ -406,9 +473,9 @@
       null
      ],
      [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    }
@@ -467,9 +534,9 @@
       "dev_reload"
      ],
      [
-      "643cb4",
-      "SOUND",
-      "sound"
+      "465a82",
+      "MORE\n1/4",
+      null
      ],
      [
       "642828",
@@ -487,9 +554,9 @@
       "robot"
      ],
      [
-      "00838f",
-      "Write the demo",
-      "robot"
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
@@ -544,9 +611,9 @@
       null
      ],
      [
-      "643cb4",
-      "SOUND",
-      "sound"
+      "465a82",
+      "MORE\n1/4",
+      null
      ],
      [
       "642828",
@@ -564,9 +631,9 @@
       "robot"
      ],
      [
-      "00838f",
-      "Write the demo",
-      "robot"
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
@@ -623,9 +690,9 @@
       null
      ],
      [
-      "643cb4",
-      "SOUND",
-      "sound"
+      "465a82",
+      "MORE\n1/4",
+      null
      ],
      [
       "642828",
@@ -643,9 +710,9 @@
       "robot"
      ],
      [
-      "00838f",
-      "Write the demo",
-      "robot"
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
@@ -720,9 +787,9 @@
       null
      ],
      [
-      "00838f",
-      "Write the demo",
-      "robot"
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
@@ -797,17 +864,17 @@
       null
      ],
      [
-      "00838f",
-      "Write the demo",
-      "robot"
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
    {
     "do": "loop 2",
     "effects": [
-     "gdbus ListTrackerTimers",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
     ],
     "files": {
@@ -848,7 +915,7 @@
       "tile"
      ],
      [
-      "783c00",
+      "00a028",
       "TIMER",
       "timer"
      ],
@@ -858,9 +925,9 @@
       "dev_reload"
      ],
      [
-      "643cb4",
-      "SOUND",
-      "sound"
+      "465a82",
+      "MORE\n1/4",
+      null
      ],
      [
       "c80000",
@@ -878,9 +945,9 @@
       "robot"
      ],
      [
-      "00838f",
-      "Write the demo",
-      "robot"
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    }
@@ -969,13 +1036,18 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
+      "465a82",
+      "MORE\n1/2",
       null
      ],
      [
       "642828",
       "MIC\nN/A",
+      null
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
       null
      ],
      [
@@ -989,14 +1061,9 @@
       "robot"
      ],
      [
-      "8c5a32",
-      "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
@@ -1081,13 +1148,18 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
+      "465a82",
+      "MORE\n1/2",
       null
      ],
      [
       "642828",
       "MIC\nN/A",
+      null
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
       null
      ],
      [
@@ -1101,14 +1173,9 @@
       "robot"
      ],
      [
-      "8c5a32",
-      "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
@@ -1195,13 +1262,18 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
+      "465a82",
+      "MORE\n1/2",
       null
      ],
      [
       "642828",
       "MIC\nN/A",
+      null
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
       null
      ],
      [
@@ -1215,14 +1287,9 @@
       "robot"
      ],
      [
-      "8c5a32",
-      "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
@@ -1307,13 +1374,18 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
+      "465a82",
+      "MORE\n1/2",
       null
      ],
      [
       "642828",
       "MIC\nN/A",
+      null
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
       null
      ],
      [
@@ -1327,14 +1399,9 @@
       "robot"
      ],
      [
-      "8c5a32",
-      "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
@@ -1419,13 +1486,18 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
+      "465a82",
+      "MORE\n1/2",
       null
      ],
      [
       "642828",
       "MIC\nN/A",
+      null
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
       null
      ],
      [
@@ -1439,22 +1511,17 @@
       "robot"
      ],
      [
-      "8c5a32",
-      "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    },
    {
     "do": "loop 2",
     "effects": [
-     "gdbus ListTrackerTimers",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
     ],
     "files": {
@@ -1495,7 +1562,7 @@
       "tile"
      ],
      [
-      "783c00",
+      "00a028",
       "TIMER",
       "timer"
      ],
@@ -1535,14 +1602,19 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
+      "465a82",
+      "MORE\n1/2",
       null
      ],
      [
       "c80000",
       "MIC\nOFF",
       "mic_off"
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
+      null
      ],
      [
       "d4a017",
@@ -1555,14 +1627,9 @@
       "robot"
      ],
      [
-      "00a028",
-      "Writin\n02:05",
-      "timer"
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      "timer"
+      "32466e",
+      "SURV",
+      "surveillance"
      ]
     ]
    }
@@ -1651,6 +1718,21 @@
       null
      ],
      [
+      "3c5a78",
+      "WKSP",
+      null
+     ],
+     [
+      "1e786e",
+      "RSRC",
+      "resources"
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -1668,21 +1750,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -1848,6 +1915,21 @@
       null
      ],
      [
+      "3c5a78",
+      "WKSP",
+      null
+     ],
+     [
+      "1e786e",
+      "RSRC",
+      "resources"
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -1865,21 +1947,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -2047,6 +2114,21 @@
       null
      ],
      [
+      "3c5a78",
+      "WKSP",
+      null
+     ],
+     [
+      "1e786e",
+      "RSRC",
+      "resources"
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -2064,21 +2146,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -2244,14 +2311,29 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
+      "3c5a78",
+      "WKSP",
       null
      ],
      [
       "00c83c",
       "OK!",
       null
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
+      null
+     ],
+     [
+      "d4a017",
+      "Refactor the demo",
+      "robot"
      ],
      [
       "00838f",
@@ -2261,21 +2343,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -2441,14 +2508,29 @@
       null
      ],
      [
-      "2864b4",
-      "Demo\nstream",
+      "3c5a78",
+      "WKSP",
       null
      ],
      [
       "00c83c",
       "OK!",
       null
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
+      null
+     ],
+     [
+      "d4a017",
+      "Refactor the demo",
+      "robot"
      ],
      [
       "00838f",
@@ -2458,21 +2540,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -2560,8 +2627,9 @@
    {
     "do": "loop 2",
     "effects": [
-     "gdbus ListTrackerTimers",
+     "gdbus GetWorkspaces",
      "gdbus ListWindows",
+     "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
     ],
     "files": {
@@ -2602,7 +2670,7 @@
       "tile"
      ],
      [
-      "783c00",
+      "00a028",
       "TIMER",
       "timer"
      ],
@@ -2642,6 +2710,39 @@
       null
      ],
      [
+      "235b37",
+      "R2 · Code",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         13
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "1e786e",
+      "RSRC",
+      "resources"
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -2657,23 +2758,8 @@
       "robot"
      ],
      [
-      "00a028",
-      "Writin\n02:05",
-      "timer"
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      "timer"
-     ],
-     [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [

@@ -4,7 +4,8 @@
 The deck program of ERPLibre Home for the Elgato Stream Deck: a small
 kernel that runs plugin pages (accessibility, Bluetooth, sound, window
 layouts, tiling, timers, Claude and mpv sessions, TODO terminals,
-speech-to-text translator), the classic controller, the deck lock that
+speech-to-text translator, workstation resources, surveillance and
+doctor), the classic controller, the deck lock that
 lets one program at a time open the deck, and the translator. Every
 program adapts to the model plugged in (Mini, Original, MK.2, XL, Plus,
 Neo) through `deck.key_layout()`.
@@ -88,7 +89,7 @@ python erplibre_streamdeck --help
 ```
 
 
-`--list-plugins` prints what the loader finds (one line per plugin: `active`, `off`, `replaced by user` or `refused` with its reason; `unreadable` for a plugin directory it cannot list) without opening the deck or taking its lock. `-h` and `--help` print the usage, the settings file and the exit codes (2: deck lock held or bad option, 3: no Stream Deck with a screen, 143: SIGTERM), then exit 0; any other argument prints the usage on stderr and exits 2. Neither takes the lock nor needs the Stream Deck library. `--catalog` prints, as JSON, what a `keymap.json` layout may name (see below); it reads the deck models from the Stream Deck library without opening any deck, and takes no lock. Layout of the package:
+`--list-plugins` prints what the loader finds (one line per plugin: `active`, `off`, `replaced by user` or `refused` with its reason; `unreadable` for a plugin directory it cannot list) without opening the deck or taking its lock. `-h` and `--help` print the usage, the settings file and the exit codes (2: deck lock held or bad option, 3: no Stream Deck with a screen, 143: SIGTERM), then exit 0; any other argument prints the usage on stderr and exits 2. Neither takes the lock nor needs the Stream Deck library. `--catalog` prints, as JSON, what a `keymap.json` layout may name (see below); it reads the deck models from the Stream Deck library without opening any deck, and takes no lock. `--preflight` imports every module and plugin a start imports, without the lock or a deck, and exits 0 when all import: the check a hot reload runs. Layout of the package:
 
 
 ```
@@ -101,12 +102,31 @@ erplibre_streamdeck/
 ├── loader.py     # discovery of the plugins / découverte
 ├── plugin.py     # Plugin, Page, HomeButton, Fixture, TileProvider
 ├── context.py    # Context, the one object a plugin receives
+├── alerts.py     # alert book: open problems, history / alertes
+├── hot_reload.py # source watcher, SIGHUP, exec / rechargement à chaud
+├── doctor_client.py  # ERPLibre's doctor, run by the deck / docteur
+├── probe_log.py  # the extension's log windows / fenêtres de journal
 ├── paths.py, settings.py, dbus.py
-├── ui/           # rendering, colours, i18n / rendu, couleurs, i18n
+├── ui/           # rendering, colours, gauges, i18n / rendu,
+│                 # couleurs, jauges, i18n
 └── plugins/      # a11y, bluetooth, claude_sessions, dev_reload,
-                  # layouts, mpv_sessions, sound, tiling, timers,
-                  # todo_terminals, translate
+                  # doctor, layouts, mpv_sessions, resources, sound,
+                  # surveillance, tiling, timers, todo_terminals,
+                  # translate, workspaces
 ```
+
+
+### Hot reload
+
+The deck program reloads its own code: when a `.py` file of `erplibre_streamdeck/` (plugins and `ui/` included), of the user plugin directory, or a module it imported from the repository root such as `deck_lock.py` or from the ERPLibre checkout's `script/` such as `script/todo/system_resources.py` changes, it waits until the files have held still for 1 s, compiles the changed files in memory and imports the program once more with `--preflight` (every module and plugin a start imports). When both pass, it shuts the plugins down, resets the deck as on a stop, and replaces itself with the same command (`os.execv`): same PID, so systemd sees neither a stop nor a start, and the deck shows its home screen again. When either fails, the journal says why, once, and the old code keeps running until the next change. If the new code still fails while starting, the process does not exit: it journals the error, leaves the deck dark and reloads as soon as a fixed file has settled. `__pycache__`, files starting with `.` and other suffixes are ignored; data files such as `settings.json` and `keymap.json` are not watched.
+
+SIGHUP does the same after checking every watched file, so the service reloads with:
+
+```bash
+systemctl --user reload erplibre-home-streamdeck.service
+```
+
+`ERPLIBRE_STREAMDECK_HOT_RELOAD=0` (or `off`, `false`, `no`) in the program's environment turns the file watcher off; SIGHUP still reloads. While no deck is plugged in, a reload waits for the deck to come back. The controller has no hot reload: it answers SIGHUP with a line on stderr and keeps running.
 
 
 ### Turning plugins off
@@ -119,9 +139,32 @@ DECK_PLUGINS_OFF=bluetooth,translate
 ```
 
 
+### Resources page
+
+The RSRC home button opens the workstation's gauges, and shows the CPU share as a gauge in the style GEAR chooses, with its icon until the first read. Key 0 is BACK, the last key GEAR, and every key between them shows one metric, in this order: CPU, RAM, each disk, the network interface of the default route, each disk's IO, CPU temperature, GPU, GPU memory, GPU temperature, Internet connectivity, swap, GPU power. A gauge fills between the metric's limits: green under 60 %, orange under 85 %, red above; a temperature is measured against its critical limit, the network against the link speed or, when the link does not tell, the highest rate seen lately. An Intel GPU, which publishes neither its load nor its temperature to the user, shows its frequency against its maximum, "GPU MHz". A metric the host does not have takes no key; one it has but cannot read this time is a grey N/A gauge. When the metrics outnumber the keys, the key before GEAR is MORE: it shows the next ones, and after the last the first again.
+
+GEAR opens the gauge style: a vertical bar filled from the bottom (the default), a ring, or a thin line along the bottom edge; the choice is `resources_gauge` in `~/.config/erplibre-home/settings.json`.
+
+The metrics come from ERPLibre's `script/todo/system_resources.py`, shared with TODO, read every 2 s while the page shows; it reads `/proc` and `/sys` only. nvidia-smi (every 4 s) and `nmcli networking connectivity` (every 30 s) run in a thread of the plugin, also only while the page shows, and only on a host that has them. On its own, without an ERPLibre checkout, the page shows CPU, RAM, DISK and NET as N/A, and the journal says why once.
+
+
+### Workspaces page
+
+The workspace home button shows the label the ERPLibre Home extension puts in the top bar for the active GNOME workspace, with its row or column prefix when the extension shows one (`R2 · Code`), on a dark shade of that workspace's colour under a band of the colour itself; it follows switches and renames within a second. Before the first read it shows WKSP; without the extension, WKSP N/A; with an extension older than its contract 1.7, EXT OLD. Its page has BACK, RENAME, which opens in GNOME Shell the same rename dialog as the extension's workspaces menu, for the active workspace, and one key per workspace in index order, its label on its colour, with that workspace's own row or column prefix when the extension shows one (`R1 · Mail`, `R2 · Code`), the active one lighter and framed; a press switches to that workspace. When the workspaces outnumber the keys, the last key is MORE, and the page opens on the screen that holds the active workspace. The workspaces are read from the extension's `GetWorkspaces` every second, only while the button or the page shows.
+
+
+### Surveillance and doctor
+
+The deck keeps an alert book: the problems open now and the history of the alerts, the 200 newest, kept in `$XDG_STATE_HOME/erplibre-home/alerts.json` across restarts. Two sources fill it. ERPLibre's doctor, `script/todo/erplibre_home_doctor.py --json`, which the deck runs with `.venv.erplibre` in a thread every minute, probes the known problems before any key is pressed (the extension, the tracker, the deck service, the settings, the tools the plugins need), with stable ids shared with TODO › ERPLibre Home › Diagnosis. The deck itself records what goes wrong while it runs: an ERR flash with a reason, an exception of a plugin, and the problems a plugin reports by id, such as the timers plugin with the reason the extension gives for the tracker (`tracker_absent`, `tracker_disabled`, `tracker_error`, `tracker_api_changed`). A failure that reads as the extension's D-Bus object missing is held 10 s and dropped when the object is back by then: a hot reload of the extension removes it for a few seconds. The doctor likewise opens a problem of the extension's D-Bus interface only when a second probe, 10 s later, still finds it. A method missing on a present object is a contract mismatch and is recorded at once.
+
+SURV, a permanent home key (also on the last key of the deck on every home page that does not show its button), is red while a broken problem is open, orange while only degraded ones are. Its page has one key per probe group (extension, tracker, service, settings, tools, translator, hooks, then each plugin that failed): dim when nothing is open, red or orange with the number of open problems otherwise. A group key opens, in the ERPLibre Home extension, the log of that group: its open problems with the commands that repair them, and its alerts. HIST shows the newest alerts, their age and group, one per key, and opens the whole history in the extension.
+
+The DOCTOR tile appears on the home dashboard only while an open problem has a repair the deck can run. Its page lists the open problems, red or orange; a problem opens a confirmation page: CANCEL, the problem (its log), and one key per repair, OK for those the deck runs. The tracker absent offers two: GNOME's own install dialog for the tracker alone (no sudo), or the whole set of suggested GNOME extensions in a terminal. A repair that needs sudo always runs in a terminal (ptyxis, gnome-terminal, kgx, then xterm) through the doctor's `--run-repair`, which shows the exact command and asks before running it; the password is typed there, never through the deck, and nothing uses pkexec. After a repair the doctor probes again: a solved problem disappears, one that needs a new session stays orange as RELOGIN.
+
+
 ### Home key layout (`keymap.json`)
 
-Without a layout, the home buttons take row 0 in their order (and row 1 on a deck of three rows or more), and the dashboard every other key from row 1 on. `~/.config/erplibre-home/keymap.json` replaces that for the deck models it names. The GNOME extension writes it, from a layout Odoo offers and the employee applies; the deck program reads it each time it starts, or its deck comes back. Format 1:
+Without a layout, the home buttons take row 0 in their order (and row 1 on a deck of three rows or more), and the dashboard every other key from row 1 on. When the buttons outnumber those rows, none is dropped: the last key of the button rows is MORE, with the page and the page count (`MORE 1/2`), and each press shows the next buttons, the first again after the last. The keys a page leaves free in the button rows stay empty, so the dashboard keeps its keys on every page, and coming back from a button's page shows the home page that holds it. A deck whose buttons fit, such as the XL, shows no MORE. The layout shortcuts, three keys of the last row under LAYOUT, show only on a deck of three rows or more: on a two-row deck that row holds the mic and SURV. `~/.config/erplibre-home/keymap.json` replaces that for the deck models it names. The GNOME extension writes it, from a layout Odoo offers and the employee applies; the deck program reads it each time it starts, or its deck comes back. Format 1:
 
 
 ```json
@@ -269,6 +312,11 @@ PLUGIN = Plugin(
     setup=_setup,
 )
 ```
+
+
+#### Reporting problems
+
+`ctx.report(problem_id, severity="broken", message="", detail="", group=None)` opens a problem in the deck's alert book, shown on the Surveillance page; `"degraded"` is the milder severity, and `"ok"` resolves the problem. A report that repeats the open problem only refreshes it, so a poll may report on every pass. The id follows `[a-z][a-z0-9_.-]{0,63}`: one of the doctor's catalogue when the problem is one it knows, so the doctor offers its repair. `ctx.flash(False, reason)` also records the reason as an alert of the plugin, for 10 minutes; `grace=False` skips the 10 s D-Bus grace delay, for a failure that is not the extension's D-Bus. `ctx.alerts()` reads the book. These are additions to `PLUGIN_API` 1: a plugin that ignores them works as before.
 
 
 ## Translator
