@@ -189,8 +189,8 @@ version that matters to ERPLibre and the GNOME extension is the one of
   band or focus frame keeps the terminal's own colour, else follows the
   background; a window on every workspace keeps its own colour, as
   before. Its first line shows the workspace's place in the layout,
-  `R2C3` on a grid, `C3` or `R3` on a single row or column (French
-  `L2C3`, `L3`), its name wrapped on the two lines below. The terminals
+  `R2C3` on a grid, `C3` or `R3` on a single row or column, in GNOME
+  Shell's language (`L2C3`, `L3` in a French Shell), its name wrapped on the two lines below. The terminals
   read the extension's `GetWorkspaces` after `ListTerminals`, only with
   a terminal on a workspace; its `place` comes with the extension's
   contract 1.12, and an older one shows no place. A failed
