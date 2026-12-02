@@ -172,6 +172,18 @@ version that matters to ERPLibre and the GNOME extension is the one of
   interpreter of the tests that run the real Stream Deck library.
 
 ### Changed
+- A terminal key takes its workspace's colour: its background is a
+  shade of that workspace's colour (the theme's for one without), its
+  band or focus frame keeps the terminal's own colour, else follows the
+  background; a window on every workspace keeps its own colour, as
+  before. Its first line shows the workspace's place in the layout,
+  `R2C3` on a grid, `C3` or `R3` on a single row or column (French
+  `L2C3`, `L3`), its name wrapped on the two lines below. The terminals
+  read the extension's `GetWorkspaces` after `ListTerminals`, only with
+  a terminal on a workspace; its `place` comes with the extension's
+  contract 1.12, and an older one shows no place. A failed
+  `GetWorkspaces` leaves the keys in the terminals' own colours. The
+  deck still relies on the extension's contract 1.10; contract 1.8.
 - The Info page's EXT key writes an extension contract of a newer
   major as `c<X.Y>≠1.10`, without the space, so the two-digit minor
   still fits a line of the key; for the same reason its French NEED

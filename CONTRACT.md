@@ -1,6 +1,6 @@
 # Contract between the deck program and ERPLibre
 
-**Contract version: 1.7**
+**Contract version: 1.8**
 
 The deck program runs on its own (see `README.md`). ERPLibre also clones
 this repository at `script/stream_deck/deck/`, by Google Repo or by
@@ -287,7 +287,11 @@ deck flashes ERR, and key 0 of the controller prints a line.
    `ListTerminals`, focus with `FocusWindowById`, rename with
    `RenameTerminal` and colour with `SetTerminalColor` (the extension's
    contract 1.9); with an older extension the button reads EXT OLD and
-   the page offers no terminal. The layout page saves the windows with
+   the page offers no terminal. With a terminal on a workspace, they
+   also read `GetWorkspaces`, for each workspace's `color` and its
+   `place` in the layout, which the extension gives from its 1.12 on;
+   without `place` the keys show no place, and without an answer they
+   take the terminals' own colours. The layout page saves the windows with
    `CaptureLayout` and restores them with `RestoreLayout`, passing its
    two options (the extension's contract 1.10), each window with its
    screen, put back on that screen; with an older extension it saves

@@ -1009,6 +1009,7 @@
     "do": "loop 1",
     "effects": [
      "gdbus GetWorkspaces",
+     "gdbus GetWorkspaces",
      "gdbus ListTerminals",
      "gdbus ListWindows",
      "gdbus TrackerStatus",
@@ -1229,6 +1230,7 @@
    {
     "do": "loop 1",
     "effects": [
+     "gdbus GetWorkspaces",
      "gdbus GetWorkspaces",
      "gdbus ListTerminals",
      "gdbus ListWindows",

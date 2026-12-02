@@ -73,11 +73,13 @@ _POLL_LOG = RepeatLog(_log, "Workspaces")
 
 def parse_snapshot(data):
     """The GetWorkspaces answer `data` (decoded JSON) as {"active",
-    "workspaces": [{"index", "name", "label", "color"}]}, `color` an RGB
-    tuple or None for the theme's; None when it is not an answer: not
-    an object, no workspace, or a workspace without an integer index
-    and a text name. A missing label reads as the name; the workspaces
-    are kept in index order."""
+    "workspaces": [{"index", "name", "label", "color", "place"}]},
+    `color` an RGB tuple or None for the theme's, `place` the short text
+    of its cell in the layout ("R2C3", "C3", "R3", in the Shell's
+    language; the extension's contract 1.12), "" when the answer has
+    none; None when it is not an answer: not an object, no workspace, or
+    a workspace without an integer index and a text name. A missing
+    label reads as the name; the workspaces are kept in index order."""
     if not isinstance(data, dict):
         return None
     raw = data.get("workspaces")
@@ -90,12 +92,13 @@ def parse_snapshot(data):
         index, name = ws.get("index"), ws.get("name")
         if type(index) is not int or index < 0 or not isinstance(name, str):
             return None
-        label = ws.get("label")
+        label, place = ws.get("label"), ws.get("place")
         out.append({
             "index": index,
             "name": name,
             "label": label if isinstance(label, str) and label else name,
             "color": hex_color(ws.get("color")),
+            "place": place if isinstance(place, str) else "",
         })
     out.sort(key=lambda ws: ws["index"])
     active = data.get("active")

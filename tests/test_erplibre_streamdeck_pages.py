@@ -247,13 +247,15 @@ EXT_LIST_LONG = ext_list(
 
 def workspaces_answer(names, colors, active, prefix=False):
     """The extension's GetWorkspaces answer for workspaces `names` in a
-    grid of two fixed rows; `prefix` puts the row before each label."""
+    grid of two fixed rows, each with its place in it; `prefix` puts the
+    row before each label."""
     return S.gvariant_string(json.dumps({
         "active": active, "count": len(names),
         "workspaces": [
             {"index": i, "name": name, "color": color,
              "label": f"R{i % 2 + 1} · {name}" if prefix else name,
-             "row": i % 2, "col": i // 2}
+             "row": i % 2, "col": i // 2,
+             "place": f"R{i % 2 + 1}C{i // 2 + 1}"}
             for i, (name, color) in enumerate(zip(names, colors))
         ],
         "layout": {"mode": "grid", "fixed": "rows", "rows": 2,

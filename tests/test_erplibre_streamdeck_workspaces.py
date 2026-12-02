@@ -31,7 +31,7 @@ ANSWER = {
     "active": 1, "count": 2,
     "workspaces": [
         {"index": 1, "name": "Code", "color": "", "label": "R2 · Code",
-         "row": 1, "col": 0},
+         "row": 1, "col": 0, "place": "R2C1"},
         {"index": 0, "name": "Mail", "color": "#62a0ea", "label": "Mail",
          "row": 0, "col": 0},
     ],
@@ -60,9 +60,9 @@ class SnapshotTest(unittest.TestCase):
         self.assertEqual(
             [
                 {"index": 0, "name": "Mail", "label": "Mail",
-                 "color": (0x62, 0xA0, 0xEA)},
+                 "color": (0x62, 0xA0, 0xEA), "place": ""},
                 {"index": 1, "name": "Code", "label": "R2 · Code",
-                 "color": None},
+                 "color": None, "place": "R2C1"},
             ],
             snap["workspaces"],
         )
@@ -71,6 +71,14 @@ class SnapshotTest(unittest.TestCase):
         data = {"active": 0, "workspaces": [{"index": 0, "name": "Mail"}]}
         self.assertEqual("Mail", W.parse_snapshot(data)["workspaces"][0][
             "label"])
+
+    def test_a_place_that_is_not_text_reads_as_none(self):
+        for value in (None, 3, ["R1"]):
+            data = {"workspaces": [{"index": 0, "name": "x",
+                                    "place": value}]}
+            with self.subTest(value=value):
+                self.assertEqual(
+                    "", W.parse_snapshot(data)["workspaces"][0]["place"])
 
     def test_what_is_not_an_answer_is_refused(self):
         for data in (

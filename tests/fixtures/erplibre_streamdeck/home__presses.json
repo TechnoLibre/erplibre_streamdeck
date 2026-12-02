@@ -3003,6 +3003,7 @@
     "do": "loop 1",
     "effects": [
      "gdbus GetFocusedWindowId",
+     "gdbus GetWorkspaces",
      "gdbus ListTerminals",
      "gdbus ListWindows",
      "gdbus ListWindows",
@@ -6905,6 +6906,7 @@
     "do": "loop 1",
     "effects": [
      "gdbus GetFocusedWindowId",
+     "gdbus GetWorkspaces",
      "gdbus ListTerminals",
      "gdbus ListWindows",
      "gdbus ListWindows",
@@ -11730,6 +11732,7 @@
     "do": "loop 1",
     "effects": [
      "gdbus GetFocusedWindowId",
+     "gdbus GetWorkspaces",
      "gdbus GetWorkspaces",
      "gdbus ListTerminals",
      "gdbus ListWindows",
@@ -19194,6 +19197,7 @@
     "do": "loop 1",
     "effects": [
      "gdbus GetFocusedWindowId",
+     "gdbus GetWorkspaces",
      "gdbus GetWorkspaces",
      "gdbus ListTerminals",
      "gdbus ListWindows",

@@ -6,8 +6,10 @@
 The pages are pinned by the terminals__* and terminal_menu__* goldens of
 test_erplibre_streamdeck_pages; this file checks what a golden does not
 show: how a ListTerminals answer is read and refused, how a failed call
-is told apart, the calls each action makes, the faces' colours, the
-menu's keys by deck size, and the French of its labels."""
+is told apart, how GetWorkspaces gives each terminal its workspace's
+colour and place and what a failed one leaves, the calls each action
+makes, the faces' colours and lines, the menu's keys by deck size, and
+the French of its labels."""
 
 import json
 import os
@@ -31,11 +33,25 @@ ANSWER = {
     ],
     "terminals": [
         {"id": "12", "app": "ptyxis", "label": "Build",
-         "color": "#57e389", "focused": False},
+         "color": "#57e389", "workspace": 0, "focused": False},
         {"id": "31", "app": "kgx", "label": "", "color": "",
-         "focused": True},
+         "workspace": 1, "focused": True},
+        {"id": "7", "app": "kgx", "label": "Console", "color": "",
+         "workspace": None, "focused": False},
     ],
 }
+# GetWorkspaces of a grid of one row: the first workspace blue, the
+# second in the theme's colour.
+WORKSPACES = {
+    "active": 0, "count": 2,
+    "workspaces": [
+        {"index": 0, "name": "Mail", "color": "#62a0ea", "label": "Mail",
+         "row": 0, "col": 0, "place": "R1C1"},
+        {"index": 1, "name": "Code", "color": "", "label": "Code",
+         "row": 0, "col": 1, "place": "R1C2"},
+    ],
+}
+BLUE = (0x62, 0xA0, 0xEA)
 
 
 class FakeDbus:
@@ -54,21 +70,41 @@ def answer(data):
     return Reply(0, S.gvariant_string(json.dumps(data)).strip())
 
 
+def terminals(**replies):
+    """read_terminals' terminals, GetWorkspaces answering WORKSPACES
+    unless `replies` says otherwise; with the calls made."""
+    dbus = FakeDbus(**dict({"ListTerminals": answer(ANSWER),
+                            "GetWorkspaces": answer(WORKSPACES)},
+                           **replies))
+    result = T.read_terminals(dbus, lambda msg: None)
+    return result, dbus.calls
+
+
 class SnapshotTest(unittest.TestCase):
     def test_an_answer_is_read_in_the_extension_s_order(self):
         snap = T.parse_snapshot(ANSWER)
         self.assertEqual(
             [
                 {"id": "12", "label": "Build", "hex": "#57e389",
-                 "color": (0x57, 0xE3, 0x89), "focused": False},
+                 "color": (0x57, 0xE3, 0x89), "workspace": 0,
+                 "focused": False},
                 {"id": "31", "label": "31", "hex": "", "color": None,
-                 "focused": True},
+                 "workspace": 1, "focused": True},
+                {"id": "7", "label": "Console", "hex": "", "color": None,
+                 "workspace": None, "focused": False},
             ],
             snap["terminals"],
         )
         self.assertEqual(
             ["#62a0ea", "#f66151"], [p["hex"] for p in snap["palette"]]
         )
+
+    def test_a_workspace_that_is_not_an_index_reads_as_none(self):
+        for value in (-1, True, "0", 1.0):
+            data = {"terminals": [{"id": "1", "workspace": value}]}
+            with self.subTest(value=value):
+                self.assertIsNone(
+                    T.parse_snapshot(data)["terminals"][0]["workspace"])
 
     def test_no_terminal_is_an_answer(self):
         snap = T.parse_snapshot({"terminals": []})
@@ -95,11 +131,54 @@ class ReadTest(unittest.TestCase):
         )
         return result, lines
 
-    def test_an_answer(self):
-        result, lines = self.read(answer(ANSWER))
+    def test_an_answer_then_reads_the_workspaces(self):
+        result, calls = terminals()
         self.assertEqual("ok", result["status"])
-        self.assertEqual(T.parse_snapshot(ANSWER), result["snap"])
-        self.assertEqual([], lines)
+        self.assertEqual(
+            [("ListTerminals", (), T.CALL_TIMEOUT_SEC),
+             ("GetWorkspaces", (), T.CALL_TIMEOUT_SEC)],
+            calls,
+        )
+        self.assertEqual(
+            [(BLUE, "R1C1"), (colors.WS_THEME, "R1C2"), (None, "")],
+            [(t["ws_color"], t["ws_place"])
+             for t in result["snap"]["terminals"]],
+        )
+        self.assertEqual(T.parse_snapshot(ANSWER)["palette"],
+                         result["snap"]["palette"])
+
+    def test_no_terminal_on_a_workspace_reads_no_workspaces(self):
+        data = {"terminals": [ANSWER["terminals"][2]]}
+        result, calls = terminals(ListTerminals=answer(data))
+        self.assertEqual([("ListTerminals", (), T.CALL_TIMEOUT_SEC)], calls)
+        self.assertEqual((None, ""), (result["snap"]["terminals"][0][
+            "ws_color"], result["snap"]["terminals"][0]["ws_place"]))
+
+    def test_a_failed_workspaces_read_keeps_the_terminals(self):
+        stderr = ("GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: "
+                  "No such method “GetWorkspaces”")
+        for reply in (Reply(1, "", "Timeout was reached"),
+                      Reply(1, "", stderr), Reply(0, "('{}',)")):
+            with self.subTest(reply=reply):
+                result, _ = terminals(GetWorkspaces=reply)
+                self.assertEqual("ok", result["status"])
+                self.assertEqual(
+                    [dict(t, ws_color=None, ws_place="")
+                     for t in T.parse_snapshot(ANSWER)["terminals"]],
+                    result["snap"]["terminals"],
+                )
+
+    def test_an_extension_before_1_12_gives_no_place(self):
+        old = {"active": 0, "workspaces": [
+            {k: v for k, v in ws.items() if k != "place"}
+            for ws in WORKSPACES["workspaces"]
+        ]}
+        result, _ = terminals(GetWorkspaces=answer(old))
+        self.assertEqual(
+            [(BLUE, ""), (colors.WS_THEME, ""), (None, "")],
+            [(t["ws_color"], t["ws_place"])
+             for t in result["snap"]["terminals"]],
+        )
 
     def test_an_older_extension_lacks_the_method(self):
         stderr = ("GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: "
@@ -125,6 +204,7 @@ class ReadTest(unittest.TestCase):
             RenameTerminal=Reply(0, "(false,)"),
             SetTerminalColor=Reply(0, "(true,)"),
             ListTerminals=answer(ANSWER),
+            GetWorkspaces=answer(WORKSPACES),
         )
         lines = []
         ok, read = T._focus(dbus, lines.append, "12")
@@ -136,9 +216,11 @@ class ReadTest(unittest.TestCase):
         self.assertEqual(
             [("FocusWindowById", ("12",), T.CALL_TIMEOUT_SEC),
              ("ListTerminals", (), T.CALL_TIMEOUT_SEC),
+             ("GetWorkspaces", (), T.CALL_TIMEOUT_SEC),
              ("RenameTerminal", ("12",), T.CALL_TIMEOUT_SEC),
              ("SetTerminalColor", ("12", ""), T.CALL_TIMEOUT_SEC),
-             ("ListTerminals", (), T.CALL_TIMEOUT_SEC)],
+             ("ListTerminals", (), T.CALL_TIMEOUT_SEC),
+             ("GetWorkspaces", (), T.CALL_TIMEOUT_SEC)],
             dbus.calls,
         )
         self.assertEqual(1, len(lines))  # the refused rename
@@ -164,6 +246,37 @@ class FaceTest(unittest.TestCase):
               {"outline": list(t["color"]), "width": 4}]],
             draw.ops,
         )
+
+    def test_the_background_is_the_workspace_s_colour(self):
+        t = terminals()[0]["snap"]["terminals"]
+        build = T.terminal_face(t[0])
+        self.assertEqual(colors.shade(BLUE, T.SHADE), build.color)
+        draw = S.FakeDraw()
+        build.extra_draw(draw, 72, 72)  # the band: the terminal's own
+        self.assertEqual(list(t[0]["color"]), draw.ops[0][2]["fill"])
+        plain = T.terminal_face(t[1])  # a theme-coloured workspace
+        self.assertEqual(colors.shade(colors.WS_THEME, T.FOCUSED_SHADE),
+                         plain.color)
+        draw = S.FakeDraw()
+        plain.extra_draw(draw, 72, 72)  # no colour: the frame follows
+        self.assertEqual(list(colors.WS_THEME), draw.ops[0][2]["outline"])
+
+    def test_a_window_on_every_workspace_keeps_its_own_colour(self):
+        t = terminals()[0]["snap"]["terminals"]
+        self.assertEqual(colors.shade(colors.TERM_PLAIN, T.SHADE),
+                         T.terminal_face(t[2]).color)
+        self.assertEqual("Console", T.terminal_face(t[2]).text)
+        coloured = dict(t[2], color=(0xF6, 0x61, 0x51))
+        self.assertEqual(colors.shade(coloured["color"], T.SHADE),
+                         T.terminal_face(coloured).color)
+
+    def test_the_place_takes_the_first_line(self):
+        t = dict(terminals()[0]["snap"]["terminals"][0],
+                 label="a very long terminal title")
+        lines = T.terminal_face(t).text.split("\n")
+        self.assertEqual("R1C1", lines[0])
+        self.assertEqual(T.LABEL_LINES, len(lines))
+        self.assertTrue(lines[-1].endswith("…"))
 
     def test_a_frame_contrasts_with_the_colour_it_sits_on(self):
         def ratio(a, b):
