@@ -49,11 +49,13 @@ class Context:
         return i18n.t(label)
 
     def set_key(self, key, color, text="", icon=None, extra_draw=None):
-        """Paint one key; `color` may be a KeyFace."""
+        """Paint one key; `color` may be a KeyFace. The kernel keeps the
+        face, for the ring of a long press drawn over it."""
         if isinstance(color, KeyFace):
             color, text, icon, extra_draw = (
                 color.color, color.text, color.icon, color.extra_draw
             )
+        self._kernel.faces[key] = KeyFace(color, text, icon, extra_draw)
         render.set_key(
             self._kernel.deck, key, color, text, icon, extra_draw
         )

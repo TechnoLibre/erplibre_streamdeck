@@ -82,7 +82,12 @@ LABELS = {
         # Workspaces: home button and page
         'WKSP':       'ESPACE',
         'WKSP\nN/A':  'ESPACE\nN/D',
-        'RENAME':     'RENOMMER',
+        'RENAME':     'NOMMER',
+        # Terminals: home button and menu
+        'TERM':       'TERM',
+        'TERM\nN/A':  'TERM\nN/D',
+        'NO\nCOLOR':  'SANS\nCOULEUR',
+        'NO\nTERMS':  'AUCUN\nTERM',
         # Info: home button and page
         'INFO':       'INFO',
         'DECK':       'DECK',

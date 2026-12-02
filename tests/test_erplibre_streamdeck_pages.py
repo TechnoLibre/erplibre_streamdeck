@@ -115,7 +115,7 @@ DASHBOARD = {
 }
 HOME_LABELS = (
     "TILE", "TIMER", "DEV\nRELOAD", "SOUND", "LAYOUT", "A11Y", "BT",
-    "TRANSL", "TODO", "WKSP", "SURV", "RSRC", "INFO",
+    "TRANSL", "TODO", "WKSP", "SURV", "RSRC", "INFO", "TERM",
 )
 # Home keys whose press runs as a job (kernel run_blocking).
 HOME_JOBS = {"DEV\nRELOAD", "TODO"}
@@ -128,7 +128,8 @@ FULL = (
     "FULL: 1 mpv (pid 1), 2 Claude sessions (awaiting_stop with a "
     "notification, working), 3 timers (2 running), 1 TODO terminal whose "
     "log ends on a 2-item menu, layout slot 1, sink 40 %, source muted, "
-    "2 sinks 1 source, bluetooth on with 2 paired 1 connected"
+    "2 sinks 1 source, bluetooth on with 2 paired 1 connected, 6 "
+    "terminal windows (the second focused, two coloured)"
 )
 NOEXT = "NOEXT: EMPTY, introspect without TileWindow until 11 s"
 RESOURCES = (
@@ -149,7 +150,7 @@ DOCTOR_CMD = (
 )
 TRACKER_UUID = "demo-tracker@example.org"
 INFO = (
-    "INFO: EMPTY, the extension ACTIVE (version 3, contract 1.8), "
+    "INFO: EMPTY, the extension ACTIVE (version 3, contract 1.9), "
     "ERPLibre 0.42.0 on Odoo 17.0, GNOME Shell 47.3 on wayland, kernel "
     "6.1.0-99-demo, up 2 d 7 h, load 0.52 on 4 CPU, deck commit "
     "abc1234, hot reload on, then a failure of the timers plugin"
@@ -194,6 +195,45 @@ WORKSPACES_EMPTY = workspaces_answer(
 WORKSPACES_FULL = workspaces_answer(
     ["Mail", "Code", "Docs", "Workspace 4", "Music"],
     ["#62a0ea", "#57e389", "", "#ffa348", "#ffffff"], 1, prefix=True,
+)
+# The extension's palette, as ListTerminals gives it.
+TERMINAL_PALETTE = [
+    {"name": "Blue", "color": "#62a0ea"},
+    {"name": "Green", "color": "#57e389"},
+    {"name": "Yellow", "color": "#f8e45c"},
+    {"name": "Orange", "color": "#ffa348"},
+    {"name": "Red", "color": "#f66151"},
+    {"name": "Purple", "color": "#c061cb"},
+    {"name": "Brown", "color": "#cdab8f"},
+    {"name": "White", "color": "#ffffff"},
+]
+
+
+def terminal(tid, label, color="", focused=False, workspace=0):
+    return {"id": tid, "app": "ptyxis", "app_name": "Ptyxis",
+            "title": label, "name": "", "label": label, "color": color,
+            "workspace": workspace, "monitor": 0, "focused": focused}
+
+
+def terminals_answer(terminals):
+    """The extension's ListTerminals answer for `terminals`."""
+    return S.gvariant_string(json.dumps(
+        {"palette": TERMINAL_PALETTE, "terminals": terminals}))
+
+
+# Six terminal windows in the extension's order: two named and coloured,
+# the second focused, one long title.
+TERMINALS = [
+    terminal("12", "Build", "#57e389"),
+    terminal("31", "demo: ~/src", focused=True),
+    terminal("20", "Logs", "#f66151", workspace=1),
+    terminal("45", "a very long terminal title that wraps", workspace=1),
+    terminal("46", "notes", workspace=2),
+    terminal("7", "Console", workspace=None),
+]
+TERMINALS_OLD = (
+    "GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No such method "
+    "\u201cListTerminals\u201d"
 )
 WORKSPACES_OLD = (
     "GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No such method "
@@ -326,6 +366,8 @@ def _actions(h):
     answer("gdbus GetFocusedWindowId", S.gvariant_string("201"))
     answer("gdbus RenameWorkspace", TRUE)
     answer("gdbus ActivateWorkspace", TRUE)
+    answer("gdbus RenameTerminal", TRUE)
+    answer("gdbus SetTerminalColor", TRUE)
     for command in (
         "wpctl set-volume", "wpctl set-mute", "wpctl set-default",
         "bluetoothctl power", "bluetoothctl connect",
@@ -345,6 +387,7 @@ def empty_world(h):
     answer("gdbus TrackerStatus", tracker_status([]))
     answer("gdbus ListWindows", S.gvariant_string("[]"))
     answer("gdbus GetWorkspaces", WORKSPACES_EMPTY)
+    answer("gdbus ListTerminals", terminals_answer([]))
     answer("gdbus GetFocusedWindowRect", NO_FOCUS)
     answer("wpctl get-volume", returncode=1)
     answer("wpctl status", returncode=1)
@@ -365,6 +408,7 @@ def full_world(h):
     answer("gdbus TrackerStatus", tracker_status(TIMERS))
     answer("gdbus ListWindows", S.gvariant_string(json.dumps(WINDOWS)))
     answer("gdbus GetWorkspaces", WORKSPACES_FULL)
+    answer("gdbus ListTerminals", terminals_answer(TERMINALS))
     answer("wpctl get-volume @DEFAULT_AUDIO_SINK@", "Volume: 0.40\n")
     answer("wpctl get-volume @DEFAULT_AUDIO_SOURCE@",
            "Volume: 0.65 [MUTED]\n")
@@ -468,6 +512,13 @@ def old_ext_world(h):
                   stderr=WORKSPACES_OLD)
 
 
+def terminals_old_world(h):
+    """EMPTY, with an extension older than contract 1.9."""
+    empty_world(h)
+    h.proc.answer("gdbus ListTerminals", returncode=1,
+                  stderr=TERMINALS_OLD)
+
+
 def _info_sources(h, environ, loadavg):
     """The info plugin's system reads, from invented files and values."""
     info = importlib.import_module("erplibre_streamdeck.plugins.info")
@@ -491,7 +542,7 @@ def info_world(h):
     ext = S.SANDBOX / "tmp" / "ext"
     ext.mkdir(parents=True, exist_ok=True)
     (ext / "CONTRACT.md").write_text(
-        "# Contract\n\n**Contract version: 1.8**\n", encoding="utf-8"
+        "# Contract\n\n**Contract version: 1.9**\n", encoding="utf-8"
     )
     h.which |= {"gnome-extensions", "gnome-shell"}
     h.proc.answer(
@@ -1062,6 +1113,119 @@ class Scenarios:
 
         self.run_all("workspaces__old", EMPTY + "; extension older than 1.7",
                      old_ext_world, script, pages=("workspaces",))
+
+    def test_terminals_page(self):
+        def script(h):
+            h.goto("terminals")
+            h.loop(1)  # the page poll reads the terminals
+            more = face_key(h, "MORE\n1/2") or face_key(h, "MORE\n1/3")
+            if more is not None:
+                tap(h, more)  # the next screen
+                h.goto("idle")
+                h.goto("terminals")
+            tap_job(h, 1)  # the first terminal: FocusWindowById 12
+            tap(h, 0)  # home
+            h.loop(1)  # the home poll reads them again
+
+        self.run_all("terminals__page", FULL, full_world, script,
+                     pages=("terminals",))
+
+    def test_terminals_holding(self):
+        def script(h):
+            h.goto("terminals")
+            h.loop(1)
+            h.press_down(1)  # frame 0 of the ring
+            h.wait(1.5)
+            h.loop(1)  # half the ring
+            h.wait(1.2)
+            h.loop(1)  # 3 s held: the menu of terminal 12
+            h.release(1)  # reaches no one
+            tap(h, 0)  # BACK to the list
+            h.press_down(2)
+            h.wait(1.0)
+            h.loop(1)
+            h.release(2)  # a short press: FocusWindowById 31
+            h.run_threads()
+            h.loop(1)
+            h.press_down(1)
+            h.press(0)  # another key cancels the hold: home
+
+        self.run_all("terminals__holding", FULL + "; holds of 3 s and 1 s",
+                     full_world, script, pages=("terminals",
+                                                "terminal_menu"))
+
+    def test_terminals_shifted_during_a_press(self):
+        def script(h):
+            h.goto("terminals")
+            h.loop(1)
+            h.press_down(1)  # terminal 12 under the finger
+            # Window 5 opens on the first workspace: the poll puts it on
+            # key 1, and the release still focuses window 12.
+            h.proc.answer("gdbus ListTerminals", terminals_answer(
+                [terminal("5", "new")] + TERMINALS))
+            h.wait(1.0)
+            h.loop(1)
+            h.release(1)  # FocusWindowById 12
+            h.run_threads()
+            h.loop(1)
+            h.press_down(1)  # terminal 5 under the finger
+            h.proc.answer("gdbus ListTerminals", terminals_answer(TERMINALS))
+            h.wait(1.0)
+            h.loop(1)  # window 5 closes; key 1 shows terminal 12 again
+            h.wait(2.1)
+            h.loop(1)  # 3 s held: window 5 is gone, ERR and no menu
+
+        self.run_all("terminals__shifted",
+                     FULL + "; a window opens, then closes, under a press",
+                     full_world, script, pages=("terminals",
+                                                "terminal_menu"))
+
+    def test_terminals_old_extension(self):
+        def script(h):
+            h.loop(1)  # the home poll: no such method
+            h.goto("terminals")
+            h.press_down(1)  # no hold without terminals
+            h.release(1)
+            h.loop(1)
+
+        self.run_all("terminals__old",
+                     EMPTY + "; extension older than 1.9",
+                     terminals_old_world, script, pages=("terminals",))
+
+    def test_terminal_menu_palette(self):
+        def script(h):
+            h.goto("terminal_menu", menu_id="12")
+            h.loop(1)  # the page poll reads the terminals
+            if h.deck.key_count() < 5:
+                return
+            # The keys are read first: a flash covers them after a job.
+            rename = face_key(h, "RENAME")
+            none = face_key(h, "NO\nCOLOR")
+            more = next((k for k, f in enumerate(h.deck.rendering())
+                         if f and f[1].startswith("MORE\n")), None)
+            tap_job(h, rename)
+            tap_job(h, none + 1)  # the first colour of the palette
+            if more is not None:
+                tap(h, more)
+                h.loop(1)
+            tap_job(h, none)  # NO COLOR
+            tap(h, 0)  # BACK to the list
+
+        self.run_all("terminal_menu__palette", FULL, full_world, script,
+                     pages=("terminal_menu", "terminals"))
+
+    def test_terminal_menu_gone(self):
+        def script(h):
+            h.goto("terminal_menu", menu_id="20")
+            h.loop(1)
+            h.proc.answer("gdbus ListTerminals", terminals_answer(
+                [t for t in TERMINALS if t["id"] != "20"]))
+            h.wait(1.0)
+            h.loop(2)  # the poll misses it, the tick leaves for the list
+
+        self.run_all("terminal_menu__gone", FULL + "; window 20 closes",
+                     full_world, script,
+                     pages=("terminal_menu", "terminals"))
 
     def test_todo_session_menu(self):
         def script(h):

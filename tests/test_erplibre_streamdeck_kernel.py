@@ -1401,5 +1401,237 @@ class FlashDurationTest(KernelCase):
         )
 
 
+
+class HoldTest(KernelCase):
+    """Long presses on a page that declares holds and hold."""
+
+    def setUp(self):
+        super().setUp()
+        patch = mock.patch("threading.Thread", S.FakeThread)
+        patch.start()
+        self.addCleanup(patch.stop)
+        S.FakeThread.queue.clear()
+
+    def hold_plugin(self, holds=None, hold=None, **kw):
+        def render_(ctx):
+            self.calls.append(("render", "pg"))
+            for key in range(ctx.geo.total_keys):
+                ctx.set_key(key, (1, 2, 3), f"K{key}")
+
+        def default_hold(ctx, key):
+            self.calls.append(("hold", key))
+
+        return self.page_plugin(
+            render=render_,
+            holds=holds or (lambda ctx, key: True),
+            hold=hold or default_hold, **kw,
+        )
+
+    def presses(self):
+        return [c for c in self.calls if c[0] in ("handle", "hold")]
+
+    def ring(self, key):
+        """The ops the ring drew on `key`, [] without a ring."""
+        face = self.deck.screen[key]
+        ops = face[3] if len(face) > 3 else []
+        return [op for op in ops if op[0] in ("ellipse", "arc")]
+
+    def test_a_page_without_holds_still_ignores_releases(self):
+        k = self.kernel(self.page_plugin())
+        k.goto("pg")
+        k.handle_key(3, True)
+        k.handle_key(3, False)
+        self.assertEqual([("handle", 3)], self.presses())
+        self.assertIsNone(k.hold)
+        self.assertEqual([], S.FakeThread.queue)
+
+    def test_a_short_press_fires_at_the_release(self):
+        k = self.kernel(self.hold_plugin())
+        k.goto("pg")
+        k.handle_key(3, True)
+        self.assertEqual([], self.presses())
+        self.assertEqual(["ellipse"], [op[0] for op in self.ring(3)])
+        self.clock.advance(1.0)
+        k.handle_key(3, False)
+        self.assertEqual([("handle", 3)], self.presses())
+        self.assertIsNone(k.hold)
+        self.assertEqual("K3", self.deck.screen[3][1])
+        self.assertEqual([], self.ring(3))
+
+    def test_the_ring_fills_with_the_time_held(self):
+        k = self.kernel(self.hold_plugin())
+        k.goto("pg")
+        k.handle_key(3, True)
+        self.clock.advance(1.5)
+        k.hold_step(self.clock.now)
+        edge, arc = [op for op in self.ring(3) if op[0] == "arc"]
+        self.assertEqual([-90, 90], arc[2:4])
+        self.assertEqual(K.HOLD_STEPS // 2, k.hold.step)
+        # A wider dark arc under the white one keeps it seen on a light
+        # face.
+        self.assertEqual([-90, 90], edge[2:4])
+        self.assertEqual(list(colors.HOLD_EDGE), edge[4]["fill"])
+        self.assertEqual(list(colors.HOLD), arc[4]["fill"])
+        self.assertGreater(edge[4]["width"], arc[4]["width"])
+
+    def test_the_hold_fires_once_at_three_seconds(self):
+        k = self.kernel(self.hold_plugin())
+        k.goto("pg")
+        k.handle_key(3, True)
+        self.clock.advance(K.HOLD_SEC - 0.01)
+        k.hold_step(self.clock.now)
+        self.assertEqual([], self.presses())
+        self.clock.advance(0.01)
+        k.hold_step(self.clock.now)
+        k.hold_step(self.clock.now)
+        k.handle_key(3, False)
+        self.assertEqual([("hold", 3)], self.presses())
+        self.assertEqual(3, k.last_press_key)
+
+    def test_a_late_release_fires_the_hold(self):
+        # The hold thread did not run: the release itself sees the time.
+        k = self.kernel(self.hold_plugin())
+        k.goto("pg")
+        k.handle_key(3, True)
+        self.clock.advance(K.HOLD_SEC + 1)
+        k.handle_key(3, False)
+        self.assertEqual([("hold", 3)], self.presses())
+
+    def test_the_hold_thread_fires_it_and_ends(self):
+        k = self.kernel(self.hold_plugin())
+        k.goto("pg")
+        k.handle_key(3, True)
+        (runner,) = S.FakeThread.queue
+        self.assertTrue(runner.daemon)
+        runner.target(*runner.args)  # its sleeps advance the fake clock
+        self.assertEqual([("hold", 3)], self.presses())
+        self.assertIsNone(k.hold)
+        self.assertFalse(k.lock.locked())
+
+    def test_a_thread_of_an_ended_hold_returns_at_once(self):
+        k = self.kernel(self.hold_plugin())
+        k.goto("pg")
+        k.handle_key(3, True)
+        k.handle_key(3, False)
+        start = self.clock.now
+        runner = S.FakeThread.queue[0]
+        runner.target(*runner.args)
+        self.assertEqual(start, self.clock.now)
+        self.assertEqual([("handle", 3)], self.presses())
+
+    def test_the_hold_thread_stops_with_the_kernel(self):
+        k = self.kernel(self.hold_plugin())
+        k.goto("pg")
+        k.handle_key(3, True)
+        k.running = False
+        runner = S.FakeThread.queue[0]
+        runner.target(*runner.args)
+        self.assertEqual([], self.presses())
+
+    def test_the_step_of_the_loop_advances_the_hold(self):
+        k = self.kernel(self.hold_plugin())
+        k.goto("pg")
+        k.handle_key(3, True)
+        self.clock.advance(K.HOLD_SEC)
+        k.step(self.clock.now)
+        self.assertEqual([("hold", 3)], self.presses())
+
+    def test_key_0_never_holds(self):
+        k = self.kernel(self.hold_plugin())
+        k.goto("pg")
+        k.handle_key(0, True)
+        self.assertEqual([("handle", 0)], self.presses())
+        self.assertIsNone(k.hold)
+
+    def test_a_key_holds_refuses_is_a_plain_press(self):
+        k = self.kernel(self.hold_plugin(holds=lambda ctx, key: key == 2))
+        k.goto("pg")
+        k.handle_key(3, True)
+        self.assertEqual([("handle", 3)], self.presses())
+
+    def test_holds_that_raises_makes_a_plain_press(self):
+        def holds(ctx, key):
+            raise RuntimeError("demo")
+
+        k = self.kernel(self.hold_plugin(holds=holds))
+        k.goto("pg")
+        k.handle_key(3, True)
+        self.assertEqual([("handle", 3)], self.presses())
+        self.assertIn("holds failed", self.journal.getvalue())
+
+    def test_hold_that_raises_flashes_err_and_goes_home(self):
+        def hold(ctx, key):
+            raise RuntimeError("demo")
+
+        k = self.kernel(self.hold_plugin(hold=hold))
+        k.goto("pg")
+        k.handle_key(3, True)
+        self.clock.advance(K.HOLD_SEC)
+        k.hold_step(self.clock.now)
+        self.assertEqual("err", k.flash_result)
+        self.assertEqual(K.HOME, k.page_id)
+
+    def test_a_flash_a_page_change_or_another_key_cancels(self):
+        k = self.kernel(self.hold_plugin())
+        k.goto("pg")
+        k.handle_key(3, True)
+        k.set_flash(True)
+        self.assertIsNone(k.hold)
+        self.clock.advance(K.RESULT_FLASH_SEC)
+        k.handle_key(3, True)
+        k.goto("pg")
+        self.assertIsNone(k.hold)
+        k.handle_key(3, True)
+        k.handle_key(4, True)  # a second key: 3 stops, 4 starts
+        self.assertEqual(4, k.hold.key)
+        self.assertEqual([], self.ring(3))
+        k.handle_key(3, False)  # 3's release reaches no one
+        self.clock.advance(K.HOLD_SEC)
+        k.handle_key(4, False)
+        self.assertEqual([("hold", 4)], self.presses())
+
+    def test_a_busy_owner_flashes_err_and_does_not_hold(self):
+        k = self.kernel(self.hold_plugin())
+        k.goto("pg")
+        k.busy["p"] = ("pg", 1)
+        k.handle_key(3, True)
+        self.assertIsNone(k.hold)
+        self.assertEqual("err", k.flash_result)
+
+    def test_the_owner_busy_at_the_release_flashes_err(self):
+        k = self.kernel(self.hold_plugin())
+        k.goto("pg")
+        k.handle_key(3, True)
+        k.busy["p"] = ("pg", 1)
+        k.handle_key(3, False)
+        self.assertEqual([], self.presses())
+        self.assertEqual("err", k.flash_result)
+
+    def test_a_render_keeps_the_ring(self):
+        k = self.kernel(self.hold_plugin())
+        k.goto("pg")
+        k.handle_key(3, True)
+        self.clock.advance(1.0)
+        k.hold_step(self.clock.now)
+        k.render()
+        self.assertEqual("K3", self.deck.screen[3][1])
+        self.assertEqual(["ellipse", "arc", "arc"],
+                         [op[0] for op in self.ring(3)])
+        self.assertEqual((1, 2, 3), k.faces[3].color)
+        self.assertIsNone(k.faces[3].extra_draw)
+
+    def test_the_hold_leaving_the_page_is_not_rendered_over(self):
+        def hold(ctx, key):
+            ctx.home()
+
+        k = self.kernel(self.hold_plugin(hold=hold))
+        k.goto("pg")
+        k.handle_key(3, True)
+        self.clock.advance(K.HOLD_SEC)
+        k.hold_step(self.clock.now)
+        self.assertEqual(K.HOME, k.page_id)
+        self.assertEqual(1, self.calls.count(("render", "pg")))
+
+
 if __name__ == "__main__":
     unittest.main()

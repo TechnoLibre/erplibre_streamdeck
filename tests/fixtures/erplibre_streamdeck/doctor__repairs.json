@@ -2502,9 +2502,9 @@
       "info"
      ],
      [
-      "14141e",
-      "",
-      null
+      "28463c",
+      "TERM",
+      "terminal"
      ],
      [
       "14141e",
@@ -2602,6 +2602,7 @@
     "do": "loop 1",
     "effects": [
      "gdbus GetWorkspaces",
+     "gdbus ListTerminals",
      "gdbus ListWindows",
      "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
@@ -2693,9 +2694,9 @@
       "info"
      ],
      [
-      "14141e",
-      "",
-      null
+      "28463c",
+      "TERM\n0",
+      "terminal"
      ],
      [
       "14141e",
@@ -2881,9 +2882,9 @@
       "info"
      ],
      [
-      "14141e",
-      "",
-      null
+      "28463c",
+      "TERM\n0",
+      "terminal"
      ],
      [
       "14141e",
@@ -2981,6 +2982,7 @@
     "do": "loop 1",
     "effects": [
      "gdbus GetWorkspaces",
+     "gdbus ListTerminals",
      "gdbus ListWindows",
      "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
@@ -3072,14 +3074,14 @@
       "info"
      ],
      [
+      "28463c",
+      "TERM\n0",
+      "terminal"
+     ],
+     [
       "be1e1e",
       "DOCTOR\n2",
       "doctor"
-     ],
-     [
-      "14141e",
-      "",
-      null
      ],
      [
       "14141e",
@@ -3169,7 +3171,7 @@
     ]
    },
    {
-    "do": "press 13",
+    "do": "press 14",
     "effects": [],
     "files": {},
     "page": "doctor",
@@ -4776,9 +4778,9 @@
       "info"
      ],
      [
-      "14141e",
-      "",
-      null
+      "28463c",
+      "TERM\n0",
+      "terminal"
      ],
      [
       "14141e",

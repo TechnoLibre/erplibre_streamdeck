@@ -988,6 +988,7 @@ class CachedRenderTest(unittest.TestCase):
         "mpv_session": {"pid": 1},
         "todo_session": {"window_id": "101"},
         "layout_delete_confirm": {"slot": 1},
+        "terminal_menu": {"menu_id": "12"},
     }
 
     def test_no_data_page_or_home_face_runs_a_process(self):

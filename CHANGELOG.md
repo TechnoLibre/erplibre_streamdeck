@@ -8,6 +8,27 @@ version that matters to ERPLibre and the GNOME extension is the one of
 ## [Unreleased]
 
 ### Added
+- The Terminals button and pages, plugin `terminals`: the TERM home
+  button, on the new `terminal` icon, counts the terminal windows and
+  opens one key per window, in the extension's order (by workspace,
+  then window), its name or title on its colour, the focused one
+  framed; a tap focuses it. Holding a key 3 s, while a ring fills
+  around it, opens that window's menu; both act on the window the key
+  showed when pressed, even if the list moved meanwhile: RENAME (the extension's dialog),
+  NO COLOR and the extension's palette, the window itself on a deck of
+  8 keys or more. Read every second from the extension's
+  `ListTerminals` while shown, renamed with `RenameTerminal`, coloured
+  with `SetTerminalColor` (its contract 1.9); with an older extension
+  the button reads EXT OLD. The deck now relies on the extension's
+  contract 1.9 (`dbus.EXTENSION_CONTRACT`); the catalog gains
+  `plugin:terminals` and the `terminal` icon; contract 1.6.
+- Long presses, an addition to `PLUGIN_API` 1: a `Page` given `holds`
+  and `hold` shows a ring filling around a key held on it and calls
+  `hold` once the key has been down 3 s (`kernel.HOLD_SEC`); a release
+  before then reaches `handle` as a short press. A thread advances the
+  ring, so a loop pass stalled on a slow call does not freeze it. Key 0
+  never holds; a flash, a page change or another key cancels the hold.
+  Pages without them behave as before.
 - The tiling page draws the focused window over its grid: each key the
   window covers, fully or in part, has the covered fraction of its face
   filled with a light grey laid over the key's colour at 55 %, the `c,r`
@@ -122,6 +143,8 @@ version that matters to ERPLibre and the GNOME extension is the one of
   interpreter of the tests that run the real Stream Deck library.
 
 ### Changed
+- The French RENAME label is NOMMER: RENOMMER is one pixel wider than a
+  72 px key at the label size and lost its edges.
 - The tiling page counts down its idle timeout: the last key shows the
   whole seconds left before the page goes home, 5 to 1, in its lower
   right corner, and starts again at each press.

@@ -11,7 +11,8 @@ ctx.locked()).
 PLUGIN_API 1 grows without breaking: what is added keeps the meaning of
 everything before it, and a plugin that ignores it works as before.
 Context.report() and Context.alerts() (the alert book, see alerts.py),
-Context.dbus_ok and Context.has_page() are such additions;
+Context.dbus_ok, Context.has_page() and the long presses of a Page
+(Page.holds, Page.hold) are such additions;
 Context.flash(False, reason) now also records the reason as an alert
 of the plugin."""
 
@@ -44,7 +45,13 @@ class Page:
     """A deck page. `keys(geo)` names the page's key indexes, once per
     start, or None when the deck is too small; pass keys=None when the
     page computes its keys itself. `tick(ctx, now)` runs every `period`
-    seconds while the page shows (0.0: every loop pass)."""
+    seconds while the page shows (0.0: every loop pass).
+
+    Long presses: with `holds(ctx, key)` and `hold(ctx, key)` both set,
+    a press of a key `holds` accepts shows a filling ring, and reaches
+    `handle` only at its release, as a short press; held kernel.HOLD_SEC
+    it calls `hold` instead. Key 0 never holds. Without them, as before,
+    a press reaches `handle` at once."""
 
     id: str
     keys: Callable[[Geometry], Any] | None
@@ -52,6 +59,8 @@ class Page:
     handle: Callable
     tick: Callable | None = None
     period: float = 0.0
+    holds: Callable | None = None
+    hold: Callable | None = None
 
 
 @dataclass

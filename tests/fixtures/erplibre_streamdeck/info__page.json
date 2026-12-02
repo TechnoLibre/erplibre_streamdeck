@@ -96,12 +96,12 @@
      ],
      [
       "2d3246",
-      "DECK 1.5\nabc1234\nHOT",
+      "DECK 1.6\nabc1234\nHOT",
       null
      ],
      [
       "193728",
-      "EXT\nON\nv3 c1.8",
+      "EXT\nON\nv3 c1.9",
       null
      ],
      [
@@ -136,12 +136,12 @@
      ],
      [
       "2d3246",
-      "DECK 1.5\nabc1234\nHOT",
+      "DECK 1.6\nabc1234\nHOT",
       null
      ],
      [
       "193728",
-      "EXT\nON\nv3 c1.8",
+      "EXT\nON\nv3 c1.9",
       null
      ],
      [
@@ -429,12 +429,12 @@
      ],
      [
       "2d3246",
-      "DECK 1.5\nabc1234\nHOT",
+      "DECK 1.6\nabc1234\nHOT",
       null
      ],
      [
       "193728",
-      "EXT\nON\nv3 c1.8",
+      "EXT\nON\nv3 c1.9",
       null
      ],
      [
@@ -479,12 +479,12 @@
      ],
      [
       "2d3246",
-      "DECK 1.5\nabc1234\nHOT",
+      "DECK 1.6\nabc1234\nHOT",
       null
      ],
      [
       "193728",
-      "EXT\nON\nv3 c1.8",
+      "EXT\nON\nv3 c1.9",
       null
      ],
      [
@@ -892,12 +892,12 @@
      ],
      [
       "2d3246",
-      "DECK 1.5\nabc1234\nHOT",
+      "DECK 1.6\nabc1234\nHOT",
       null
      ],
      [
       "193728",
-      "EXT\nON\nv3 c1.8",
+      "EXT\nON\nv3 c1.9",
       null
      ],
      [
@@ -977,12 +977,12 @@
      ],
      [
       "2d3246",
-      "DECK 1.5\nabc1234\nHOT",
+      "DECK 1.6\nabc1234\nHOT",
       null
      ],
      [
       "193728",
-      "EXT\nON\nv3 c1.8",
+      "EXT\nON\nv3 c1.9",
       null
      ],
      [
@@ -1060,12 +1060,12 @@
      ],
      [
       "2d3246",
-      "DECK 1.5\nabc1234\nHOT",
+      "DECK 1.6\nabc1234\nHOT",
       null
      ],
      [
       "193728",
-      "EXT\nON\nv3 c1.8",
+      "EXT\nON\nv3 c1.9",
       null
      ],
      [
@@ -1372,9 +1372,9 @@
       "info"
      ],
      [
-      "14141e",
-      "",
-      null
+      "28463c",
+      "TERM",
+      "terminal"
      ],
      [
       "14141e",
@@ -1652,12 +1652,12 @@
      ],
      [
       "2d3246",
-      "DECK 1.5\nabc1234\nHOT",
+      "DECK 1.6\nabc1234\nHOT",
       null
      ],
      [
       "193728",
-      "EXT\nON\nv3 c1.8",
+      "EXT\nON\nv3 c1.9",
       null
      ],
      [
@@ -1822,12 +1822,12 @@
      ],
      [
       "2d3246",
-      "DECK 1.5\nabc1234\nHOT",
+      "DECK 1.6\nabc1234\nHOT",
       null
      ],
      [
       "193728",
-      "EXT\nON\nv3 c1.8",
+      "EXT\nON\nv3 c1.9",
       null
      ],
      [
@@ -1990,12 +1990,12 @@
      ],
      [
       "2d3246",
-      "DECK 1.5\nabc1234\nHOT",
+      "DECK 1.6\nabc1234\nHOT",
       null
      ],
      [
       "193728",
-      "EXT\nON\nv3 c1.8",
+      "EXT\nON\nv3 c1.9",
       null
      ],
      [
@@ -2385,9 +2385,9 @@
       "info"
      ],
      [
-      "14141e",
-      "",
-      null
+      "28463c",
+      "TERM",
+      "terminal"
      ],
      [
       "14141e",
@@ -2483,5 +2483,5 @@
    }
   ]
  },
- "inputs": "INFO: EMPTY, the extension ACTIVE (version 3, contract 1.8), ERPLibre 0.42.0 on Odoo 17.0, GNOME Shell 47.3 on wayland, kernel 6.1.0-99-demo, up 2 d 7 h, load 0.52 on 4 CPU, deck commit abc1234, hot reload on, then a failure of the timers plugin"
+ "inputs": "INFO: EMPTY, the extension ACTIVE (version 3, contract 1.9), ERPLibre 0.42.0 on Odoo 17.0, GNOME Shell 47.3 on wayland, kernel 6.1.0-99-demo, up 2 d 7 h, load 0.52 on 4 CPU, deck commit abc1234, hot reload on, then a failure of the timers plugin"
 }

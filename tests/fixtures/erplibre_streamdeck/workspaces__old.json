@@ -951,9 +951,9 @@
       "info"
      ],
      [
-      "14141e",
-      "",
-      null
+      "28463c",
+      "TERM",
+      "terminal"
      ],
      [
       "14141e",
@@ -1051,6 +1051,7 @@
     "do": "loop 1",
     "effects": [
      "gdbus GetWorkspaces",
+     "gdbus ListTerminals",
      "gdbus ListWindows",
      "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
@@ -1124,9 +1125,9 @@
       "info"
      ],
      [
-      "14141e",
-      "",
-      null
+      "28463c",
+      "TERM\n0",
+      "terminal"
      ],
      [
       "14141e",

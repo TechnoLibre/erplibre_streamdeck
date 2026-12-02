@@ -34,7 +34,19 @@ on a present object is a contract mismatch, recorded at once, and so is
 a failure its caller marks without grace (a call to GNOME Shell's own
 extension service). Plugins report their own problems by id
 (Context.report). The book has its own lock; the loop writes its
-history (AlertBook.flush) with the kernel lock released."""
+history (AlertBook.flush) with the kernel lock released.
+
+A page that declares `holds` and `hold` (plugin.Page) gets long
+presses. A press of a key its `holds(ctx, key)` accepts starts a hold
+instead of reaching `handle`: the key shows its face with a ring that
+fills clockwise from 12 o'clock over HOLD_SEC. A release before then is
+the short press, given to `handle` at release time; HOLD_SEC reached
+with the key still down calls `hold(ctx, key)` once, and the release
+that follows reaches no one. A daemon thread (_hold_runner) advances
+the ring under the lock every HOLD_FRAME_SEC, so a loop pass stalled on
+a slow call does not freeze it; step() advances it too. A flash, a page
+change or a press of another key cancels the hold; the key 0 never
+holds. Every other page sees a press as before and never a release."""
 
 import re
 import sys
@@ -42,6 +54,7 @@ import threading
 import time
 import traceback
 import types
+from dataclasses import replace
 
 import deck_lock
 
@@ -87,6 +100,12 @@ ALERTS_FILE = "alerts.json"
 # follow the system without a tick of their own.
 HOME_REFRESH_SEC = 2.0
 LOOP_SEC = 0.3
+# A long press: the key held this long calls the page's hold; the ring
+# shows HOLD_STEPS frames over it, and the hold thread looks at the
+# clock every HOLD_FRAME_SEC, under a frame's length.
+HOLD_SEC = 3.0
+HOLD_STEPS = 12
+HOLD_FRAME_SEC = 0.1
 
 
 class ErrorLog:
@@ -143,6 +162,14 @@ class Kernel:
         self.flash_result = None
         self.flash_time = 0.0
         self.last_press_key = None
+        # The hold in progress (token, page_id, owner, key, started,
+        # step), None without one; _hold_token numbers them, so a hold
+        # thread knows when its hold has ended.
+        self.hold = None
+        self._hold_token = 0
+        # Key -> the KeyFace last painted there by a plugin or the
+        # kernel: the hold ring is drawn over it.
+        self.faces = {}
         self.dbus = dbus_mod
         self.errors = ErrorLog()
         self._states = {}
@@ -311,6 +338,7 @@ class Kernel:
         nothing once the kernel has stopped."""
         if not self.running:
             return
+        self.faces[key] = face
         render.set_key(
             self.deck, key, face.color, face.text, face.icon,
             face.extra_draw,
@@ -319,6 +347,8 @@ class Kernel:
     # -- pages and flash
 
     def set_flash(self, ok):
+        """Record the OK/ERR flash; it cancels a hold in progress."""
+        self.hold = None
         self.flash_result = "ok" if ok else "err"
         self.flash_time = time.monotonic()
 
@@ -336,6 +366,7 @@ class Kernel:
                 flush=True,
             )
             page_id = HOME
+        self.hold = None
         self.page_id = page_id
         self.render()
 
@@ -351,6 +382,7 @@ class Kernel:
             self.flash_result = None
         self._render_page()
         self._paint_busy()
+        self._paint_hold()
 
     def _render_page(self):
         if self.page_id not in self.pages:
@@ -406,27 +438,48 @@ class Kernel:
         every page, so a long job never holds the deck on its page.
         A key past cols x rows reaches no one: a deck may report its
         touch points as keys after its grid (the Neo's two), and no
-        page has a face there."""
-        if not pressed or self._flash_live():
-            return
+        page has a face there. On a page with long presses, a key its
+        `holds` accepts starts a hold (see the module docstring); a
+        release only ends a hold."""
         if not isinstance(key, int) or not 0 <= key < self.geo.total_keys:
             return
+        if not pressed:
+            self._release(key)
+            return
+        if self._flash_live():
+            return
+        if self.hold is not None:
+            # A second key while one is held: the hold ends without
+            # firing, its key back to its face.
+            held = self.hold.key
+            self.hold = None
+            self._paint_face(held)
         self.last_press_key = key
         if self.page_id not in self.pages:
             self.page_id = HOME
         if self.page_id == HOME:
-            owner = self.home.owner(key)
-        else:
-            owner, page = self.pages[self.page_id]
+            if self.home.owner(key) in self.busy:
+                self.set_flash(False)
+                self.render()
+                return
+            self.home.press(self, key)
+            return
+        owner, page = self.pages[self.page_id]
+        if owner not in self.busy and self._start_hold(owner, page, key):
+            return
+        self._dispatch_page(key)
+
+    def _dispatch_page(self, key):
+        """The press of `key` on the page shown: to its handle, or, when
+        its plugin is busy, home for key 0 and an ERR flash otherwise. A
+        handle that raises flashes ERR and goes home."""
+        owner, page = self.pages[self.page_id]
         if owner in self.busy:
-            if self.page_id != HOME and key == 0:
+            if key == 0:
                 self.goto(HOME)
                 return
             self.set_flash(False)
             self.render()
-            return
-        if self.page_id == HOME:
-            self.home.press(self, key)
             return
         ok, _ = self.guard(
             owner, f"page {page.id} handle", page.handle,
@@ -435,6 +488,141 @@ class Kernel:
         if not ok:
             self.set_flash(False)
             self.goto(HOME)
+
+    # -- long presses
+
+    def _start_hold(self, owner, page, key):
+        """Start a hold of `key` when the page has long presses and its
+        holds(ctx, key) is true; a holds that raises is journaled and
+        the press is a short one. True when a hold started."""
+        if page.holds is None or page.hold is None or key == 0:
+            return False
+        ok, wanted = self.guard(
+            owner, f"page {page.id} holds", page.holds, self.ctx(owner), key
+        )
+        if not (ok and wanted):
+            return False
+        self._hold_token += 1
+        token = self._hold_token
+        self.hold = types.SimpleNamespace(
+            token=token, page_id=self.page_id, owner=owner, key=key,
+            started=time.monotonic(), step=0,
+        )
+        self._paint_hold()
+        try:
+            threading.Thread(
+                target=self._hold_runner, args=(token,), daemon=True
+            ).start()
+        except RuntimeError as exc:
+            # Without the thread, step() still advances the hold.
+            self._journal("kernel", "hold thread", exc, "")
+        return True
+
+    def _hold_runner(self, token):
+        """The hold thread: hold_step under the lock every
+        HOLD_FRAME_SEC until hold `token` ends or the kernel stops."""
+        while True:
+            with self.lock:
+                if not self._hold_live(token):
+                    return
+                self.guard("kernel", "hold step", self.hold_step,
+                           time.monotonic())
+                if not self._hold_live(token):
+                    return
+            time.sleep(HOLD_FRAME_SEC)
+
+    def _hold_live(self, token):
+        return (
+            self.running and self.hold is not None
+            and self.hold.token == token
+        )
+
+    def hold_step(self, now):
+        """Advance the hold in progress to `now`, under the lock: cancel
+        it when its page no longer shows, fire it once HOLD_SEC has
+        passed, repaint its ring when it reaches another frame."""
+        h = self.hold
+        if h is None:
+            return
+        if not self.running or self.page_id != h.page_id:
+            self.hold = None
+            return
+        if now - h.started >= HOLD_SEC:
+            self.hold = None
+            self._fire_hold(h)
+            return
+        step = min(HOLD_STEPS - 1, int((now - h.started) / HOLD_SEC
+                                       * HOLD_STEPS))
+        if step != h.step:
+            h.step = step
+            self._paint_hold()
+
+    def _release(self, key):
+        """The release of `key`: the short press of the key held, or
+        its hold when HOLD_SEC has passed and no thread fired it yet.
+        Any other release reaches no one."""
+        h = self.hold
+        if h is None or h.key != key:
+            return
+        self.hold = None
+        if self.page_id != h.page_id or not self.running:
+            return
+        if time.monotonic() - h.started >= HOLD_SEC:
+            self._fire_hold(h)
+            return
+        self._paint_face(key)
+        self.last_press_key = key
+        self._dispatch_page(key)
+
+    def _fire_hold(self, h):
+        """Call the page's hold for hold `h`, ended: ERR when its plugin
+        has become busy; ERR and home when hold raises. The page is
+        rendered again unless hold left it."""
+        self.last_press_key = h.key
+        owner, page = self.pages[h.page_id]
+        if owner in self.busy:
+            self.set_flash(False)
+            self.render()
+            return
+        ok, _ = self.guard(
+            owner, f"page {page.id} hold", page.hold, self.ctx(owner), h.key
+        )
+        if not ok:
+            self.set_flash(False)
+            self.goto(HOME)
+            return
+        if self.page_id == h.page_id:
+            self.render()
+
+    def _paint_face(self, key):
+        """Paint again the face last painted on `key`, without a ring."""
+        face = self.faces.get(key)
+        if face is not None and self.running:
+            render.set_key(
+                self.deck, key, face.color, face.text, face.icon,
+                face.extra_draw,
+            )
+
+    def _paint_hold(self):
+        """Paint the ring of the hold in progress over its key's face;
+        the ring itself is not recorded as the key's face."""
+        h = self.hold
+        if h is None or h.page_id != self.page_id or not self.running:
+            return
+        face = self.faces.get(h.key, KeyFace(colors.EMPTY, ""))
+        ring = render.hold_ring(h.step / HOLD_STEPS)
+        inner = face.extra_draw
+
+        def draw(d, w, hh):
+            if inner is not None:
+                inner(d, w, hh)
+            ring(d, w, hh)
+
+        face = replace(face, extra_draw=draw)
+        render.set_key(
+            self.deck, h.key, face.color, face.text, face.icon,
+            face.extra_draw,
+        )
 
     # -- slow actions
 
@@ -549,6 +737,7 @@ class Kernel:
         most one render for the polls and the home step together. A
         busy plugin's polls and ticks are skipped."""
         with self.lock:
+            self.hold_step(now)
             if self.flash_result:
                 if not self._flash_live():
                     self.render()
