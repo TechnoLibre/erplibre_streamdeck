@@ -1,6 +1,6 @@
 # Contract between the deck program and ERPLibre
 
-**Contract version: 1.8**
+**Contract version: 1.9**
 
 The deck program runs on its own (see `README.md`). ERPLibre also clones
 this repository at `script/stream_deck/deck/`, by Google Repo or by
@@ -320,8 +320,14 @@ deck flashes ERR, and key 0 of the controller prints a line.
    (`Yes` or `No`) and `State:` (the states above, or a transient one
    such as `ACTIVATING`); a line that is not a known key, such as the
    rest of a multi-line description at column 0, continues the field
-   above it, and a missing `Name:` reads as the uuid. It only reads:
-   the deck enables or disables no extension from this list. Without
+   above it, and a missing `Name:` reads as the uuid. An extension
+   whose `Path:` holds a `prefs.js` has preferences. On a press on the
+   page of one extension, and only then, the deck runs
+   `gnome-extensions enable <uuid>`, `gnome-extensions disable <uuid>`
+   or `gnome-extensions prefs <uuid>`, with the same timeout and locale,
+   an exit status of 0 reading as done; disabling
+   `erplibre-home@technolibre.ca`, or a hot reload copy whose uuid
+   starts with `erplibre-home-reload-`, takes a second press. Without
    `gnome-extensions` the EXT key shows `?` and the SHELL EXT key N/A,
    without `gnome-shell` the GNOME key shows N/A, and the rest of the
    deck works.

@@ -52,10 +52,26 @@ when disabled (even in ERROR or OUT OF DATE), red in ERROR or OUT OF
 DATE while enabled, orange otherwise (enabled but not active, a
 transient state). Without a list one key says why:
 N/A when it cannot be read, NONE when it is empty. A press on an
-extension does nothing: the page only reads.
+extension opens the page "info_extension" for the extension the key
+shows at the press, kept by its uuid (`state().ext_uuid`).
 
-A poll reads every item but PROBLEMS each POLL_SEC while either page
-shows, away from the lock; its commands run with a timeout and
+Page "info_extension": BACK on key 0 (back to the list), the
+extension's key as the list shows it, then ENABLE or DISABLE after its
+Enabled field, then PREFS when the extension has preferences (a
+`prefs.js` in its Path, the file GNOME Shell looks for). Each runs
+`gnome-extensions enable|disable|prefs <uuid>` as a job, away from the
+lock, with the same timeout and locale as the reads, and flashes OK or
+ERR; enable and disable read the list again in the same job, so the
+page shows the new state at once. Disabling ERPLibre Home itself, or
+one of its hot reload copies (own_extension), takes away the deck's
+D-Bus features: its first press only arms the key, which reads
+DISABLE SURE?, and a second press within CONFIRM_SEC disables; any
+other key, or the delay running out, disarms it. Once a read lists
+the extension no more, the page leaves for the list. Under
+EXTENSION_MIN_KEYS keys the page says the deck is too small.
+
+A poll reads every item but PROBLEMS each POLL_SEC while any of the
+three pages shows, away from the lock; its commands run with a timeout and
 LC_ALL=C.UTF-8, so `gnome-extensions` names its fields in English.
 A failed read is written once while it repeats (RepeatLog). The page
 renders from state().data, the last read, None before the first: each
@@ -71,6 +87,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 from erplibre_streamdeck import CONTRACT_VERSION, hot_reload, paths
@@ -82,6 +99,7 @@ from erplibre_streamdeck.ui import colors, pager, problems, render, text
 
 PAGE = "info"
 EXTENSIONS_PAGE = "info_extensions"
+EXTENSION_PAGE = "info_extension"
 SURVEILLANCE = "surveillance"
 ITEMS = (
     "deck", "ext", "extensions", "erplibre", "gnome", "kernel", "uptime",
@@ -92,6 +110,14 @@ TICK_SEC = 2.0
 COMMAND_TIMEOUT_SEC = 5
 # The longest line a key shows, in characters.
 LINE_CHARS = 9
+# The extension page needs BACK, its face, the toggle and PREFS.
+EXTENSION_MIN_KEYS = 4
+# How long an armed DISABLE of ERPLibre Home waits for its second press.
+CONFIRM_SEC = 5.0
+# The uuid prefix of the hot reload copies of ERPLibre Home, the
+# extension's RELOAD_UUID_PREFIX: each copy serves the same D-Bus
+# object.
+RELOAD_UUID_PREFIX = "erplibre-home-reload-"
 SHORT_COMMIT = 7
 WAITING = "…"
 
@@ -451,11 +477,26 @@ def read_extension(log):
     )
 
 
+def has_prefs(ext):
+    """Whether the list entry `ext` has preferences: its Path holds a
+    `prefs.js`, the file GNOME Shell reads them from."""
+    return bool(ext["path"]) and (Path(ext["path"]) / "prefs.js").is_file()
+
+
+def own_extension(uuid):
+    """Whether `uuid` is ERPLibre Home or one of its hot reload copies,
+    whose D-Bus object the deck calls."""
+    return uuid == dbus_mod.EXTENSION_UUID or uuid.startswith(
+        RELOAD_UUID_PREFIX
+    )
+
+
 def read_extensions(log):
     """Every installed extension, from `gnome-extensions list
-    --details`, sorted by sort_extensions; None when the command is
-    missing or fails. A failure is written through `log`; a missing
-    tool is not, read_extension writes it in the same pass."""
+    --details`, sorted by sort_extensions, each with "prefs"
+    (has_prefs); None when the command is missing or fails. A failure
+    is written through `log`; a missing tool is not, read_extension
+    writes it in the same pass."""
     if shutil.which("gnome-extensions") is None:
         return None
     done = _command(["gnome-extensions", "list", "--details"], log)
@@ -467,7 +508,29 @@ def read_extensions(log):
             f"{(done.stderr or done.stdout).strip()}"
         )
         return None
-    return sort_extensions(parse_extension_list(done.stdout))
+    return sort_extensions([
+        dict(ext, prefs=has_prefs(ext))
+        for ext in parse_extension_list(done.stdout)
+    ])
+
+
+def run_extension_command(verb, uuid, log):
+    """`gnome-extensions <verb> <uuid>` (enable, disable or prefs), with
+    COMMAND_TIMEOUT_SEC and LC_ALL=C.UTF-8; True when it exits 0. A
+    uuid that reads as an option is refused before anything runs."""
+    if verb not in ("enable", "disable", "prefs") or uuid.startswith("-"):
+        log(f"gnome-extensions {verb} refused: {uuid!r}")
+        return False
+    done = _command(["gnome-extensions", verb, uuid], log)
+    if done is None:
+        return False
+    if done.returncode != 0:
+        log(
+            f"gnome-extensions {verb} {uuid} exit {done.returncode}: "
+            f"{(done.stderr or done.stdout).strip()}"
+        )
+        return False
+    return True
 
 
 def read_shell_version(log):
@@ -570,7 +633,9 @@ def _store(ctx, data):
 
 
 def _shown(ctx):
-    return ctx.page in (PAGE, EXTENSIONS_PAGE) and bool(ctx.keys)
+    return ctx.page in (PAGE, EXTENSIONS_PAGE, EXTENSION_PAGE) and bool(
+        ctx.keys
+    )
 
 
 # ------------------------------------------------------------------ faces
@@ -907,13 +972,154 @@ def _handle_extensions(ctx, key):
     if not extensions:
         return
     st = ctx.state()
-    _, more, _, _, _ = pager.paging(
+    keys, more, first, _, _ = pager.paging(
         len(extensions), k["slots"], st.ext_offset
     )
     if key == more:
         st.ext_offset = pager.next_offset(
             len(extensions), k["slots"], st.ext_offset
         )
+        ctx.render()
+        return
+    if key not in keys or first + keys.index(key) >= len(extensions):
+        return
+    st.ext_uuid = extensions[first + keys.index(key)]["uuid"]
+    st.armed_until = None
+    ctx.goto(EXTENSION_PAGE)
+
+
+# ------------------------------------------------------- extension page
+
+
+def _extension_keys(geo):
+    if geo.total_keys < EXTENSION_MIN_KEYS:
+        return None
+    return {"back": 0, "face": 1, "toggle": 2, "prefs": 3}
+
+
+def _shown_extension(ctx):
+    """The entry of the page's extension in the last read, None before
+    the first read, when the list is unreadable or no longer has it."""
+    uuid = ctx.state().ext_uuid
+    for ext in _extensions(ctx) or ():
+        if ext["uuid"] == uuid:
+            return ext
+    return None
+
+
+def _extension_gone(ctx):
+    """A list was read and does not hold the page's extension."""
+    return _extensions(ctx) is not None and _shown_extension(ctx) is None
+
+
+def _armed(ctx):
+    """DISABLE waits for its confirming second press."""
+    until = ctx.state().armed_until
+    return until is not None and time.monotonic() < until
+
+
+def toggle_face(ctx, ext, armed=False):
+    """ENABLE for an extension not enabled, DISABLE for an enabled one;
+    DISABLE SURE?, red, while armed."""
+    t = ctx.t
+    if ext["enabled"] is not True:
+        return _face(colors.INFO_EXT_ENABLE, t("ENABLE"))
+    if armed:
+        return _face(colors.CANCEL, t("DISABLE"), t("SURE?"))
+    return _face(colors.INFO_EXT_DISABLE, t("DISABLE"))
+
+
+def _render_extension(ctx):
+    k = ctx.keys
+    if not k:
+        render.too_small(ctx)
+        return
+    ext = _shown_extension(ctx)
+    faces = {k["back"]: KeyFace(colors.BACK, ctx.t("BACK"))}
+    if ext is None:
+        word = WAITING if ctx.state().data is None else ctx.t("N/A")
+        faces[k["face"]] = _face(colors.INFO_NA, ctx.t("SHELL EXT"), word)
+    else:
+        faces[k["face"]] = extension_face(ctx, ext)
+        faces[k["toggle"]] = toggle_face(ctx, ext, _armed(ctx))
+        if ext.get("prefs"):
+            faces[k["prefs"]] = _face(colors.INFO_EXT_PREFS, ctx.t("PREFS"))
+    for key in range(ctx.geo.total_keys):
+        ctx.set_key(key, faces.get(key, KeyFace(colors.EMPTY, "")))
+
+
+def _act(verb, uuid, log):
+    """The job of a toggle or PREFS press: (ok, the list read again
+    after enable or disable, None after prefs)."""
+    ok = run_extension_command(verb, uuid, log)
+    return ok, read_extensions(log) if verb != "prefs" else None
+
+
+def _acted(what):
+    """then() of an _act job: keep the list read again, flash OK or
+    ERR."""
+
+    def then(ctx, result, error):
+        if error is not None:
+            ctx.flash(False, f"{what} failed: {error!r}", grace=False)
+        else:
+            ok, extensions = result
+            st = ctx.state()
+            if extensions is not None and st.data is not None:
+                st.data = dict(st.data, extensions=extensions)
+            if ok:
+                ctx.flash(True)
+            else:
+                ctx.flash(False, f"{what} failed", grace=False)
+        ctx.render()
+
+    return then
+
+
+def _handle_extension(ctx, key):
+    k = ctx.keys
+    if not k:
+        ctx.home()
+        return
+    st = ctx.state()
+    armed = _armed(ctx)
+    st.armed_until = None
+    if key == k["back"]:
+        ctx.goto(EXTENSIONS_PAGE)
+        return
+    ext = _shown_extension(ctx)
+    if ext is None:
+        if armed:
+            ctx.render()
+        return
+    if key == k["toggle"]:
+        verb = "disable" if ext["enabled"] is True else "enable"
+        if verb == "disable" and own_extension(ext["uuid"]) and not armed:
+            st.armed_until = time.monotonic() + CONFIRM_SEC
+            ctx.render()
+            return
+    elif key == k["prefs"] and ext.get("prefs"):
+        verb = "prefs"
+    else:
+        if armed:
+            ctx.render()
+        return
+    uuid, log = ext["uuid"], ctx.log
+    if armed:
+        ctx.render()
+    ctx.run_blocking(lambda: _act(verb, uuid, log),
+                     _acted(f"gnome-extensions {verb} {uuid}"))
+
+
+def _tick_extension(ctx, now):
+    """Leave for the list once the extension is gone; disarm DISABLE
+    once CONFIRM_SEC ran out."""
+    if _extension_gone(ctx):
+        ctx.goto(EXTENSIONS_PAGE)
+        return
+    st = ctx.state()
+    if st.armed_until is not None and now >= st.armed_until:
+        st.armed_until = None
         ctx.render()
 
 
@@ -939,6 +1145,8 @@ def _setup(ctx):
     st.data = None
     st.offset = 0
     st.ext_offset = 0
+    st.ext_uuid = None
+    st.armed_until = None
     st.revision = None
     _RT.reset()
     _RT.started = short_commit(paths.DECK_DIR)
@@ -950,6 +1158,8 @@ PLUGIN = Plugin(
         Page(PAGE, _keys, _render, _handle, tick=_tick, period=TICK_SEC),
         Page(EXTENSIONS_PAGE, _keys, _render_extensions,
              _handle_extensions),
+        Page(EXTENSION_PAGE, _extension_keys, _render_extension,
+             _handle_extension, tick=_tick_extension, period=0.5),
     ],
     home_button=HomeButton(110, face=_home_face, press=_home_press),
     polls=[Poll(POLL_SEC, _shown, _read, _store)],

@@ -184,6 +184,11 @@ INFO_DEGRADED = (
     "gnome-shell, no ERPLibre version file, no .git, hot "
     "reload off, no session type, load 9.10 on 4 CPU"
 )
+INFO_EXTENSION = (
+    "INFO_EXTENSION: INFO, the extensions' directories in the sandbox, "
+    "Demo Clock with a prefs.js, gnome-extensions enable, disable and "
+    "prefs succeed, and the list read after each shows the new state"
+)
 INFO_EXTENSIONS = (
     "INFO_EXTENSIONS: INFO, gnome-extensions list: 20 extensions, 13 "
     "enabled and active, one enabled but INACTIVE, one in ERROR, one "
@@ -201,11 +206,11 @@ EXT_INFO = (
 )
 
 
-def ext_list(*entries):
+def ext_list(*entries, root="/srv/demo/extensions"):
     """`gnome-extensions list --details` for `entries` (uuid, name or
     None, enabled, state, and optionally a description, whose lines
     after the first sit at column 0 as the tool prints them), each
-    block followed by a blank line."""
+    block followed by a blank line, each Path `root`/<uuid>."""
     blocks = []
     for uuid, name, enabled, state, *description in entries:
         lines = [uuid]
@@ -214,7 +219,7 @@ def ext_list(*entries):
         lines += [
             "  Description: "
             + (description[0] if description else "An invented extension"),
-            f"  Path: /srv/demo/extensions/{uuid}",
+            f"  Path: {root}/{uuid}",
             "  Version: 1",
             f"  Enabled: {'Yes' if enabled else 'No'}",
             f"  State: {state}",
@@ -662,6 +667,35 @@ def info_degraded_world(h):
 def info_extensions_world(h):
     info_world(h)
     h.proc.answer("gnome-extensions list --details", EXT_LIST_LONG)
+
+
+def ext_list_states(clock=True, home=True, home_listed=True):
+    """EXT_LIST with Demo Clock and ERPLibre Home enabled and active or
+    disabled, ERPLibre Home left out when not `home_listed`; each Path
+    under the sandbox, where Demo Clock has a prefs.js
+    (info_extension_world)."""
+    entries = [
+        ("clock@demo.invalid", "Demo Clock", clock,
+         "ACTIVE" if clock else "INACTIVE"),
+        ("panel@demo.invalid", "Demo Panel", False, "INACTIVE"),
+    ]
+    if home_listed:
+        entries.insert(0, ("erplibre-home@technolibre.ca", "ERPLibre Home",
+                           home, "ACTIVE" if home else "INACTIVE"))
+    return ext_list(*entries, root=S.SANDBOX / "tmp" / "extensions")
+
+
+def info_extension_world(h):
+    """INFO, each extension's Path in the sandbox, Demo Clock with
+    preferences, and every gnome-extensions enable, disable and prefs
+    succeeding."""
+    info_world(h)
+    prefs = S.SANDBOX / "tmp" / "extensions" / "clock@demo.invalid"
+    prefs.mkdir(parents=True, exist_ok=True)
+    (prefs / "prefs.js").write_text("// invented\n", encoding="utf-8")
+    h.proc.answer("gnome-extensions list --details", ext_list_states())
+    for verb in ("enable", "disable", "prefs"):
+        h.proc.answer(f"gnome-extensions {verb}")
 
 
 def launch_world(h):
@@ -1197,7 +1231,7 @@ class Scenarios:
         def script(h):
             h.goto("info")
             h.loop(1)  # the page poll reads every source
-            tap(h, more_until(h, "SHELL EXT\n13 ON\n2 ERROR"))
+            tap(h, more_until(h, "SHELL EXT\n13 ON\n1 ERROR"))
             more = next(
                 (key for key, face in enumerate(h.deck.rendering())
                  if face and face[1].startswith("MORE\n")), None,
@@ -1207,13 +1241,58 @@ class Scenarios:
             if more is not None:
                 for _ in range(5):  # every screen, then the first again
                     tap(h, more)
-            tap(h, 1)  # an extension: nothing happens
             tap(h, 0)  # BACK: the Info page
             tap(h, 0)  # home
 
         self.run_all("info__extensions", INFO_EXTENSIONS,
                      info_extensions_world, script,
                      pages=("info", "info_extensions"))
+
+    def test_info_extension(self):
+        def script(h):
+            h.goto("info_extensions")
+            h.loop(1)  # the page poll reads the list
+            tap(h, face_key(h, "Demo\nClock\nON"))  # its page
+            # The keys are read first: a flash covers them after a job.
+            toggle, prefs = face_key(h, "DISABLE"), face_key(h, "PREFS")
+            tap_job(h, prefs)
+            h.proc.answer("gnome-extensions list --details",
+                          ext_list_states(clock=False))
+            tap_job(h, toggle)  # DISABLE, then the list again
+            h.loop(1)  # the flash expired: OFF, ENABLE
+            h.proc.answer("gnome-extensions list --details",
+                          ext_list_states())
+            tap_job(h, toggle)  # ENABLE
+            h.loop(1)  # ON, DISABLE
+            tap(h, 0)  # BACK: the list
+            tap(h, 0)  # BACK: the Info page
+
+        self.run_all("info__extension", INFO_EXTENSION,
+                     info_extension_world, script,
+                     pages=("info", "info_extensions", "info_extension"))
+
+    def test_info_extension_own(self):
+        def script(h):
+            h.goto("info_extension", uuid="erplibre-home@technolibre.ca")
+            h.loop(1)  # the page poll reads the list: no PREFS
+            disable = face_key(h, "DISABLE")
+            tap(h, disable)  # armed: DISABLE SURE?, nothing runs
+            h.wait(5.0)
+            h.loop(1)  # the delay ran out: DISABLE again
+            tap(h, disable)  # armed
+            h.proc.answer("gnome-extensions list --details",
+                          ext_list_states(home=False))
+            tap_job(h, disable)  # confirmed: disable, the list again
+            h.loop(1)  # the flash expired: OFF, ENABLE
+            h.proc.answer("gnome-extensions list --details",
+                          ext_list_states(home_listed=False))
+            h.wait(5.0)
+            h.loop(1)  # the poll misses it: the tick leaves for the list
+
+        self.run_all("info__extension_own",
+                     INFO_EXTENSION + "; ERPLibre Home is then uninstalled",
+                     info_extension_world, script,
+                     pages=("info_extensions", "info_extension"))
 
     def test_workspaces_page(self):
         def script(h):

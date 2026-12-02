@@ -8,6 +8,19 @@ version that matters to ERPLibre and the GNOME extension is the one of
 ## [Unreleased]
 
 ### Added
+- The page of one GNOME Shell extension, `info_extension`: a press on
+  an extension of the `info_extensions` page opens it, for the
+  extension the key showed at the press. BACK returns to the list; the
+  extension's key, then ENABLE or DISABLE after its `Enabled:` field,
+  then PREFS when its directory holds a `prefs.js`. Each runs
+  `gnome-extensions enable|disable|prefs <uuid>` as a job, with a 5 s
+  timeout and `LC_ALL=C.UTF-8`, and flashes OK or ERR; enable and
+  disable read the list again, so the page shows the new state.
+  Disabling ERPLibre Home or one of its hot reload copies
+  (`erplibre-home-reload-*`) takes a second press within 5 s, the key
+  reading DISABLE SURE? in red meanwhile. The page leaves for the list
+  once the extension is no longer listed. The deck now runs these three
+  commands; contract 1.9.
 - The layout page saves and restores per screen: a save reads the
   extension's `CaptureLayout`, which gives each window its screen
   (connector, index, name, size) and its rectangle on it, and a load
@@ -77,9 +90,8 @@ version that matters to ERPLibre and the GNOME extension is the one of
   `info_extensions`: BACK, then one key per extension, enabled first
   and then by name, MORE paging them, each with its name and state
   (a transient one in a short word: STARTING, STOPPING, LOADING,
-  REMOVED), green, grey (disabled), orange or red; the page only
-  reads, a press
-  on an extension changes nothing. ERPLIBRE shows the checkout's
+  REMOVED), green, grey (disabled), orange or red; a press on an
+  extension opens its own page, `info_extension`. ERPLIBRE shows the checkout's
   release and Odoo version; GNOME, Shell version and session type; KERNEL, UPTIME and
   LOAD (orange from one runnable task per CPU, red from two); PROBLEMS,
   the number open in the alert book, opens the Surveillance page.

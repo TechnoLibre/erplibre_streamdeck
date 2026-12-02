@@ -119,6 +119,10 @@ LABELS = {
         'NO D-BUS':   'D-BUS ABS',
         'SHELL EXT':  'EXT SHELL',
         'NONE':       'AUCUNE',
+        # The extension page: ENABLE is a repair's label below.
+        'DISABLE':    'DÉSACTIV.',
+        'SURE?':      'CERTAIN?',
+        'PREFS':      'RÉGLAGES',
         # Counts of the SHELL EXT key: `{n}` is the number, at most two
         # digits within a key's nine characters.
         '{n} ON':     '{n} ACTIVE',
