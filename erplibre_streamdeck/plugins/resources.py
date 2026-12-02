@@ -24,8 +24,9 @@ Page "resources_gauge" (GEAR): BACK, then one key per style of
 ui/gauge.py, the chosen one highlighted. The choice is the
 `resources_gauge` key of settings.json, read at setup.
 
-The home button draws the CPU share along its bottom edge, read by a
-second poll while the home screen shows that button."""
+The home button shows the CPU share as a gauge in the same chosen
+style, read by a second poll while the home screen shows that button;
+before the first read it shows its icon."""
 
 import importlib.util
 import shutil
@@ -416,17 +417,20 @@ def _handle_gauge(ctx, key):
 
 
 def _home_face(ctx):
-    cpu = ctx.state().cpu
-    extra = None
+    """RSRC's face: once the CPU share is read, the CPU gauge in the
+    style chosen on the GEAR page, valued with the share and labelled
+    RSRC, on the button's colour; before that, its icon and RSRC."""
+    st = ctx.state()
+    cpu = st.cpu
     if cpu and cpu.get("part") is not None:
-        part, color = cpu["part"], gauge.level_color(cpu["level"])
-
-        def extra(draw, w, h):
-            gauge.edge(draw, w, h, part, color)
-
-    return KeyFace(
-        colors.RES_TITLE, ctx.t("RSRC"), icon="resources", extra_draw=extra
-    )
+        return KeyFace(
+            colors.RES_TITLE, "",
+            extra_draw=gauge.painter(
+                st.style, cpu["part"], gauge.level_color(cpu["level"]),
+                cpu.get("text") or "", ctx.t("RSRC"),
+            ),
+        )
+    return KeyFace(colors.RES_TITLE, ctx.t("RSRC"), icon="resources")
 
 
 def _home_press(ctx):

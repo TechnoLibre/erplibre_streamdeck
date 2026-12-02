@@ -157,6 +157,44 @@ class GaugeTest(unittest.TestCase):
             self.assertTrue(draw.ops, name)
 
 
+class HomeFaceTest(unittest.TestCase):
+    """The RSRC button draws the CPU share in the GEAR page's style."""
+
+    def setUp(self):
+        render.STYLE.font_scale = render.FONT_SCALE_DEFAULT
+
+    def ctx(self, style, cpu):
+        ns = types.SimpleNamespace(style=style, cpu=cpu)
+        return types.SimpleNamespace(state=lambda: ns, t=i18n.t)
+
+    def test_before_the_first_read_the_icon_shows(self):
+        face = R._home_face(self.ctx("ring", None))
+        self.assertEqual(("resources", "RSRC"), (face.icon, face.text))
+        self.assertIsNone(face.extra_draw)
+
+    def test_the_cpu_gauge_follows_the_chosen_style(self):
+        cpu = {"part": 0.5, "level": "warn", "text": "50%"}
+        for style in gauge.STYLES:
+            face = R._home_face(self.ctx(style, cpu))
+            self.assertEqual(colors.RES_TITLE, face.color)
+            self.assertIsNone(face.icon)
+            self.assertEqual("", face.text)
+            draw, want = S.FakeDraw(), S.FakeDraw()
+            face.extra_draw(draw, 72, 72)
+            gauge.draw_gauge(
+                want, 72, 72, style, 0.5, gauge.level_color("warn"),
+                "50%", "RSRC",
+            )
+            self.assertEqual(want.ops, draw.ops, style)
+        # The three styles draw three different pictures.
+        pictures = set()
+        for style in gauge.STYLES:
+            draw = S.FakeDraw()
+            R._home_face(self.ctx(style, cpu)).extra_draw(draw, 72, 72)
+            pictures.add(repr(draw.ops))
+        self.assertEqual(len(gauge.STYLES), len(pictures))
+
+
 class PagingTest(unittest.TestCase):
     SLOTS = [1, 2, 3, 4]
 

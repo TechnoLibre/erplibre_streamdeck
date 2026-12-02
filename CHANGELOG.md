@@ -63,7 +63,8 @@ version that matters to ERPLibre and the GNOME extension is the one of
   green, orange or red by its share of its limits, grey N/A when it
   cannot be read; MORE pages through the metrics a deck has no room
   for. GEAR picks the gauge style, vertical bar (default), ring or
-  bottom line, kept as `resources_gauge` in `settings.json`. nvidia-smi
+  bottom line, kept as `resources_gauge` in `settings.json`; the RSRC
+  button draws the CPU share in the same style. nvidia-smi
   and nmcli run in a thread of the plugin, only while the page shows.
   The deck now relies on `system_resources.py` and on
   `erplibre_home_doctor.py` (`--json`, `--run-repair`) of the checkout;

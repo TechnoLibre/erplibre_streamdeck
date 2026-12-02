@@ -97,7 +97,7 @@ def _text(draw, w, h, text, share, cx, cy):
 def edge(draw, w, h, part, color, top=0.86, bottom=0.94):
     """A thin horizontal gauge between `top` and `bottom` (shares of the
     height), from 0.10 to 0.90 of the width, filled from the left: the
-    "line" style's bar, also drawn alone along a home button."""
+    "line" style's bar."""
     x0, x1 = w * 0.10, w * 0.90
     y0, y1 = h * top, h * bottom
     draw.rectangle((x0, y0, x1, y1), fill=colors.GAUGE_TRACK)
