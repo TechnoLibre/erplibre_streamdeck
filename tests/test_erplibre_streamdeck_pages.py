@@ -618,7 +618,6 @@ class Scenarios:
             if total - 5 > 1:
                 tap_job(h, 1)
             h.loop(7)
-            tap(h, total - 5)  # CLEAN DASH
             tap_job(h, total - 3)  # NEW
             tap_job(h, total - 4)  # EXPT CSV
             csv_path = S.SANDBOX / "tmp" / "export" / "timers.csv"

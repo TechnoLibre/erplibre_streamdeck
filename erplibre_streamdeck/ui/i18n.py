@@ -28,7 +28,6 @@ LABELS = {
         'ALL?':       'TOUT?',
         'RESET\nALL?': 'RAZ\nTOUT?',
         'EXPT\nCSV':  'EXP\nCSV',
-        'CLEAN\nDASH': 'NETTOY\nTABL',
         'NO\nTIMERS': 'AUCUN\nMINUT',
         # Idle screen titles
         'TILE':       'TUILE',

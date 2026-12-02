@@ -89,6 +89,11 @@ version that matters to ERPLibre and the GNOME extension is the one of
   interpreter of the tests that run the real Stream Deck library.
 
 ### Changed
+- The TIMER home button is green while a tracker timer runs and brown
+  otherwise; the home dashboard no longer adds a tile per running
+  timer, and the timer page loses CLEAN DASH, which only hid those
+  tiles, giving its key back to the timer slots. Off the timer page,
+  the 2 s poll repaints only when a timer starts or stops.
 - The home screen pages its buttons when they outnumber the button
   rows (row 0, and row 1 on a deck of three rows or more): the last
   key of those rows is MORE with the page and the page count, and

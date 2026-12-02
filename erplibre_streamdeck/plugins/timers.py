@@ -1,11 +1,11 @@
 # © 2026 TechnoLibre (http://www.technolibre.ca)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
 """Tracker timers: the TIMER page, its reset confirmation and the
-running timers on the home dashboard.
+TIMER home button, brown while no timer runs and green while one does.
 
 The timers come from the tracker extension through the ERPLibre Home
 extension's D-Bus methods. `state().timers` is the last list read: the
-home dashboard and the TIMER page both draw from it. A poll reads it
+home button's colour and the TIMER page both draw from it. A poll reads it
 every 2 s, away from the lock, while either shows; it writes a failed
 read once, not on every pass, while the extension stays absent. Every
 job (toggle, NEW, RFSH, export, reset) reads it again after its
@@ -35,7 +35,6 @@ from erplibre_streamdeck import alerts
 from erplibre_streamdeck import dbus as dbus_mod
 from erplibre_streamdeck.plugin import (
     PLUGIN_API, HomeButton, KeyFace, Page, Plugin, Poll, RepeatLog,
-    TileProvider,
 )
 from erplibre_streamdeck.ui import colors
 
@@ -271,16 +270,15 @@ def _setup(ctx):
     st.reason = None
     _LEGACY["until"] = float("-inf")
     st.key_map = {}
-    st.hidden = set()
 
 
 def _list_keys(geo):
     """Key map of the timer page: BACK, then the timer slots, then the
-    action keys on the last five keys."""
+    action keys on the last four keys."""
     n = geo.total_keys
     return {
-        "back": 0, "clean": n - 5, "export": n - 4, "new": n - 3,
-        "reset": n - 2, "refresh": n - 1, "slots": list(range(1, n - 5)),
+        "back": 0, "export": n - 4, "new": n - 3,
+        "reset": n - 2, "refresh": n - 1, "slots": list(range(1, n - 4)),
     }
 
 
@@ -298,12 +296,16 @@ def _report_reason(ctx, reason, what):
 
 def _store(ctx, status):
     """Keep a status read (_status) in the state, report its reason,
-    and map the timers onto the slots; True when the list or the reason
-    changed."""
+    and map the timers onto the slots. True when what the page shown
+    draws changed: on the timer page the list or the reason, elsewhere
+    whether a timer runs, the home button's colour."""
     st = ctx.state()
     timers, reason = status["timers"], status["reason"]
     _report_reason(ctx, reason, "TrackerStatus")
-    changed = st.timers != timers or st.reason != reason
+    if ctx.page == LIST:
+        changed = st.timers != timers or st.reason != reason
+    else:
+        changed = _any_running(st.timers) != _any_running(timers)
     st.timers = timers
     st.reason = reason
     st.key_map = {}
@@ -356,8 +358,6 @@ def _render_list(ctx):
         if key == k["export"]:
             ctx.set_key(key, colors.EXPORT, ctx.t("EXPT\nCSV"))
             continue
-        if key == k["clean"]:
-            ctx.set_key(key, colors.TIMER_PAUSED, ctx.t("CLEAN\nDASH"))
             continue
         timer_id = st.key_map.get(key)
         if not timer_id:
@@ -471,16 +471,6 @@ def _handle_list(ctx, key):
         # write run as one job, so the export is current.
         ctx.run_blocking(lambda: _export(dbus, log), _export_done)
         return
-    if key == k["clean"]:
-        # Hide every running timer from the home dashboard: they keep
-        # ticking in the tracker, only the main screen drops them.
-        st.hidden = {
-            t.get("id") for t in (st.timers or [])
-            if t.get("running") and t.get("id")
-        }
-        ctx.flash(True)
-        ctx.render()
-        return
     timer_id = st.key_map.get(key)
     if not timer_id:
         return
@@ -536,16 +526,19 @@ def _reset_done(ctx, result, error):
     ctx.goto(LIST)
 
 
-def _running(ctx):
-    """Running timers the dashboard shows. A hidden id leaves the set
-    once its timer stops, so a stop + start brings the timer back."""
-    st = ctx.state()
-    timers = st.timers or []
-    st.hidden &= {t.get("id") for t in timers if t.get("running")}
-    return [
-        t for t in timers
-        if t.get("running") and t.get("id") not in st.hidden
-    ]
+def _any_running(timers):
+    """True when a timer of `timers` (a list read, or None) runs."""
+    return any(t.get("running") for t in timers or [])
+
+
+def _home_face(ctx):
+    """The TIMER home button: TIMER_RUNNING while a timer of the last
+    list read runs, TIMER_TITLE otherwise."""
+    return KeyFace(
+        colors.TIMER_RUNNING if _any_running(ctx.state().timers)
+        else colors.TIMER_TITLE,
+        ctx.t("TIMER"), icon="timer",
+    )
 
 
 PLUGIN = Plugin(
@@ -555,22 +548,6 @@ PLUGIN = Plugin(
         Page(LIST, None, _render_list, _handle_list),
         Page(CONFIRM, _confirm_keys, _render_confirm, _handle_confirm),
     ],
-    home_button=HomeButton(
-        20,
-        face=lambda ctx: KeyFace(
-            colors.TIMER_TITLE, ctx.t("TIMER"), icon="timer"
-        ),
-        press=enter,
-    ),
-    tiles=[
-        TileProvider(
-            30,
-            items=_running,
-            face=lambda ctx, t: KeyFace(
-                colors.TIMER_RUNNING, _label_for_timer(t), icon="timer"
-            ),
-            press=lambda ctx, t: enter(ctx),
-        )
-    ],
+    home_button=HomeButton(20, face=_home_face, press=enter),
     polls=[Poll(REFRESH_SEC, _shown, _read, _store)],
 )

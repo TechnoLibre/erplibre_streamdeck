@@ -28,7 +28,7 @@ from erplibre_streamdeck.plugins import (  # noqa: E402
     bluetooth, claude_sessions, layouts, sound, timers, todo_terminals,
     translate,
 )
-from erplibre_streamdeck.ui import render  # noqa: E402
+from erplibre_streamdeck.ui import colors, render  # noqa: E402
 
 
 WPCTL_STATUS = """\
@@ -1110,12 +1110,14 @@ class CachedRenderTest(unittest.TestCase):
             h.steps[-1]["effects"],
         )
 
-    def test_timer_page_and_tiles_read_the_cache(self):
-        h = self.start(P.full_world, 8, 4)  # the timer tiles fit at 8x4
+    def test_timer_page_and_home_button_read_the_cache(self):
+        h = self.start(P.full_world, 8, 4)
         h.loop(1)
         self.assert_render_runs_nothing(h, "idle")
-        tiles = [f[1] for f in h.deck.rendering() if f and f[2] == "timer"]
-        self.assertIn("Writin\n02:05", tiles)
+        # One key shows the timers, the TIMER button, green: a timer runs.
+        faces = [f for f in h.deck.rendering() if f and f[2] == "timer"]
+        self.assertEqual([[S._hex(colors.TIMER_RUNNING), "TIMER", "timer"]],
+                         faces)
         h.goto("timer_list")
         self.assertEqual([], h.steps[-1]["effects"])
         self.assert_render_runs_nothing(h, "timer_list")
@@ -1129,8 +1131,28 @@ class CachedRenderTest(unittest.TestCase):
         h.loop(1)
         self.assertEqual("Writin\n02:05", h.deck.screen[1][1])
 
+    def test_timer_home_button_is_green_while_a_timer_runs(self):
+        h = self.start(P.empty_world)
+        h.loop(1)
+        key = P.face_key(h, "TIMER")
+        self.assertEqual(S._hex(colors.TIMER_TITLE), h.deck.screen[key][0])
+        poll = self.poll(timers, 0)
+        ctx = h.target.kernel.ctx("timers")
+        paused = [dict(t, running=False) for t in P.TIMERS]
+        # Off the timer page, only a timer starting or stopping repaints.
+        self.assertFalse(poll.store(ctx, {"timers": paused, "reason": ""}))
+        self.assertTrue(poll.store(ctx, {"timers": P.TIMERS, "reason": ""}))
+        ticked = [dict(t, elapsed=t["elapsed"] + 2) for t in P.TIMERS]
+        self.assertFalse(poll.store(ctx, {"timers": ticked, "reason": ""}))
+        h.target.kernel.render()
+        self.assertEqual(S._hex(colors.TIMER_RUNNING), h.deck.screen[key][0])
+        self.assertTrue(poll.store(ctx, {"timers": paused, "reason": ""}))
+        h.target.kernel.render()
+        self.assertEqual(S._hex(colors.TIMER_TITLE), h.deck.screen[key][0])
+
     def test_timer_poll_reads_the_tracker_and_stores_changes(self):
         h = self.start(P.full_world)
+        h.target.kernel.goto("timer_list")
         poll = self.poll(timers, 0)
         status = {"timers": P.TIMERS, "reason": ""}
         self.assertEqual(status, poll.read())
