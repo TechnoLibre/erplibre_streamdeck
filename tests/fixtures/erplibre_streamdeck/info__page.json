@@ -65,17 +65,17 @@
      ],
      [
       "26262e",
-      "ERPLIBRE\n…",
+      "SHELL EXT\n…",
       null
      ],
      [
       "26262e",
-      "GNOME\n…",
+      "ERPLIBRE\n…",
       null
      ],
      [
       "465a82",
-      "MORE\n1/2",
+      "MORE\n1/3",
       null
      ]
     ]
@@ -84,6 +84,7 @@
     "do": "loop 1",
     "effects": [
      "gnome-extensions info erplibre-home@technolibre.ca",
+     "gnome-extensions list --details",
      "gnome-shell --version"
     ],
     "files": {},
@@ -105,18 +106,18 @@
       null
      ],
      [
+      "193728",
+      "SHELL EXT\n2 ON\n1 OFF",
+      null
+     ],
+     [
       "2d3246",
       "ERPLIBRE\n0.42.0\nODOO 17.0",
       null
      ],
      [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
       "465a82",
-      "MORE\n1/2",
+      "MORE\n1/3",
       null
      ]
     ]
@@ -124,7 +125,8 @@
    {
     "do": "loop 1",
     "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca"
+     "gnome-extensions info erplibre-home@technolibre.ca",
+     "gnome-extensions list --details"
     ],
     "files": {},
     "page": "info",
@@ -145,56 +147,18 @@
       null
      ],
      [
+      "193728",
+      "SHELL EXT\n2 ON\n1 OFF",
+      null
+     ],
+     [
       "2d3246",
       "ERPLIBRE\n0.42.0\nODOO 17.0",
       null
      ],
      [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
       "465a82",
-      "MORE\n1/2",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 5",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
-      null
-     ],
-     [
-      "d77800",
-      "PROBLEMS\n1",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/2",
+      "MORE\n1/3",
       null
      ]
     ]
@@ -212,6 +176,49 @@
      ],
      [
       "2d3246",
+      "DECK 1.7\nabc1234\nHOT",
+      null
+     ],
+     [
+      "193728",
+      "EXT\nON\nv3 c1.10",
+      null
+     ],
+     [
+      "193728",
+      "SHELL EXT\n2 ON\n1 OFF",
+      null
+     ],
+     [
+      "2d3246",
+      "ERPLIBRE\n0.42.0\nODOO 17.0",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/3",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 5",
+    "effects": [],
+    "files": {},
+    "page": "info",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "2d3246",
+      "GNOME\n47.3\nWAYLAND",
+      null
+     ],
+     [
+      "2d3246",
       "KERNEL\n6.1.0-99",
       null
      ],
@@ -226,19 +233,52 @@
       null
      ],
      [
-      "d77800",
-      "PROBLEMS\n1",
-      null
-     ],
-     [
       "465a82",
-      "MORE\n2/2",
+      "MORE\n2/3",
       null
      ]
     ]
    },
    {
-    "do": "press 4",
+    "do": "press 5",
+    "effects": [],
+    "files": {},
+    "page": "info",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "d77800",
+      "PROBLEMS\n1",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n3/3",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 1",
     "effects": [],
     "files": {},
     "page": "surveillance",
@@ -388,6 +428,11 @@
      ],
      [
       "26262e",
+      "SHELL EXT\n…",
+      null
+     ],
+     [
+      "26262e",
       "ERPLIBRE\n…",
       null
      ],
@@ -402,11 +447,6 @@
       null
      ],
      [
-      "26262e",
-      "UPTIME\n…",
-      null
-     ],
-     [
       "465a82",
       "MORE\n1/2",
       null
@@ -417,6 +457,7 @@
     "do": "loop 1",
     "effects": [
      "gnome-extensions info erplibre-home@technolibre.ca",
+     "gnome-extensions list --details",
      "gnome-shell --version"
     ],
     "files": {},
@@ -438,6 +479,11 @@
       null
      ],
      [
+      "193728",
+      "SHELL EXT\n2 ON\n1 OFF",
+      null
+     ],
+     [
       "2d3246",
       "ERPLIBRE\n0.42.0\nODOO 17.0",
       null
@@ -453,11 +499,6 @@
       null
      ],
      [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
       "465a82",
       "MORE\n1/2",
       null
@@ -467,7 +508,8 @@
    {
     "do": "loop 1",
     "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca"
+     "gnome-extensions info erplibre-home@technolibre.ca",
+     "gnome-extensions list --details"
     ],
     "files": {},
     "page": "info",
@@ -488,6 +530,11 @@
       null
      ],
      [
+      "193728",
+      "SHELL EXT\n2 ON\n1 OFF",
+      null
+     ],
+     [
       "2d3246",
       "ERPLIBRE\n0.42.0\nODOO 17.0",
       null
@@ -503,8 +550,51 @@
       null
      ],
      [
+      "465a82",
+      "MORE\n1/2",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 1",
+    "effects": [],
+    "files": {},
+    "page": "info",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
       "2d3246",
-      "UPTIME\n2d 7h",
+      "DECK 1.7\nabc1234\nHOT",
+      null
+     ],
+     [
+      "193728",
+      "EXT\nON\nv3 c1.10",
+      null
+     ],
+     [
+      "193728",
+      "SHELL EXT\n2 ON\n1 OFF",
+      null
+     ],
+     [
+      "2d3246",
+      "ERPLIBRE\n0.42.0\nODOO 17.0",
+      null
+     ],
+     [
+      "2d3246",
+      "GNOME\n47.3\nWAYLAND",
+      null
+     ],
+     [
+      "2d3246",
+      "KERNEL\n6.1.0-99",
       null
      ],
      [
@@ -527,50 +617,7 @@
      ],
      [
       "2d3246",
-      "LOAD\n0.52\n4 CPU",
-      null
-     ],
-     [
-      "d77800",
-      "PROBLEMS\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/2",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 1",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
+      "UPTIME\n2d 7h",
       null
      ],
      [
@@ -599,11 +646,6 @@
       null
      ],
      [
-      "14141e",
-      "",
-      null
-     ],
-     [
       "465a82",
       "MORE\n2/2",
       null
@@ -611,7 +653,7 @@
     ]
    },
    {
-    "do": "press 2",
+    "do": "press 3",
     "effects": [],
     "files": {},
     "page": "surveillance",
@@ -816,6 +858,11 @@
      ],
      [
       "26262e",
+      "SHELL EXT\n…",
+      null
+     ],
+     [
+      "26262e",
       "ERPLIBRE\n…",
       null
      ],
@@ -868,11 +915,6 @@
       "14141e",
       "",
       null
-     ],
-     [
-      "14141e",
-      "",
-      null
      ]
     ]
    },
@@ -880,6 +922,7 @@
     "do": "loop 1",
     "effects": [
      "gnome-extensions info erplibre-home@technolibre.ca",
+     "gnome-extensions list --details",
      "gnome-shell --version"
     ],
     "files": {},
@@ -898,6 +941,11 @@
      [
       "193728",
       "EXT\nON\nv3 c1.10",
+      null
+     ],
+     [
+      "193728",
+      "SHELL EXT\n2 ON\n1 OFF",
       null
      ],
      [
@@ -954,18 +1002,14 @@
       "14141e",
       "",
       null
-     ],
-     [
-      "14141e",
-      "",
-      null
      ]
     ]
    },
    {
     "do": "loop 1",
     "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca"
+     "gnome-extensions info erplibre-home@technolibre.ca",
+     "gnome-extensions list --details"
     ],
     "files": {},
     "page": "info",
@@ -983,6 +1027,11 @@
      [
       "193728",
       "EXT\nON\nv3 c1.10",
+      null
+     ],
+     [
+      "193728",
+      "SHELL EXT\n2 ON\n1 OFF",
       null
      ],
      [
@@ -1013,11 +1062,6 @@
      [
       "d77800",
       "PROBLEMS\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -1069,6 +1113,11 @@
       null
      ],
      [
+      "193728",
+      "SHELL EXT\n2 ON\n1 OFF",
+      null
+     ],
+     [
       "2d3246",
       "ERPLIBRE\n0.42.0\nODOO 17.0",
       null
@@ -1122,16 +1171,11 @@
       "14141e",
       "",
       null
-     ],
-     [
-      "14141e",
-      "",
-      null
      ]
     ]
    },
    {
-    "do": "press 8",
+    "do": "press 9",
     "effects": [],
     "files": {},
     "page": "surveillance",
@@ -1491,6 +1535,11 @@
      ],
      [
       "26262e",
+      "SHELL EXT\n…",
+      null
+     ],
+     [
+      "26262e",
       "ERPLIBRE\n…",
       null
      ],
@@ -1628,11 +1677,6 @@
       "14141e",
       "",
       null
-     ],
-     [
-      "14141e",
-      "",
-      null
      ]
     ]
    },
@@ -1640,6 +1684,7 @@
     "do": "loop 1",
     "effects": [
      "gnome-extensions info erplibre-home@technolibre.ca",
+     "gnome-extensions list --details",
      "gnome-shell --version"
     ],
     "files": {},
@@ -1658,6 +1703,11 @@
      [
       "193728",
       "EXT\nON\nv3 c1.10",
+      null
+     ],
+     [
+      "193728",
+      "SHELL EXT\n2 ON\n1 OFF",
       null
      ],
      [
@@ -1799,18 +1849,14 @@
       "14141e",
       "",
       null
-     ],
-     [
-      "14141e",
-      "",
-      null
      ]
     ]
    },
    {
     "do": "loop 1",
     "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca"
+     "gnome-extensions info erplibre-home@technolibre.ca",
+     "gnome-extensions list --details"
     ],
     "files": {},
     "page": "info",
@@ -1828,6 +1874,11 @@
      [
       "193728",
       "EXT\nON\nv3 c1.10",
+      null
+     ],
+     [
+      "193728",
+      "SHELL EXT\n2 ON\n1 OFF",
       null
      ],
      [
@@ -1858,11 +1909,6 @@
      [
       "d77800",
       "PROBLEMS\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -1999,6 +2045,11 @@
       null
      ],
      [
+      "193728",
+      "SHELL EXT\n2 ON\n1 OFF",
+      null
+     ],
+     [
       "2d3246",
       "ERPLIBRE\n0.42.0\nODOO 17.0",
       null
@@ -2137,16 +2188,11 @@
       "14141e",
       "",
       null
-     ],
-     [
-      "14141e",
-      "",
-      null
      ]
     ]
    },
    {
-    "do": "press 8",
+    "do": "press 9",
     "effects": [],
     "files": {},
     "page": "surveillance",
@@ -2483,5 +2529,5 @@
    }
   ]
  },
- "inputs": "INFO: EMPTY, the extension ACTIVE (version 3, contract 1.10), ERPLibre 0.42.0 on Odoo 17.0, GNOME Shell 47.3 on wayland, kernel 6.1.0-99-demo, up 2 d 7 h, load 0.52 on 4 CPU, deck commit abc1234, hot reload on, then a failure of the timers plugin"
+ "inputs": "INFO: EMPTY, the extension ACTIVE (version 3, contract 1.10), gnome-extensions list: 2 enabled and active, 1 disabled, ERPLibre 0.42.0 on Odoo 17.0, GNOME Shell 47.3 on wayland, kernel 6.1.0-99-demo, up 2 d 7 h, load 0.52 on 4 CPU, deck commit abc1234, hot reload on, then a failure of the timers plugin"
 }

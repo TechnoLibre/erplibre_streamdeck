@@ -69,15 +69,27 @@ version that matters to ERPLibre and the GNOME extension is the one of
   `CONTRACT.md` it ships, coloured like a Surveillance group, with NEED
   1.7 when that contract is older than the 1.7 the deck relies on,
   `c<X.Y> ≠1.7` when it has a newer major, NO D-BUS when its object is
-  missing. ERPLIBRE shows the checkout's release and Odoo
-  version; GNOME, Shell version and session type; KERNEL, UPTIME and
+  missing. SHELL EXT counts the installed GNOME Shell extensions
+  (`gnome-extensions list --details`): the number ON, then the number
+  in ERROR or OUT OF DATE while enabled, red, or else the number OFF
+  (a turned off extension counts as OFF whatever its state); orange while
+  one is enabled but not active. A press opens the page
+  `info_extensions`: BACK, then one key per extension, enabled first
+  and then by name, MORE paging them, each with its name and state
+  (a transient one in a short word: STARTING, STOPPING, LOADING,
+  REMOVED), green, grey (disabled), orange or red; the page only
+  reads, a press
+  on an extension changes nothing. ERPLIBRE shows the checkout's
+  release and Odoo version; GNOME, Shell version and session type; KERNEL, UPTIME and
   LOAD (orange from one runnable task per CPU, red from two); PROBLEMS,
   the number open in the alert book, opens the Surveillance page.
-  `gnome-extensions info` runs every 5 s, `gnome-shell --version` until
-  it answers once, only while the page shows, away from the lock. `Context.has_page()` is added to `PLUGIN_API` 1, and
+  `gnome-extensions info` and `gnome-extensions list --details` run
+  every 5 s, `gnome-shell --version` until it answers once, only while
+  the Info or the extensions page shows, away from the lock. `Context.has_page()` is added to `PLUGIN_API` 1, and
   `dbus.EXTENSION_CONTRACT` states the extension's contract the deck
   relies on. The deck now relies on the checkout's version files,
-  `gnome-extensions info` and `gnome-shell --version`; contract 1.4.
+  `gnome-extensions info`, `gnome-extensions list --details` and
+  `gnome-shell --version`; contract 1.4.
 - Hot reload of the deck program, module `hot_reload`: when a `.py`
   file of the package, of the user plugin directory or an imported
   module of the repository root or of the ERPLibre checkout's

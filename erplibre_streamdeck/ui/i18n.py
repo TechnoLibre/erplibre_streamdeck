@@ -109,8 +109,21 @@ LABELS = {
         'ERROR':      'ERREUR',
         'OUTDATED':   'PÉRIMÉE',
         'ABSENT':     'ABSENTE',
+        # Transient GNOME extension states (info.EXT_TRANSIENT)
+        'STARTING':   'DÉMARRE',
+        'STOPPING':   "S'ARRÊTE",
+        'LOADING':    'TÉLÉCH.',
+        'REMOVED':    'RETIRÉE',
+        'UNKNOWN':    'INCONNU',
         'NEED':       'MIN',
         'NO D-BUS':   'D-BUS ABS',
+        'SHELL EXT':  'EXT SHELL',
+        'NONE':       'AUCUNE',
+        # Counts of the SHELL EXT key: `{n}` is the number, at most two
+        # digits within a key's nine characters.
+        '{n} ON':     '{n} ACTIVE',
+        '{n} OFF':    '{n} INACT',
+        '{n} ERROR':  '{n} ERREUR',
         'CPU':        'CPU',
         'd':          'j',
         # Probe groups

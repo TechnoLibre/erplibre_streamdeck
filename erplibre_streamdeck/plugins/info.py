@@ -24,6 +24,12 @@ for. Each key carries two or three short lines:
   found its D-Bus object missing. Coloured like a Surveillance group:
   dim green, orange (an older contract, no D-Bus object), red (not
   running).
+- SHELL EXT: every installed GNOME Shell extension, from
+  `gnome-extensions list --details` (parse_extension_list): the number
+  ON (active) and, on the last line, the number in ERROR or OUT OF
+  DATE when there is one, red, else the number OFF (every other one).
+  Orange while one is enabled but not active, dim green otherwise. A
+  press opens the page "info_extensions".
 - ERPLIBRE: the checkout's release and Odoo version (read_erplibre),
   under paths.REPO_ROOT; N/A for a file absent or no checkout.
 - GNOME: GNOME Shell's version (`gnome-shell --version`, read until it
@@ -37,12 +43,24 @@ for. Each key carries two or three short lines:
   the worst; a press opens the Surveillance page when a plugin declares
   it. The other item keys do nothing.
 
-A poll reads every item but PROBLEMS each POLL_SEC while the page
+Page "info_extensions": BACK on key 0 (back to "info"), then one key
+per installed extension, enabled first, then by name (sort_extensions),
+MORE paging the ones the deck has no room for. Each key shows the
+extension's Name on two lines at most (ui/text.wrap_button_label) and
+its state on the last (extension_state): dim green when active, grey
+when disabled (even in ERROR or OUT OF DATE), red in ERROR or OUT OF
+DATE while enabled, orange otherwise (enabled but not active, a
+transient state). Without a list one key says why:
+N/A when it cannot be read, NONE when it is empty. A press on an
+extension does nothing: the page only reads.
+
+A poll reads every item but PROBLEMS each POLL_SEC while either page
 shows, away from the lock; its commands run with a timeout and
-LC_ALL=C.UTF-8, so `gnome-extensions info` names its fields in English.
+LC_ALL=C.UTF-8, so `gnome-extensions` names its fields in English.
 A failed read is written once while it repeats (RepeatLog). The page
 renders from state().data, the last read, None before the first: each
-item then shows "…". PROBLEMS and the D-Bus check are read at render;
+item then shows "…", and the extensions page one key "…". PROBLEMS
+and the D-Bus check are read at render;
 a page tick redraws when the alert book changes.
 
 PROC_DIR, ENVIRON (None: os.environ), UNAME and CPU_COUNT are the
@@ -60,13 +78,14 @@ from erplibre_streamdeck import dbus as dbus_mod
 from erplibre_streamdeck.plugin import (
     PLUGIN_API, HomeButton, KeyFace, Page, Plugin, Poll, RepeatLog,
 )
-from erplibre_streamdeck.ui import colors, pager, problems, render
+from erplibre_streamdeck.ui import colors, pager, problems, render, text
 
 PAGE = "info"
+EXTENSIONS_PAGE = "info_extensions"
 SURVEILLANCE = "surveillance"
 ITEMS = (
-    "deck", "ext", "erplibre", "gnome", "kernel", "uptime", "load",
-    "problems",
+    "deck", "ext", "extensions", "erplibre", "gnome", "kernel", "uptime",
+    "load", "problems",
 )
 POLL_SEC = 5.0
 TICK_SEC = 2.0
@@ -83,8 +102,8 @@ CPU_COUNT = os.cpu_count
 
 # `gnome-extensions info` State values: the word the key shows and the
 # state it reads as. GNOME 45 and later say ACTIVE and INACTIVE, older
-# ones ENABLED and DISABLED; a transient state (ENABLING, DOWNLOADING…)
-# shows as itself, unknown.
+# ones ENABLED and DISABLED; a transient state reads unknown and shows
+# its EXT_TRANSIENT word (state_word).
 EXT_STATES = {
     "ACTIVE": ("ON", "ok"),
     "ENABLED": ("ON", "ok"),
@@ -93,6 +112,30 @@ EXT_STATES = {
     "INITIALIZED": ("OFF", "broken"),
     "ERROR": ("ERROR", "broken"),
     "OUT OF DATE": ("OUTDATED", "broken"),
+}
+# The word of each transient State, old and new spelling: the raw
+# names are wider than a key at its font ("DOWNLOADING" cut to nine
+# characters is 84 px on a 72 px key), so each gets a short word.
+EXT_TRANSIENT = {
+    "ACTIVATING": "STARTING", "ENABLING": "STARTING",
+    "DEACTIVATING": "STOPPING", "DISABLING": "STOPPING",
+    "DOWNLOADING": "LOADING", "UNINSTALLED": "REMOVED",
+    "UNKNOWN": "UNKNOWN",
+}
+# The characters a State outside both tables keeps, with its "…":
+# eight letters of the key's font stay within its width.
+STATE_CHARS = 8
+# The State values a list entry reads as broken, and as disabled when
+# the extension is not enabled; any other state of a not active
+# extension reads as degraded (extension_state).
+EXT_BROKEN = ("ERROR", "OUT OF DATE")
+EXT_IDLE = ("INACTIVE", "DISABLED", "INITIALIZED")
+# The `Key:` fields of a `gnome-extensions list --details` entry, and
+# the name each takes in parse_extension_list's dicts.
+LIST_FIELDS = {
+    "Name": "name", "Description": "description", "Path": "path",
+    "URL": "url", "Version": "version", "Enabled": "enabled",
+    "State": "state",
 }
 CONTRACT_LINE = re.compile(
     r"^\*\*Contract version: (\d+\.\d+)\*\*$", re.MULTILINE
@@ -265,6 +308,94 @@ def parse_extension_info(text):
     }
 
 
+def parse_extension_list(text):
+    """The entries of `gnome-extensions list --details` (run under
+    LC_ALL=C), in their order, as dicts {"uuid", "name", "description",
+    "path", "url", "version", "enabled", "state"}.
+
+    An entry starts on a line at column 0 holding one word, its uuid;
+    the indented `Key: value` lines below it fill its fields, split at
+    the first ":", and a key seen twice keeps its first value. A
+    multi-line Description goes on at column 0 and may hold blank or
+    indented lines, so any line that is not a known key continues the
+    field above it. A one-word line inside an entry therefore starts a
+    new one only when it follows a blank line, as the tool separates
+    its entries, and is followed by the first field the tool prints
+    (`Name:`, `Description:` when the name is missing) or ends the
+    text; a description's last paragraph is followed by `Path:`. A
+    missing field is None, but "name", which falls back to the uuid;
+    "enabled" is a bool (`Yes`) and "state" upper case."""
+    lines = (text or "").splitlines()
+    entries = []
+    current = None
+    last = None
+    after_blank = True
+    for i, line in enumerate(lines):
+        if not line.strip():
+            after_blank = True
+            continue
+        word = line.strip()
+        if (
+            not line[0].isspace()
+            and len(word.split()) == 1
+            and not word.endswith(":")
+            and (current is None or (
+                after_blank and _opens_entry(lines[i + 1:])
+            ))
+        ):
+            current = {"uuid": word}
+            entries.append(current)
+            last = None
+            after_blank = False
+            continue
+        after_blank = False
+        if current is None:
+            continue
+        key, sep, value = word.partition(":")
+        field = LIST_FIELDS.get(key.strip()) if sep else None
+        if line[0].isspace() and field:
+            last = None
+            if value.strip() and field not in current:
+                current[field] = value.strip()
+                last = field
+        elif last:
+            current[last] += "\n" + word
+    out = []
+    for entry in entries:
+        enabled = entry.get("enabled")
+        out.append({
+            "uuid": entry["uuid"],
+            "name": entry.get("name") or entry["uuid"],
+            "description": entry.get("description"),
+            "path": entry.get("path"),
+            "url": entry.get("url"),
+            "version": entry.get("version"),
+            "enabled": None if enabled is None else enabled.lower() == "yes",
+            "state": entry["state"].upper() if entry.get("state") else None,
+        })
+    return out
+
+
+def _opens_entry(rest):
+    """Whether the lines `rest` after a one-word line make it a uuid:
+    they are empty or start with an indented `Name:` or `Description:`
+    line, the first field of an entry."""
+    for line in rest:
+        if line.strip():
+            return line[0].isspace() and line.strip().partition(":")[0] in (
+                "Name", "Description",
+            )
+    return True
+
+
+def sort_extensions(extensions):
+    """`extensions` (parse_extension_list's entries) enabled first, then
+    by name ignoring case, then by uuid."""
+    return sorted(extensions, key=lambda e: (
+        e["enabled"] is not True, e["name"].casefold(), e["uuid"],
+    ))
+
+
 def _command(argv, log):
     """subprocess.run of `argv` with COMMAND_TIMEOUT_SEC and
     LC_ALL=C.UTF-8; None after writing why when it cannot run."""
@@ -318,6 +449,25 @@ def read_extension(log):
         out, status="found", state=info["state"],
         version=info["version"], contract=contract,
     )
+
+
+def read_extensions(log):
+    """Every installed extension, from `gnome-extensions list
+    --details`, sorted by sort_extensions; None when the command is
+    missing or fails. A failure is written through `log`; a missing
+    tool is not, read_extension writes it in the same pass."""
+    if shutil.which("gnome-extensions") is None:
+        return None
+    done = _command(["gnome-extensions", "list", "--details"], log)
+    if done is None:
+        return None
+    if done.returncode != 0:
+        log(
+            f"gnome-extensions list exit {done.returncode}: "
+            f"{(done.stderr or done.stdout).strip()}"
+        )
+        return None
+    return sort_extensions(parse_extension_list(done.stdout))
 
 
 def read_shell_version(log):
@@ -405,6 +555,7 @@ def _read():
         return {
             "deck": read_deck(),
             "ext": read_extension(log),
+            "extensions": read_extensions(log),
             "erplibre": read_erplibre(),
             "shell": _RT.shell,
             "system": read_system(log),
@@ -419,7 +570,7 @@ def _store(ctx, data):
 
 
 def _shown(ctx):
-    return ctx.page == PAGE and bool(ctx.keys)
+    return ctx.page in (PAGE, EXTENSIONS_PAGE) and bool(ctx.keys)
 
 
 # ------------------------------------------------------------------ faces
@@ -479,6 +630,12 @@ def deck_face(ctx, deck):
     return _face(colors.INFO_ITEM, title, commit)
 
 
+def state_word(state):
+    """The word a key shows for a GNOME State outside EXT_STATES: its
+    EXT_TRANSIENT word, else the State cut to STATE_CHARS."""
+    return EXT_TRANSIENT.get(state) or _cut(state, STATE_CHARS)
+
+
 def ext_state(ext, dbus_ok):
     """(word, state) of the extension's key: the word of its GNOME state
     and "ok", "degraded", "broken" or "unknown"."""
@@ -486,7 +643,9 @@ def ext_state(ext, dbus_ok):
         return "ABSENT", "broken"
     if ext["status"] != "found" or not ext["state"]:
         return "?", "ok" if dbus_ok else "unknown"
-    word, state = EXT_STATES.get(ext["state"], (ext["state"], "unknown"))
+    word, state = EXT_STATES.get(
+        ext["state"], (state_word(ext["state"]), "unknown")
+    )
     if state == "ok" and (
         not dbus_ok or contract_mismatch(ext["contract"])
     ):
@@ -510,6 +669,66 @@ def ext_face(ctx, ext, dbus_ok):
     else:
         detail = ""
     return _face(problems.state_color(state), t("EXT"), t(word), detail)
+
+
+def extension_state(ext):
+    """(word, state) of one list entry: the word its key shows and
+    "ok" (active), "off" (disabled, whatever its State),
+    "broken" (ERROR or OUT OF DATE while enabled or of unknown Enabled),
+    "degraded" (enabled but not active, or a transient state) or
+    "unknown" (no State)."""
+    state = ext["state"]
+    if state is None:
+        return "?", "unknown"
+    word, ext_ok = EXT_STATES.get(state, (state_word(state), None))
+    if state in EXT_BROKEN:
+        # GNOME reports OUT OF DATE, or a past ERROR, for an extension
+        # that is turned off too: it reads as off, grey, so extensions
+        # nobody runs do not keep SHELL EXT red.
+        return word, "off" if ext["enabled"] is False else "broken"
+    if ext_ok == "ok":
+        return word, "ok"
+    if state in EXT_IDLE and ext["enabled"] is not True:
+        return word, "off"
+    return word, "degraded"
+
+
+def extension_color(state):
+    """The colour of an extension_state() state: a Surveillance colour,
+    grey for "off"."""
+    if state == "off":
+        return colors.INFO_EXT_OFF
+    return problems.state_color(state)
+
+
+def extensions_face(ctx, extensions):
+    """The SHELL EXT item: the number ON, then the number in ERROR or
+    OUT OF DATE, red, when there is one, else the number OFF; orange
+    while one is enabled but not active. N/A when the list could not
+    be read."""
+    t = ctx.t
+    if extensions is None:
+        return _face(colors.INFO_NA, t("SHELL EXT"), t("N/A"))
+    states = [extension_state(ext)[1] for ext in extensions]
+    on = states.count("ok")
+    broken = states.count("broken")
+    if broken:
+        color = problems.state_color("broken")
+        last = t("{n} ERROR").format(n=broken)
+    else:
+        color = problems.state_color(
+            "degraded" if "degraded" in states else "ok"
+        )
+        last = t("{n} OFF").format(n=len(states) - on)
+    return _face(color, t("SHELL EXT"), t("{n} ON").format(n=on), last)
+
+
+def extension_face(ctx, ext):
+    """One key of the extensions page: the Name on two lines at most,
+    its state word on the last."""
+    word, state = extension_state(ext)
+    name = text.wrap_button_label(ext["name"], LINE_CHARS, 2)
+    return _face(extension_color(state), *name.split("\n"), ctx.t(word))
 
 
 def erplibre_face(ctx, erp):
@@ -544,7 +763,8 @@ def item_face(ctx, item, data):
     if item == "problems":
         return problems_face(ctx, ctx.alerts())
     titles = {
-        "deck": "DECK", "ext": "EXT", "erplibre": "ERPLIBRE",
+        "deck": "DECK", "ext": "EXT", "extensions": "SHELL EXT",
+        "erplibre": "ERPLIBRE",
         "gnome": "GNOME", "kernel": "KERNEL", "uptime": "UPTIME",
         "load": "LOAD",
     }
@@ -555,6 +775,8 @@ def item_face(ctx, item, data):
         return deck_face(ctx, data["deck"])
     if item == "ext":
         return ext_face(ctx, data["ext"], ctx.dbus_ok)
+    if item == "extensions":
+        return extensions_face(ctx, data["extensions"])
     if item == "erplibre":
         return erplibre_face(ctx, data["erplibre"])
     if item == "gnome":
@@ -626,11 +848,73 @@ def _handle(ctx, key):
         return
     if key not in keys or first + keys.index(key) >= len(ITEMS):
         return
-    if ITEMS[first + keys.index(key)] == "problems" and ctx.has_page(
-        SURVEILLANCE
-    ):
+    item = ITEMS[first + keys.index(key)]
+    if item == "extensions":
+        st.ext_offset = 0
+        ctx.goto(EXTENSIONS_PAGE)
+    elif item == "problems" and ctx.has_page(SURVEILLANCE):
         ctx.state(SURVEILLANCE).offset = 0
         ctx.goto(SURVEILLANCE)
+
+
+def _extensions(ctx):
+    """The extensions the page lists: the poll's last read, None before
+    the first read or when it failed."""
+    data = ctx.state().data
+    return None if data is None else data["extensions"]
+
+
+def _render_extensions(ctx):
+    k = ctx.keys
+    if not k:
+        render.too_small(ctx)
+        return
+    st = ctx.state()
+    extensions = _extensions(ctx)
+    faces = {k["back"]: KeyFace(colors.BACK, ctx.t("BACK"))}
+    if not extensions:
+        if st.data is None:
+            word = WAITING
+        else:
+            word = ctx.t("N/A") if extensions is None else ctx.t("NONE")
+        faces[k["slots"][0]] = _face(
+            colors.INFO_NA, ctx.t("SHELL EXT"), word
+        )
+    else:
+        keys, more, first, index, pages = pager.paging(
+            len(extensions), k["slots"], st.ext_offset
+        )
+        st.ext_offset = first
+        if more is not None:
+            faces[more] = KeyFace(
+                colors.MORE, f"{ctx.t('MORE')}\n{index + 1}/{pages}"
+            )
+        for key, ext in zip(keys, extensions[first:]):
+            faces[key] = extension_face(ctx, ext)
+    for key in range(ctx.geo.total_keys):
+        ctx.set_key(key, faces.get(key, KeyFace(colors.EMPTY, "")))
+
+
+def _handle_extensions(ctx, key):
+    k = ctx.keys
+    if not k:
+        ctx.home()
+        return
+    if key == k["back"]:
+        ctx.goto(PAGE)
+        return
+    extensions = _extensions(ctx)
+    if not extensions:
+        return
+    st = ctx.state()
+    _, more, _, _, _ = pager.paging(
+        len(extensions), k["slots"], st.ext_offset
+    )
+    if key == more:
+        st.ext_offset = pager.next_offset(
+            len(extensions), k["slots"], st.ext_offset
+        )
+        ctx.render()
 
 
 def _tick(ctx, now):
@@ -654,6 +938,7 @@ def _setup(ctx):
     st = ctx.state()
     st.data = None
     st.offset = 0
+    st.ext_offset = 0
     st.revision = None
     _RT.reset()
     _RT.started = short_commit(paths.DECK_DIR)
@@ -663,6 +948,8 @@ PLUGIN = Plugin(
     api=PLUGIN_API,
     pages=[
         Page(PAGE, _keys, _render, _handle, tick=_tick, period=TICK_SEC),
+        Page(EXTENSIONS_PAGE, _keys, _render_extensions,
+             _handle_extensions),
     ],
     home_button=HomeButton(110, face=_home_face, press=_home_press),
     polls=[Poll(POLL_SEC, _shown, _read, _store)],

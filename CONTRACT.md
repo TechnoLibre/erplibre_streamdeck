@@ -308,9 +308,19 @@ deck flashes ERR, and key 0 of the controller prints a line.
    among `ACTIVE`, `INACTIVE`, `ERROR`, `OUT OF DATE`, or `ENABLED` and
    `DISABLED` before GNOME 45; a failure that says the extension
    "doesn't exist" reads absent) and `gnome-shell --version` (`GNOME
-   Shell <version>`), until it answers once. Without `gnome-extensions`
-   the EXT key shows `?`, without `gnome-shell` the GNOME key shows N/A,
-   and the rest of the deck works.
+   Shell <version>`), until it answers once, and `gnome-extensions list
+   --details`, with the same timeout and locale: one entry per installed
+   extension, separated by a blank line, a line holding its uuid at
+   column 0, then indented `Key: value` lines, `Name:` or else
+   `Description:` first, among which it reads `Name:`, `Enabled:`
+   (`Yes` or `No`) and `State:` (the states above, or a transient one
+   such as `ACTIVATING`); a line that is not a known key, such as the
+   rest of a multi-line description at column 0, continues the field
+   above it, and a missing `Name:` reads as the uuid. It only reads:
+   the deck enables or disables no extension from this list. Without
+   `gnome-extensions` the EXT key shows `?` and the SHELL EXT key N/A,
+   without `gnome-shell` the GNOME key shows N/A, and the rest of the
+   deck works.
 
 ## Changing this contract
 

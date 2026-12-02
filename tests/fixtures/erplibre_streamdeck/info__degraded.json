@@ -65,17 +65,17 @@
      ],
      [
       "26262e",
-      "ERPLIBRE\n…",
+      "SHELL EXT\n…",
       null
      ],
      [
       "26262e",
-      "GNOME\n…",
+      "ERPLIBRE\n…",
       null
      ],
      [
       "465a82",
-      "MORE\n1/2",
+      "MORE\n1/3",
       null
      ]
     ]
@@ -83,7 +83,8 @@
    {
     "do": "loop 1",
     "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca"
+     "gnome-extensions info erplibre-home@technolibre.ca",
+     "gnome-extensions list --details"
     ],
     "files": {},
     "page": "info",
@@ -104,18 +105,18 @@
       null
      ],
      [
+      "be1e1e",
+      "SHELL EXT\n0 ON\n1 ERROR",
+      null
+     ],
+     [
       "26262e",
       "ERPLIBRE\nN/A",
       null
      ],
      [
-      "26262e",
-      "GNOME\nN/A",
-      null
-     ],
-     [
       "465a82",
-      "MORE\n1/2",
+      "MORE\n1/3",
       null
      ]
     ]
@@ -129,6 +130,11 @@
      [
       "3c3c3c",
       "BACK",
+      null
+     ],
+     [
+      "26262e",
+      "GNOME\nN/A",
       null
      ],
      [
@@ -147,13 +153,46 @@
       null
      ],
      [
+      "465a82",
+      "MORE\n2/3",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 5",
+    "effects": [],
+    "files": {},
+    "page": "info",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
       "193728",
       "PROBLEMS\n0",
       null
      ],
      [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
       "465a82",
-      "MORE\n2/2",
+      "MORE\n3/3",
       null
      ]
     ]
@@ -180,18 +219,18 @@
       null
      ],
      [
+      "be1e1e",
+      "SHELL EXT\n0 ON\n1 ERROR",
+      null
+     ],
+     [
       "26262e",
       "ERPLIBRE\nN/A",
       null
      ],
      [
-      "26262e",
-      "GNOME\nN/A",
-      null
-     ],
-     [
       "465a82",
-      "MORE\n1/2",
+      "MORE\n1/3",
       null
      ]
     ]
@@ -271,6 +310,11 @@
      ],
      [
       "26262e",
+      "SHELL EXT\n…",
+      null
+     ],
+     [
+      "26262e",
       "ERPLIBRE\n…",
       null
      ],
@@ -285,11 +329,6 @@
       null
      ],
      [
-      "26262e",
-      "UPTIME\n…",
-      null
-     ],
-     [
       "465a82",
       "MORE\n1/2",
       null
@@ -299,7 +338,8 @@
    {
     "do": "loop 1",
     "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca"
+     "gnome-extensions info erplibre-home@technolibre.ca",
+     "gnome-extensions list --details"
     ],
     "files": {},
     "page": "info",
@@ -320,99 +360,8 @@
       null
      ],
      [
-      "26262e",
-      "ERPLIBRE\nN/A",
-      null
-     ],
-     [
-      "26262e",
-      "GNOME\nN/A",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 7",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
       "be1e1e",
-      "LOAD\n9.10\n4 CPU",
-      null
-     ],
-     [
-      "193728",
-      "PROBLEMS\n0",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/2",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 7",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.7\nN/A",
-      null
-     ],
-     [
-      "be1e1e",
-      "EXT\nABSENT",
+      "SHELL EXT\n0 ON\n1 ERROR",
       null
      ],
      [
@@ -428,11 +377,6 @@
      [
       "2d3246",
       "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
       null
      ],
      [
@@ -552,6 +496,11 @@
      ],
      [
       "26262e",
+      "SHELL EXT\n…",
+      null
+     ],
+     [
+      "26262e",
       "ERPLIBRE\n…",
       null
      ],
@@ -604,18 +553,14 @@
       "14141e",
       "",
       null
-     ],
-     [
-      "14141e",
-      "",
-      null
      ]
     ]
    },
    {
     "do": "loop 1",
     "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca"
+     "gnome-extensions info erplibre-home@technolibre.ca",
+     "gnome-extensions list --details"
     ],
     "files": {},
     "page": "info",
@@ -633,6 +578,11 @@
      [
       "be1e1e",
       "EXT\nABSENT",
+      null
+     ],
+     [
+      "be1e1e",
+      "SHELL EXT\n0 ON\n1 ERROR",
       null
      ],
      [
@@ -663,11 +613,6 @@
      [
       "193728",
       "PROBLEMS\n0",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -892,6 +837,11 @@
      ],
      [
       "26262e",
+      "SHELL EXT\n…",
+      null
+     ],
+     [
+      "26262e",
       "ERPLIBRE\n…",
       null
      ],
@@ -1029,18 +979,14 @@
       "14141e",
       "",
       null
-     ],
-     [
-      "14141e",
-      "",
-      null
      ]
     ]
    },
    {
     "do": "loop 1",
     "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca"
+     "gnome-extensions info erplibre-home@technolibre.ca",
+     "gnome-extensions list --details"
     ],
     "files": {},
     "page": "info",
@@ -1058,6 +1004,11 @@
      [
       "be1e1e",
       "EXT\nABSENT",
+      null
+     ],
+     [
+      "be1e1e",
+      "SHELL EXT\n0 ON\n1 ERROR",
       null
      ],
      [
@@ -1199,15 +1150,10 @@
       "14141e",
       "",
       null
-     ],
-     [
-      "14141e",
-      "",
-      null
      ]
     ]
    }
   ]
  },
- "inputs": "INFO_DEGRADED: NOEXT, gnome-extensions says the extension is absent, no gnome-shell, no ERPLibre version file, no .git, hot reload off, no session type, load 9.10 on 4 CPU"
+ "inputs": "INFO_DEGRADED: NOEXT, gnome-extensions says the extension is absent and lists one extension in ERROR and one OUT OF DATE, no gnome-shell, no ERPLibre version file, no .git, hot reload off, no session type, load 9.10 on 4 CPU"
 }

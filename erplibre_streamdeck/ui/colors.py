@@ -147,8 +147,9 @@ WS_TITLE = (60, 90, 120)
 WS_NA = (70, 60, 60)
 WS_RENAME = (120, 90, 30)
 WS_THEME = (150, 150, 170)
-# Info: its home button, an item key, and an item not read yet or not
-# available. An item's state shows in the colours of Surveillance
+# Info: its home button, an item key, an item not read yet or not
+# available, and a disabled GNOME Shell extension on the extensions
+# page. An item's state shows in the colours of Surveillance
 # (ui/problems.state_color).
 INFO_TITLE = (100, 50, 90)
 INFO_ITEM = (45, 50, 70)
@@ -161,3 +162,4 @@ TERM_NA = (70, 60, 60)
 TERM_PLAIN = (120, 130, 140)
 TERM_RENAME = (120, 90, 30)
 TERM_NO_COLOR = (60, 60, 70)
+INFO_EXT_OFF = (75, 75, 82)

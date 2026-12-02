@@ -173,14 +173,23 @@ DOCTOR_CMD = (
 TRACKER_UUID = "demo-tracker@example.org"
 INFO = (
     "INFO: EMPTY, the extension ACTIVE (version 3, contract 1.10), "
+    "gnome-extensions list: 2 enabled and active, 1 disabled, "
     "ERPLibre 0.42.0 on Odoo 17.0, GNOME Shell 47.3 on wayland, kernel "
     "6.1.0-99-demo, up 2 d 7 h, load 0.52 on 4 CPU, deck commit "
     "abc1234, hot reload on, then a failure of the timers plugin"
 )
 INFO_DEGRADED = (
     "INFO_DEGRADED: NOEXT, gnome-extensions says the extension is "
-    "absent, no gnome-shell, no ERPLibre version file, no .git, hot "
+    "absent and lists one extension in ERROR and one OUT OF DATE, no "
+    "gnome-shell, no ERPLibre version file, no .git, hot "
     "reload off, no session type, load 9.10 on 4 CPU"
+)
+INFO_EXTENSIONS = (
+    "INFO_EXTENSIONS: INFO, gnome-extensions list: 20 extensions, 13 "
+    "enabled and active, one enabled but INACTIVE, one in ERROR, one "
+    "OUT OF DATE, one ACTIVATING, the others disabled, one with a name "
+    "too long for a key, one without a name and two whose description "
+    "goes on at column 0"
 )
 EXT_INFO = (
     "erplibre-home@technolibre.ca\n"
@@ -189,6 +198,50 @@ EXT_INFO = (
     "  Version: 3\n"
     "  Enabled: Yes\n"
     "  State: ACTIVE\n"
+)
+
+
+def ext_list(*entries):
+    """`gnome-extensions list --details` for `entries` (uuid, name or
+    None, enabled, state, and optionally a description, whose lines
+    after the first sit at column 0 as the tool prints them), each
+    block followed by a blank line."""
+    blocks = []
+    for uuid, name, enabled, state, *description in entries:
+        lines = [uuid]
+        if name:
+            lines.append(f"  Name: {name}")
+        lines += [
+            "  Description: "
+            + (description[0] if description else "An invented extension"),
+            f"  Path: /srv/demo/extensions/{uuid}",
+            "  Version: 1",
+            f"  Enabled: {'Yes' if enabled else 'No'}",
+            f"  State: {state}",
+        ]
+        blocks.append("\n".join(lines) + "\n")
+    return "\n".join(blocks)
+
+
+EXT_LIST = ext_list(
+    ("erplibre-home@technolibre.ca", "ERPLibre Home", True, "ACTIVE"),
+    ("clock@demo.invalid", "Demo Clock", True, "ACTIVE"),
+    ("panel@demo.invalid", "Demo Panel", False, "INACTIVE"),
+)
+EXT_LIST_LONG = ext_list(
+    ("erplibre-home@technolibre.ca", "ERPLibre Home", True, "ACTIVE"),
+    *[(f"on{i:02d}@demo.invalid", f"Demo On {i:02d}", True, "ACTIVE")
+      for i in range(12)],
+    ("late@demo.invalid", "Demo Late", True, "INACTIVE"),
+    ("broken@demo.invalid", "Demo Broken", True, "ERROR"),
+    ("old@demo.invalid", "Demo Old", False, "OUT OF DATE",
+     "An invented extension\nThat goes on at column 0."),
+    ("wake@demo.invalid", "Demo Wake", True, "ACTIVATING"),
+    ("long@demo.invalid", "An Extraordinarily Long Demo Name", False,
+     "INACTIVE"),
+    ("anonymous@demo.invalid", None, False, "INACTIVE"),
+    ("zz@demo.invalid", "Zz Off", False, "INACTIVE",
+     "An invented extension\n\nEnjoy!"),
 )
 
 
@@ -574,6 +627,7 @@ def info_world(h):
         "gnome-extensions info erplibre-home@technolibre.ca",
         EXT_INFO.format(path=ext),
     )
+    h.proc.answer("gnome-extensions list --details", EXT_LIST)
     h.proc.answer("gnome-shell --version", "GNOME Shell 47.3\n")
     (S.FAKE_REPO / ".erplibre-semver-version").write_text(
         "0.42.0", encoding="utf-8"
@@ -597,6 +651,15 @@ def info_degraded_world(h):
         "Extension \u201cerplibre-home@technolibre.ca\u201d doesn't "
         "exist\n", returncode=2,
     )
+    h.proc.answer("gnome-extensions list --details", ext_list(
+        ("broken@demo.invalid", "Demo Broken", True, "ERROR"),
+        ("old@demo.invalid", "Demo Old", False, "OUT OF DATE"),
+    ))
+
+
+def info_extensions_world(h):
+    info_world(h)
+    h.proc.answer("gnome-extensions list --details", EXT_LIST_LONG)
 
 
 def launch_world(h):
@@ -625,6 +688,23 @@ def tap_job(h, key):
     h.run_threads()
     h.loop(1)
     h.wait(FLASH_GAP - LOOP_SEC)
+
+
+def more_until(h, text):
+    """The key showing `text` on a paged page, tapping its MORE key
+    until one shows it; None when the page has no MORE and no such
+    key, or after a whole round."""
+    seen = set()
+    while face_key(h, text) is None:
+        more = next(
+            (key for key, face in enumerate(h.deck.rendering())
+             if face and face[1].startswith("MORE\n")), None,
+        )
+        if more is None or h.deck.rendering()[more][1] in seen:
+            return None
+        seen.add(h.deck.rendering()[more][1])
+        tap(h, more)
+    return face_key(h, text)
 
 
 def face_key(h, text):
@@ -1092,11 +1172,8 @@ class Scenarios:
             h.target.kernel.record_failure("timers", "Demo toggle failed")
             h.wait(2.1)
             h.loop(1)  # the tick sees the alert book change
-            more = face_key(h, "MORE\n1/2")
-            if more is not None:
-                tap(h, more)  # the second screen
             tap(h, 1)  # an item key: nothing happens
-            tap(h, face_key(h, "PROBLEMS\n1"))  # the Surveillance page
+            tap(h, more_until(h, "PROBLEMS\n1"))  # the Surveillance page
             tap(h, 0)  # home
 
         self.run_all("info__page", INFO, info_world, script,
@@ -1106,13 +1183,35 @@ class Scenarios:
         def script(h):
             h.goto("info")  # every item waits for the first read
             h.loop(1)
-            more = face_key(h, "MORE\n1/2")
+            more = face_key(h, "MORE\n1/3")
             if more is not None:
-                tap(h, more)
-                tap(h, more)  # back to the first screen
+                for _ in range(3):  # every screen, then the first again
+                    tap(h, more)
 
         self.run_all("info__degraded", INFO_DEGRADED, info_degraded_world,
                      script, pages=("info",))
+
+    def test_info_extensions(self):
+        def script(h):
+            h.goto("info")
+            h.loop(1)  # the page poll reads every source
+            tap(h, more_until(h, "SHELL EXT\n13 ON\n2 ERROR"))
+            more = next(
+                (key for key, face in enumerate(h.deck.rendering())
+                 if face and face[1].startswith("MORE\n")), None,
+            )
+            h.wait(5.1)
+            h.loop(1)  # the poll reads again on this page: no change
+            if more is not None:
+                for _ in range(5):  # every screen, then the first again
+                    tap(h, more)
+            tap(h, 1)  # an extension: nothing happens
+            tap(h, 0)  # BACK: the Info page
+            tap(h, 0)  # home
+
+        self.run_all("info__extensions", INFO_EXTENSIONS,
+                     info_extensions_world, script,
+                     pages=("info", "info_extensions"))
 
     def test_workspaces_page(self):
         def script(h):
