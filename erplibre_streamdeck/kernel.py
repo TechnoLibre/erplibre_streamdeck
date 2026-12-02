@@ -403,8 +403,13 @@ class Kernel:
         """A press reaches the plugin that owns the key, unless that
         plugin is busy: the press then flashes ERR, except key 0 of a
         page, which the kernel answers by going home. Key 0 is BACK on
-        every page, so a long job never holds the deck on its page."""
+        every page, so a long job never holds the deck on its page.
+        A key past cols x rows reaches no one: a deck may report its
+        touch points as keys after its grid (the Neo's two), and no
+        page has a face there."""
         if not pressed or self._flash_live():
+            return
+        if not isinstance(key, int) or not 0 <= key < self.geo.total_keys:
             return
         self.last_press_key = key
         if self.page_id not in self.pages:

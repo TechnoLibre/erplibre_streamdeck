@@ -6,6 +6,19 @@ The name of a colour is read as `colors.<NAME>`."""
 
 EMPTY = (20, 20, 30)
 GRID = (40, 60, 100)
+# The tiling grid's stripes: an even row is orange, an odd row blue, and
+# an even column the stronger shade of its row's colour, dark enough
+# for the white "c,r" label. Rows and columns count from 0, as the
+# keys' "c,r" labels do: the first row (index 0) is even.
+# GRID_<row>_<column>.
+GRID_EVEN_EVEN = (170, 90, 20)
+GRID_EVEN_ODD = (130, 68, 15)
+GRID_ODD_EVEN = (40, 80, 150)
+GRID_ODD_ODD = (30, 60, 112)
+# The focused window drawn over the tiling grid: a light grey laid over
+# a key's colour at plugins.tiling.WINDOW_ALPHA, or outlining its part
+# of the SELECTED key.
+TILE_WINDOW = (200, 200, 200)
 SELECTED = (0, 180, 255)
 TITLE = (0, 80, 160)
 TIMER_TITLE = (120, 60, 0)

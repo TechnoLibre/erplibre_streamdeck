@@ -1,6 +1,6 @@
 # Contract between the deck program and ERPLibre
 
-**Contract version: 1.4**
+**Contract version: 1.5**
 
 The deck program runs on its own (see `README.md`). ERPLibre also clones
 this repository at `script/stream_deck/deck/`, by Google Repo or by
@@ -276,11 +276,16 @@ deck flashes ERR, and key 0 of the controller prints a line.
    open. The Workspaces button and page read `GetWorkspaces`, rename
    with `RenameWorkspace(-1)` and switch with `ActivateWorkspace`
    (the extension's contract 1.7); with an older extension the button
-   reads EXT OLD and the page offers no workspace. The Info page reads
+   reads EXT OLD and the page offers no workspace. The tiling page tiles
+   with `TileWindow` and draws the focused window over its grid from
+   `GetFocusedWindowRect` (the extension's contract 1.8); with an older
+   extension it reads `GetFocusedWindowId`, `ListWindows` and
+   `GetMonitorGeometry` instead, the primary monitor's work area
+   standing for the window's. The Info page reads
    the extension's GNOME state, version and directory with
    `gnome-extensions info erplibre-home@technolibre.ca` (item 3), and
    the `**Contract version: X.Y**` line of the `CONTRACT.md` in that
-   directory, which it compares with the 1.7 the deck relies on
+   directory, which it compares with the 1.8 the deck relies on
    (`erplibre_streamdeck.dbus.EXTENSION_CONTRACT`).
 3. **From GNOME Shell,** on `org.gnome.Shell.Extensions`, object
    `/org/gnome/Shell/Extensions`: `InstallRemoteExtension(uuid)`, whose

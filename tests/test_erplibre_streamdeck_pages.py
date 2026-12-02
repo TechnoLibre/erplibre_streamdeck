@@ -149,7 +149,7 @@ DOCTOR_CMD = (
 )
 TRACKER_UUID = "demo-tracker@example.org"
 INFO = (
-    "INFO: EMPTY, the extension ACTIVE (version 3, contract 1.7), "
+    "INFO: EMPTY, the extension ACTIVE (version 3, contract 1.8), "
     "ERPLibre 0.42.0 on Odoo 17.0, GNOME Shell 47.3 on wayland, kernel "
     "6.1.0-99-demo, up 2 d 7 h, load 0.52 on 4 CPU, deck commit "
     "abc1234, hot reload on, then a failure of the timers plugin"
@@ -200,6 +200,24 @@ WORKSPACES_OLD = (
     "\u201cGetWorkspaces\u201d"
 )
 
+# GetFocusedWindowRect without a focused window.
+NO_FOCUS = S.gvariant_string(json.dumps({"ok": False}))
+# A window over the left 1100 px and the rows from y 200 to 700 of a
+# 1920 x 1048 work area under a 32 px top bar: it covers some keys in
+# full, others in part, on every geometry.
+FOCUS_RECT = {
+    "ok": True, "id": "101",
+    "window": {"x": 0, "y": 200, "width": 1100, "height": 500},
+    "workArea": {"x": 0, "y": 32, "width": 1920, "height": 1048},
+    "monitor": 0, "maximized": 0, "fullscreen": False,
+}
+FOCUS_DESC = (
+    "window 0,200 1100x500 focused on the work area 0,32 1920x1048"
+)
+FOCUS_OLD = (
+    "GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No such method "
+    "\u201cGetFocusedWindowRect\u201d"
+)
 
 def doctor_problem(pid, group, severity, probe_ok, repairs, source="probe"):
     title = pid.replace("_", " ").capitalize()
@@ -327,6 +345,7 @@ def empty_world(h):
     answer("gdbus TrackerStatus", tracker_status([]))
     answer("gdbus ListWindows", S.gvariant_string("[]"))
     answer("gdbus GetWorkspaces", WORKSPACES_EMPTY)
+    answer("gdbus GetFocusedWindowRect", NO_FOCUS)
     answer("wpctl get-volume", returncode=1)
     answer("wpctl status", returncode=1)
     answer("bluetoothctl show", BT_SHOW.format("no"))
@@ -407,6 +426,24 @@ def history_world(h):
     S.TRANSLATOR.history = [dict(entry) for entry in HISTORY]
 
 
+def focus_world(h):
+    """EMPTY, with a focused window over part of the work area."""
+    empty_world(h)
+    h.proc.answer("gdbus GetFocusedWindowRect",
+                  S.gvariant_string(json.dumps(FOCUS_RECT)))
+
+
+def focus_old_world(h):
+    """EMPTY, with an extension older than contract 1.8 whose focused
+    window is WINDOWS' first, on a primary work area of 1920 x 1048."""
+    empty_world(h)
+    answer = h.proc.answer
+    answer("gdbus GetFocusedWindowRect", returncode=1, stderr=FOCUS_OLD)
+    answer("gdbus GetFocusedWindowId", S.gvariant_string("101"))
+    answer("gdbus ListWindows", S.gvariant_string(json.dumps(WINDOWS)))
+    answer("gdbus GetMonitorGeometry", "(0, 32, 1920, 1048)\n")
+
+
 def doctor_world(h):
     empty_world(h)
     install_fake_doctor()
@@ -454,7 +491,7 @@ def info_world(h):
     ext = S.SANDBOX / "tmp" / "ext"
     ext.mkdir(parents=True, exist_ok=True)
     (ext / "CONTRACT.md").write_text(
-        "# Contract\n\n**Contract version: 1.7**\n", encoding="utf-8"
+        "# Contract\n\n**Contract version: 1.8**\n", encoding="utf-8"
     )
     h.which |= {"gnome-extensions", "gnome-shell"}
     h.proc.answer(
@@ -684,6 +721,26 @@ class Scenarios:
 
         self.run_all("tiling__timeout", EMPTY, empty_world, script,
                      pages=("tiling",))
+
+    def test_tiling_overlay(self):
+        def script(h):
+            h.goto("tiling")
+            h.loop(1)  # the poll reads the focused window
+            tap(h, 0)
+            tap_job(h, h.deck.key_count() - 1)
+
+        self.run_all("tiling__overlay", EMPTY + "; " + FOCUS_DESC,
+                     focus_world, script, pages=("tiling",))
+
+    def test_tiling_overlay_old(self):
+        def script(h):
+            h.goto("tiling")
+            h.loop(1)
+
+        self.run_all("tiling__overlay_old",
+                     EMPTY + "; extension older than 1.8, window 101 "
+                     "focused, primary work area 0,32 1920x1048",
+                     focus_old_world, script, pages=("tiling",))
 
     def test_timer_list_actions(self):
         def script(h):
@@ -932,6 +989,9 @@ class Scenarios:
                           json.dumps(doctor_report(tracker=True)))
             h.proc.answer("gdbus TrackerStatus", tracker_status([]))
             tap_job(h, face_key(h, "OK\nTRACKER"))
+            # One pass redraws the page once the OK flash expired: on a
+            # 3x2 the flash still covers OTHER COPY until then.
+            h.loop(1)
             tap(h, face_key(h, "OTHER\nCOPY"))
             h.proc.answer(f"{DOCTOR_CMD} --json", json.dumps(
                 doctor_report(tracker=True, service=True)))

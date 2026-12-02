@@ -126,6 +126,19 @@ class DispatchTest(KernelCase):
         k.handle_key(2, True)
         self.assertEqual([("render", "pg"), ("handle", 2)], self.calls)
 
+    def test_a_key_past_the_grid_reaches_no_one(self):
+        """A 4x2 deck that reports its two touch points as keys 8 and 9:
+        no page sees them, and the last pressed key stays."""
+        self.deck = S.FakeDeck(4, 2)
+        k = self.kernel(self.page_plugin())
+        k.goto("pg")
+        k.handle_key(3, True)
+        for key in (8, 9, -1, None):
+            k.handle_key(key, True)
+        self.assertEqual([("render", "pg"), ("handle", 3)], self.calls)
+        self.assertEqual(3, k.last_press_key)
+        self.assertIsNone(k.flash_result)
+
     def test_flash_overlays_pressed_key_and_neighbours(self):
         k = self.kernel(self.page_plugin())
         k.goto("pg")

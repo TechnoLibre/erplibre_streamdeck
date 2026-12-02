@@ -8,6 +8,19 @@ version that matters to ERPLibre and the GNOME extension is the one of
 ## [Unreleased]
 
 ### Added
+- The tiling page draws the focused window over its grid: each key the
+  window covers, fully or in part, has the covered fraction of its face
+  filled with a light grey laid over the key's colour at 55 %, the `c,r`
+  label still on top, before the first corner and while the second is
+  picked; on the selected first corner, the covered fraction is
+  outlined in that grey instead. A poll reads the window every second while the page shows,
+  away from the lock, from the extension's `GetFocusedWindowRect` (its
+  contract 1.8); an extension that lacks it is read through
+  `GetFocusedWindowId`, `ListWindows` and `GetMonitorGeometry`, the
+  primary monitor's work area; without an answer no window shows.
+  Opening the page and a tile drop the last read. The deck now relies
+  on the extension's contract 1.8 (`dbus.EXTENSION_CONTRACT`, which the
+  Info page compares); contract 1.5.
 - The Info page, plugin `info`, home button INFO (after SURV): BACK,
   then one key per item, MORE paging the items a small deck has no
   room for. DECK shows the deck's contract version, the short commit of
@@ -109,6 +122,14 @@ version that matters to ERPLibre and the GNOME extension is the one of
   interpreter of the tests that run the real Stream Deck library.
 
 ### Changed
+- The tiling page counts down its idle timeout: the last key shows the
+  whole seconds left before the page goes home, 5 to 1, in its lower
+  right corner, and starts again at each press.
+- The tiling grid is striped by the parity of its rows and columns,
+  counted from 0 as the `c,r` labels show them: an even row is orange,
+  an odd row blue, and an even column the stronger shade of its row's
+  colour (`colors.GRID_EVEN_EVEN` to `colors.GRID_ODD_ODD`). The first
+  corner keeps `SELECTED`.
 - The TIMER home button is green while a tracker timer runs and brown
   otherwise; the home dashboard no longer adds a tile per running
   timer, and the timer page loses CLEAN DASH, which only hid those
@@ -152,6 +173,11 @@ version that matters to ERPLibre and the GNOME extension is the one of
 - The speech-to-text guide is `TRANSLATOR.md` (formerly `gpt.md`).
 
 ### Fixed
+- A press on a key past the deck's grid (the two touch points a Neo
+  reports as keys 8 and 9) reaches no page and leaves the last pressed
+  key as it was: on the tiling page it was a row below the grid, and
+  the window went past the bottom of the screen. The tiling page also
+  ignores such a key itself.
 - The TODO session page shows a TODO menu split into sections whole: a
   blank line and a « ── title ── » line inside the numbered block no
   longer end it, so only the entries of the last section showed. A
