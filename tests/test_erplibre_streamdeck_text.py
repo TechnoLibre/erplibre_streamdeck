@@ -155,6 +155,41 @@ class TodoMenuParseTest(unittest.TestCase):
         items, _ = tt._parse_todo_menu(text)
         self.assertEqual(items, [("1", "First"), ("2", "Second")])
 
+    def test_sections_keep_the_whole_menu(self):
+        # todo.py fill_help_info: a blank line and « ── title ── »
+        # before each section, the numbering running on.
+        text = (
+            "📍 TODO › Checks\n"
+            "Command:\n"
+            "[1] Check all\n"
+            "[2] One check\n"
+            "\n"
+            "── Scope ──\n"
+            "[3] Files\n"
+            "[4] Repositories\n"
+            "\n"
+            "── Resolution ──\n"
+            "[5] Update the freeze\n"
+            "[6] Show the changed files\n"
+            "[0] Back\n"
+            "Select: ")
+        items, prompt = tt._parse_todo_menu(text)
+        self.assertEqual(
+            [n for n, _ in items], ["1", "2", "3", "4", "5", "6", "0"])
+        self.assertEqual(prompt, "Select:")
+
+    def test_an_earlier_menu_stays_out(self):
+        text = (
+            "[1] Old\n"
+            "[2] Older\n"
+            "Select: 2\n"
+            "Command:\n"
+            "\n"
+            "── Scope ──\n"
+            "[1] New\n")
+        items, _ = tt._parse_todo_menu(text)
+        self.assertEqual(items, [("1", "New")])
+
     def test_empty_text(self):
         self.assertEqual(tt._parse_todo_menu(""), ([], ""))
         self.assertEqual(tt._parse_todo_menu(None), ([], ""))

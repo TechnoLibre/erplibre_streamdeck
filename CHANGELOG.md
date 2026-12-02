@@ -133,6 +133,12 @@ version that matters to ERPLibre and the GNOME extension is the one of
 - The speech-to-text guide is `TRANSLATOR.md` (formerly `gpt.md`).
 
 ### Fixed
+- The TODO session page shows a TODO menu split into sections whole: a
+  blank line and a « ── title ── » line inside the numbered block no
+  longer end it, so only the entries of the last section showed. A
+  menu longer than the item keys pages behind MORE on the last of them
+  instead of losing its last entries, and starts again on its first
+  page when the menu changes.
 - A method an older extension lacks is now recognised whatever the
   Shell's locale (`Reply.lacks`: the D-Bus error name and the method it
   quotes, not the translated message), for Workspaces' EXT OLD and the

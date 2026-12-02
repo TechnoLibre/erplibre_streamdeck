@@ -902,6 +902,40 @@ class SlowKeyTest(unittest.TestCase):
             self.assertEqual("todo_session", loop["page"])
             self.assert_flash(h, key, "OK!")
 
+    def test_todo_session_pages_a_sectioned_menu_behind_more(self):
+        """A TODO menu split into sections surfaces whole; on a 4x2
+        deck its seven entries page behind MORE, and each key types
+        the digit of the entry it shows."""
+        h = self.start(P.full_world, 4, 2)
+        log = S.STATE / "erplibre-home" / "todo" / "todo-demo.log"
+        log.write_text(
+            "Command:\n[1] Check all\n[2] One check\n\n"
+            "── Scope ──\n[3] Files\n[4] Repositories\n\n"
+            "── Resolution ──\n[5] Freeze\n[6] Changed files\n"
+            "[0] Back\nSelect: ",
+            encoding="utf-8",
+        )
+        h.goto("todo_session", window_id="101")
+        shown = lambda: [  # noqa: E731
+            h.deck.screen[k][1].split("\n")[0] for k in range(4, 8)
+        ]
+        self.assertEqual(["[1]", "[2]", "[3]", "MORE"], shown())
+        seen = []
+        for _ in range(3):
+            seen += [x for x in shown() if x != "MORE"]
+            h.press(7)  # MORE
+        self.assertEqual(
+            ["[1]", "[2]", "[3]", "[4]", "[5]", "[6]", "[0]"],
+            [x for x in seen if x],
+        )
+        self.assertEqual(["[1]", "[2]", "[3]", "MORE"], shown())
+        h.press(7)  # MORE: [4] [5] [6]
+        h.wait(P.FLASH_GAP)
+        _press, threads, _loop = self.press_slow(h, 5)
+        self.assertEqual(
+            ["gdbus SendKeysToWindow 101 '5\n'"], threads["effects"]
+        )
+
     def test_todo_session_send_failure_flashes_err(self):
         h = self.start(P.full_world)
         h.proc.answer("gdbus SendKeysToWindow", returncode=1)

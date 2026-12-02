@@ -27,7 +27,7 @@ from erplibre_streamdeck import jsonfile, paths
 from erplibre_streamdeck.plugin import (
     PLUGIN_API, HomeButton, KeyFace, Page, Plugin, Poll, TileProvider,
 )
-from erplibre_streamdeck.ui import colors, render
+from erplibre_streamdeck.ui import colors, pager, render
 from erplibre_streamdeck.ui.text import wrap_button_label
 
 PAGE_ID = "todo_session"
@@ -39,6 +39,9 @@ DIGITS = "1234567890"
 
 _ANSI_RE = re.compile(r'\x1b\[[0-?]*[ -/]*[@-~]|\r')
 _TODO_MENU_RE = re.compile(r'^\s*\[(\d+)\]\s+(.+?)\s*$')
+# A section title of a TODO menu (todo.py fill_help_info): « ── title ── »
+# on a line of its own, after a blank line, inside the numbered block.
+_TODO_SECTION_RE = re.compile(r'^\s*─+\s.*\s─+\s*$')
 
 
 # ------------------------------------------------------------ registry
@@ -146,9 +149,11 @@ def _parse_todo_menu(text):
     ``prompt`` is the trailing non-menu line that hints what the
     next input should be (often 'Select: ' or similar).
 
-    The parser walks lines from the end and keeps consecutive
-    ``[N] label`` matches. The last menu may be preceded by free
-    text the user can ignore — only the buttons surface."""
+    The parser walks lines from the end and keeps the ``[N] label``
+    matches of the last block. Inside a block, blank lines and section
+    titles (« ── title ── ») are passed over, so a menu split into
+    sections surfaces whole; the first other line above the block,
+    such as « Command: » or free text, ends it."""
     raw = _strip_ansi(text or '')
     lines = raw.splitlines()
     items = []
@@ -165,7 +170,9 @@ def _parse_todo_menu(text):
             if stripped and not prompt:
                 prompt = stripped
             continue
-        # First non-menu line above the block: stop walking.
+        if not line.strip() or _TODO_SECTION_RE.match(line):
+            continue
+        # First other line above the block: stop walking.
         break
     items.reverse()
     return items, prompt
@@ -406,6 +413,21 @@ def _session_items(st):
     return items
 
 
+def _menu_page(st, slots, items):
+    """The parsed menu over the item slots, paged with MORE when it
+    does not fit: (item keys, MORE key or None, first item shown, page
+    index, page count). A menu other than the last one paged starts
+    again on its first page."""
+    seen = tuple(items)
+    if seen != getattr(st, "menu_seen", None):
+        st.menu_seen, st.menu_offset = seen, 0
+    keys, more, first, index, pages = pager.paging(
+        len(items), slots, st.menu_offset
+    )
+    st.menu_offset = first
+    return keys, more, first, index, pages
+
+
 def _render(ctx):
     ts = _session_keys(ctx.geo)
     if not ts:
@@ -415,12 +437,16 @@ def _render(ctx):
     items = _session_items(ctx.state())
     item_by_key = {}
     digit_by_key = {}
+    more = None
     if items:
-        # Parsed menu wins over numpad: each item lands on the
-        # next free row 1+ slot in reading order so menus larger
-        # than nine entries fit on bigger decks.
-        for i, (digit, label) in enumerate(items[:len(slots)]):
-            item_by_key[slots[i]] = (digit, label)
+        # Parsed menu wins over numpad: each item lands on the next
+        # row 1+ slot in reading order; a menu longer than the slots
+        # pages behind MORE, on the last slot.
+        keys, more, first, index, pages = _menu_page(
+            ctx.state(), slots, items
+        )
+        for key, item in zip(keys, items[first:]):
+            item_by_key[key] = item
     else:
         # No menu detected (free-text prompt or ASCII logo): a numpad
         # in reading order still types digits 1..9, 0 into todo.py.
@@ -437,6 +463,10 @@ def _render(ctx):
             ctx.set_key(key, colors.VOL, ctx.t("FOCUS"))
         elif key == ts["forget"]:
             ctx.set_key(key, colors.CANCEL, ctx.t("FORGET"))
+        elif key == more:
+            ctx.set_key(
+                key, colors.MORE, f"{ctx.t('MORE')}\n{index + 1}/{pages}"
+            )
         elif key in item_by_key:
             digit, label = item_by_key[key]
             wrapped = wrap_button_label(label, max_chars=8, max_lines=2)
@@ -491,11 +521,20 @@ def _handle(ctx, key):
     except ValueError:
         return
     items = _session_items(st)
-    if items and idx < len(items):
-        digit, _label = items[idx]
-    else:
-        # A slot past the last item is drawn empty and still types its
-        # numpad digit.
+    digit = None
+    if items:
+        keys, more, first, _, _ = _menu_page(st, slots, items)
+        if key == more:
+            st.menu_offset = pager.next_offset(
+                len(items), slots, st.menu_offset
+            )
+            ctx.render()
+            return
+        if key in keys and first + keys.index(key) < len(items):
+            digit, _label = items[first + keys.index(key)]
+    if digit is None:
+        # No menu, or a slot past the last item, drawn empty: the
+        # slot still types its numpad digit.
         if idx >= len(DIGITS):
             return
         digit = DIGITS[idx]
