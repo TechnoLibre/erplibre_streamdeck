@@ -163,3 +163,8 @@ TERM_PLAIN = (120, 130, 140)
 TERM_RENAME = (120, 90, 30)
 TERM_NO_COLOR = (60, 60, 70)
 INFO_EXT_OFF = (75, 75, 82)
+# The extension page of Info: ENABLE, DISABLE (red while it waits for
+# its confirming press, CANCEL) and PREFS.
+INFO_EXT_ENABLE = (30, 110, 50)
+INFO_EXT_DISABLE = (120, 70, 30)
+INFO_EXT_PREFS = (50, 70, 120)

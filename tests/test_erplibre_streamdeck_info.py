@@ -8,8 +8,10 @@ test_erplibre_streamdeck_pages; this file checks what a golden does not
 show: the parsing of `gnome-extensions info`, of `gnome-extensions list
 --details` and of a CONTRACT.md, the commit read from a clone's .git,
 the face of each item for a sound, a mismatched and an absent source,
-the paging, the PROBLEMS and SHELL EXT presses and the extensions page.
-Every value is invented."""
+the paging, the PROBLEMS and SHELL EXT presses, the extensions page and
+the page of one extension: the gnome-extensions commands it runs, under
+a stubbed subprocess.run, and the confirmation before ERPLibre Home is
+disabled. Every value is invented."""
 
 import os
 import re
@@ -127,6 +129,8 @@ class FakeCtx:
         self.renders += 1
         if self.page == I.EXTENSIONS_PAGE:
             I._render_extensions(self)
+        elif self.page == I.EXTENSION_PAGE:
+            I._render_extension(self)
         else:
             I._render(self)
 
@@ -1056,24 +1060,44 @@ class ExtensionsPageTest(unittest.TestCase):
         self.assertEqual(["info"], ctx.went)
         self.assertEqual(4, ctx.state().offset)
 
-    def test_an_extension_key_changes_nothing(self):
-        ctx = self._ctx(Geometry(5, 3, 15), extensions=EXTENSIONS)
+    def test_an_extension_key_opens_its_page_and_runs_nothing(self):
+        exts = I.sort_extensions(EXTENSIONS)
+        ctx = self._ctx(Geometry(5, 3, 15), extensions=exts)
         ctx.render()
-        before = (dict(ctx.painted), dict(vars(ctx.state())))
+        ctx.state().armed_until = 1.0
         with mock.patch.object(I.subprocess, "run") as run, \
                 mock.patch.object(I.subprocess, "Popen") as popen:
-            for key in range(1, ctx.geo.total_keys):
-                I._handle_extensions(ctx, key)
-        self.assertEqual([], ctx.went)
-        self.assertEqual(1, ctx.renders)
-        self.assertEqual(before, (ctx.painted, vars(ctx.state())))
+            I._handle_extensions(ctx, 3)
+        self.assertEqual([I.EXTENSION_PAGE], ctx.went)
+        self.assertEqual((exts[2]["uuid"], None),
+                         (ctx.state().ext_uuid, ctx.state().armed_until))
         run.assert_not_called()
         popen.assert_not_called()
 
-    def test_the_poll_runs_on_both_pages(self):
+    def test_an_empty_key_changes_nothing(self):
+        ctx = self._ctx(Geometry(5, 3, 15), extensions=EXTENSIONS)
+        ctx.render()
+        before = (dict(ctx.painted), dict(vars(ctx.state())))
+        for key in range(len(EXTENSIONS) + 1, ctx.geo.total_keys):
+            I._handle_extensions(ctx, key)
+        self.assertEqual([], ctx.went)
+        self.assertEqual(1, ctx.renders)
+        self.assertEqual(before, (ctx.painted, vars(ctx.state())))
+
+    def test_a_press_on_a_later_screen_opens_the_extension_shown(self):
+        exts = self._many(9)
+        ctx = self._ctx(Geometry(3, 2, 6), extensions=exts)
+        ctx.render()
+        I._handle_extensions(ctx, 5)  # MORE: the second screen
+        I._handle_extensions(ctx, 2)
+        self.assertEqual(exts[5]["uuid"], ctx.state().ext_uuid)
+
+    def test_the_poll_runs_on_the_three_pages(self):
         ctx = FakeCtx()
         self.assertTrue(I._shown(ctx))
         ctx.page = I.EXTENSIONS_PAGE
+        self.assertTrue(I._shown(ctx))
+        ctx.page = I.EXTENSION_PAGE
         self.assertTrue(I._shown(ctx))
         ctx.page = "idle"
         self.assertFalse(I._shown(ctx))
@@ -1082,6 +1106,330 @@ class ExtensionsPageTest(unittest.TestCase):
         ctx = self._ctx(Geometry(2, 1, 2), extensions=EXTENSIONS)
         I._handle_extensions(ctx, 0)
         self.assertEqual(["idle"], ctx.went)
+
+
+class ExtensionCtx(FakeCtx):
+    """FakeCtx on the extension page, with the jobs it starts kept in
+    `jobs` (work, then) and its flashes in `flashes`."""
+
+    def __init__(self, geo=Geometry(5, 3, 15)):
+        super().__init__(geo=geo)
+        self.page = I.EXTENSION_PAGE
+        self.keys = I._extension_keys(geo)
+        self.jobs = []
+        self.flashes = []
+        self.logged = []
+
+    def run_blocking(self, work, then=None):
+        self.jobs.append((work, then))
+        return True
+
+    def flash(self, ok, reason=None, grace=True):
+        self.flashes.append((ok, reason))
+
+    def log(self, msg):
+        self.logged.append(msg)
+
+    def set_key(self, key, face, text="", *rest):
+        self.painted[key] = face if isinstance(face, I.KeyFace) else (
+            I.KeyFace(face, text)
+        )
+
+
+def _ext_with(uuid, enabled, prefs=False, name="Demo Ext"):
+    return dict(_ext(uuid, name, enabled,
+                     "ACTIVE" if enabled else "INACTIVE"), prefs=prefs)
+
+
+DEMO_UUID = "demo@demo.invalid"
+RELOAD_UUID = "erplibre-home-reload-1700000000@technolibre.ca"
+
+
+class ExtensionCommandTest(unittest.TestCase):
+    def test_prefs_is_a_prefs_js_in_the_path(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ext = dict(_ext(DEMO_UUID, "Demo", True, "ACTIVE"), path=tmp)
+            self.assertFalse(I.has_prefs(ext))
+            Path(tmp, "prefs.js").write_text("// demo\n", encoding="utf-8")
+            self.assertTrue(I.has_prefs(ext))
+        self.assertFalse(I.has_prefs(_ext(DEMO_UUID, "Demo", True, None)))
+
+    def test_the_list_marks_the_extensions_with_prefs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "prefs.js").write_text("// demo\n", encoding="utf-8")
+            text = LIST_TEXT.replace("/srv/demo/zeta", tmp)
+
+            def run(argv, **kw):
+                return subprocess.CompletedProcess(argv, 0, text, "")
+
+            with mock.patch.object(I.shutil, "which", lambda n: "/x"), \
+                    mock.patch.object(I.subprocess, "run", run):
+                out = I.read_extensions([].append)
+        self.assertEqual(
+            {"alpha@demo.invalid": False, "bare@demo.invalid": False,
+             "zeta@demo.invalid": True},
+            {e["uuid"]: e["prefs"] for e in out},
+        )
+
+    def test_own_extension_and_its_hot_copies(self):
+        self.assertTrue(I.own_extension(dbus_mod.EXTENSION_UUID))
+        self.assertTrue(I.own_extension(RELOAD_UUID))
+        self.assertFalse(I.own_extension(DEMO_UUID))
+        self.assertFalse(I.own_extension("erplibre-homely@demo.invalid"))
+
+    def test_each_verb_runs_with_timeout_and_locale(self):
+        for verb in ("enable", "disable", "prefs"):
+            seen = {}
+
+            def run(argv, **kw):
+                seen.update(argv=argv, **kw)
+                return subprocess.CompletedProcess(argv, 0, "", "")
+
+            logged = []
+            with mock.patch.object(I.subprocess, "run", run):
+                self.assertTrue(
+                    I.run_extension_command(verb, DEMO_UUID, logged.append)
+                )
+            self.assertEqual(["gnome-extensions", verb, DEMO_UUID],
+                             seen["argv"])
+            self.assertEqual("C.UTF-8", seen["env"]["LC_ALL"])
+            self.assertEqual(I.COMMAND_TIMEOUT_SEC, seen["timeout"])
+            self.assertEqual([], logged)
+
+    def test_a_failure_is_false_and_logged(self):
+        def run(argv, **kw):
+            return subprocess.CompletedProcess(argv, 2, "", "no prefs\n")
+
+        logged = []
+        with mock.patch.object(I.subprocess, "run", run):
+            self.assertFalse(
+                I.run_extension_command("prefs", DEMO_UUID, logged.append)
+            )
+        self.assertEqual(
+            [f"gnome-extensions prefs {DEMO_UUID} exit 2: no prefs"], logged
+        )
+
+        def timeout(argv, **kw):
+            raise subprocess.TimeoutExpired(argv, 5)
+
+        logged = []
+        with mock.patch.object(I.subprocess, "run", timeout):
+            self.assertFalse(
+                I.run_extension_command("enable", DEMO_UUID, logged.append)
+            )
+        self.assertEqual(1, len(logged))
+
+    def test_another_verb_or_an_option_uuid_runs_nothing(self):
+        with mock.patch.object(I.subprocess, "run") as run:
+            logged = []
+            self.assertFalse(I.run_extension_command(
+                "uninstall", DEMO_UUID, logged.append))
+            self.assertFalse(I.run_extension_command(
+                "disable", "--user", logged.append))
+        run.assert_not_called()
+        self.assertEqual(2, len(logged))
+
+
+class ExtensionPageTest(unittest.TestCase):
+    def _ctx(self, *exts, geo=Geometry(5, 3, 15), uuid=DEMO_UUID,
+             data=True):
+        ctx = ExtensionCtx(geo)
+        st = ctx.state()
+        st.offset, st.ext_offset, st.revision = 0, 0, None
+        st.data = _data(extensions=list(exts)) if data else None
+        st.ext_uuid, st.armed_until = uuid, None
+        return ctx
+
+    def _texts(self, ctx):
+        return [ctx.painted[k].text for k in range(ctx.geo.total_keys)]
+
+    def _run_job(self, ctx, listed):
+        """Run the job the page started under a stubbed subprocess.run,
+        which answers the list with `listed`, then hand back its
+        result; the argvs it ran."""
+        (work, then), = ctx.jobs
+        ctx.jobs.clear()
+        argvs = []
+
+        def run(argv, **kw):
+            argvs.append(argv)
+            out = listed if argv[1] == "list" else ""
+            return subprocess.CompletedProcess(argv, 0, out, "")
+
+        with mock.patch.object(I.shutil, "which", lambda n: "/x"), \
+                mock.patch.object(I.subprocess, "run", run):
+            result = work()
+        then(ctx, result, None)
+        return argvs
+
+    def test_an_enabled_extension_with_prefs(self):
+        ctx = self._ctx(_ext_with(DEMO_UUID, True, prefs=True))
+        ctx.render()
+        texts = self._texts(ctx)
+        self.assertEqual(
+            ["BACK", "Demo Ext\nON", "DISABLE", "PREFS"], texts[:4]
+        )
+        self.assertEqual([""] * 11, texts[4:])
+        self.assertEqual(colors.INFO_EXT_DISABLE, ctx.painted[2].color)
+        self.assertEqual(colors.INFO_EXT_PREFS, ctx.painted[3].color)
+
+    def test_a_disabled_extension_without_prefs(self):
+        ctx = self._ctx(_ext_with(DEMO_UUID, False))
+        ctx.render()
+        self.assertEqual(["BACK", "Demo Ext\nOFF", "ENABLE", ""],
+                         self._texts(ctx)[:4])
+        self.assertEqual(colors.INFO_EXT_ENABLE, ctx.painted[2].color)
+
+    def test_waiting_and_unreadable(self):
+        ctx = self._ctx(data=False)
+        ctx.render()
+        self.assertEqual(["BACK", "SHELL EXT\n…", "", ""],
+                         self._texts(ctx)[:4])
+        ctx = self._ctx()
+        ctx.state().data = _data(extensions=None)
+        ctx.render()
+        self.assertEqual("SHELL EXT\nN/A", self._texts(ctx)[1])
+        for key in range(1, 4):
+            I._handle_extension(ctx, key)
+        self.assertEqual(([], []), (ctx.jobs, ctx.went))
+
+    def test_too_small(self):
+        ctx = self._ctx(_ext_with(DEMO_UUID, True), geo=Geometry(3, 1, 3))
+        self.assertIsNone(ctx.keys)
+        ctx.render()
+        self.assertEqual("DECK\nTOO\nSMALL", self._texts(ctx)[1])
+        I._handle_extension(ctx, 1)
+        self.assertEqual(["idle"], ctx.went)
+        self.assertIsNotNone(I._extension_keys(Geometry(2, 2, 4)))
+
+    def test_back_returns_to_the_list(self):
+        ctx = self._ctx(_ext_with(DEMO_UUID, True))
+        I._handle_extension(ctx, 0)
+        self.assertEqual([I.EXTENSIONS_PAGE], ctx.went)
+
+    def test_disable_runs_then_reads_the_list_again(self):
+        ctx = self._ctx(_ext_with(DEMO_UUID, True))
+        I._handle_extension(ctx, 2)
+        listed = (f"{DEMO_UUID}\n  Name: Demo Ext\n  Enabled: No\n"
+                  "  State: INACTIVE\n")
+        argvs = self._run_job(ctx, listed)
+        self.assertEqual(
+            [["gnome-extensions", "disable", DEMO_UUID],
+             ["gnome-extensions", "list", "--details"]],
+            argvs,
+        )
+        self.assertEqual([(True, None)], ctx.flashes)
+        ctx.page = I.EXTENSION_PAGE
+        ctx.render()
+        self.assertEqual(["Demo Ext\nOFF", "ENABLE"],
+                         self._texts(ctx)[1:3])
+
+    def test_enable_and_prefs(self):
+        ctx = self._ctx(_ext_with(DEMO_UUID, False, prefs=True))
+        I._handle_extension(ctx, 2)
+        argvs = self._run_job(ctx, "")
+        self.assertEqual(["gnome-extensions", "enable", DEMO_UUID],
+                         argvs[0])
+        ctx = self._ctx(_ext_with(DEMO_UUID, True, prefs=True))
+        before = ctx.state().data
+        I._handle_extension(ctx, 3)
+        argvs = self._run_job(ctx, "")
+        self.assertEqual([["gnome-extensions", "prefs", DEMO_UUID]], argvs)
+        self.assertIs(before, ctx.state().data)
+        self.assertEqual([(True, None)], ctx.flashes)
+
+    def test_prefs_without_preferences_and_the_face_do_nothing(self):
+        ctx = self._ctx(_ext_with(DEMO_UUID, True))
+        I._handle_extension(ctx, 3)
+        I._handle_extension(ctx, 1)
+        self.assertEqual(([], []), (ctx.jobs, ctx.went))
+
+    def test_a_failed_command_flashes_err(self):
+        ctx = self._ctx(_ext_with(DEMO_UUID, True))
+        I._handle_extension(ctx, 2)
+        (work, then), = ctx.jobs
+        then(ctx, (False, None), None)
+        then(ctx, None, RuntimeError("boom"))
+        self.assertEqual(
+            [(False, f"gnome-extensions disable {DEMO_UUID} failed"),
+             (False, f"gnome-extensions disable {DEMO_UUID} failed: "
+                     "RuntimeError('boom')")],
+            ctx.flashes,
+        )
+
+    def test_the_job_acts_on_the_extension_of_the_press(self):
+        """A read that lands while the job runs changes neither the
+        verb nor the uuid it runs."""
+        ctx = self._ctx(_ext_with(DEMO_UUID, True))
+        I._handle_extension(ctx, 2)
+        ctx.state().ext_uuid = "other@demo.invalid"
+        ctx.state().data = _data(extensions=[
+            _ext_with(DEMO_UUID, False)])
+        argvs = self._run_job(ctx, "")
+        self.assertEqual(["gnome-extensions", "disable", DEMO_UUID],
+                         argvs[0])
+
+    def _own(self, uuid=dbus_mod.EXTENSION_UUID):
+        return self._ctx(_ext_with(uuid, True, name="ERPLibre Home"),
+                         uuid=uuid)
+
+    def test_disabling_erplibre_home_waits_for_a_second_press(self):
+        for uuid in (dbus_mod.EXTENSION_UUID, RELOAD_UUID):
+            ctx = self._own(uuid)
+            with mock.patch.object(I.time, "monotonic", lambda: 100.0):
+                I._handle_extension(ctx, 2)
+            self.assertEqual([], ctx.jobs)
+            self.assertEqual("DISABLE\nSURE?", self._texts(ctx)[2])
+            self.assertEqual(colors.CANCEL, ctx.painted[2].color)
+            with mock.patch.object(
+                I.time, "monotonic", lambda: 100.0 + I.CONFIRM_SEC - 0.1
+            ):
+                I._handle_extension(ctx, 2)
+            argvs = self._run_job(ctx, "")
+            self.assertEqual(["gnome-extensions", "disable", uuid],
+                             argvs[0])
+            self.assertIsNone(ctx.state().armed_until)
+
+    def test_the_confirmation_runs_out(self):
+        ctx = self._own()
+        with mock.patch.object(I.time, "monotonic", lambda: 100.0):
+            I._handle_extension(ctx, 2)
+        I._tick_extension(ctx, 100.0 + I.CONFIRM_SEC - 0.1)
+        self.assertEqual("DISABLE\nSURE?", self._texts(ctx)[2])
+        I._tick_extension(ctx, 100.0 + I.CONFIRM_SEC)
+        self.assertEqual("DISABLE", self._texts(ctx)[2])
+        with mock.patch.object(
+            I.time, "monotonic", lambda: 100.0 + I.CONFIRM_SEC
+        ):
+            I._handle_extension(ctx, 2)  # armed again, nothing runs
+        self.assertEqual([], ctx.jobs)
+
+    def test_another_key_disarms(self):
+        ctx = self._own()
+        with mock.patch.object(I.time, "monotonic", lambda: 100.0):
+            I._handle_extension(ctx, 2)
+            I._handle_extension(ctx, 1)
+            self.assertEqual("DISABLE", self._texts(ctx)[2])
+            I._handle_extension(ctx, 2)
+        self.assertEqual([], ctx.jobs)
+
+    def test_enabling_erplibre_home_needs_no_confirmation(self):
+        ctx = self._ctx(_ext_with(dbus_mod.EXTENSION_UUID, False),
+                        uuid=dbus_mod.EXTENSION_UUID)
+        I._handle_extension(ctx, 2)
+        self.assertEqual(1, len(ctx.jobs))
+
+    def test_an_extension_gone_returns_to_the_list(self):
+        ctx = self._ctx(_ext_with(DEMO_UUID, True))
+        I._tick_extension(ctx, 0.0)
+        self.assertEqual([], ctx.went)
+        ctx.state().data = _data(extensions=None)
+        I._tick_extension(ctx, 0.0)
+        self.assertEqual([], ctx.went)
+        ctx.state().data = _data(extensions=[_ext_with("x@demo.invalid",
+                                                       True)])
+        I._tick_extension(ctx, 0.0)
+        self.assertEqual([I.EXTENSIONS_PAGE], ctx.went)
 
 
 class HomeAndLabelsTest(unittest.TestCase):
@@ -1104,7 +1452,8 @@ class HomeAndLabelsTest(unittest.TestCase):
         labels = {"INFO", "DECK", "EXT", "ERPLIBRE", "ODOO", "GNOME",
                   "KERNEL", "UPTIME", "LOAD", "PROBLEMS", "HOT", "RESTART",
                   "NEED", "NO D-BUS", "CPU", "N/A", "MORE", "BACK",
-                  "SHELL EXT", "NONE"}
+                  "SHELL EXT", "NONE", "ENABLE", "DISABLE", "SURE?",
+                  "PREFS"}
         labels |= {word for word, _ in I.EXT_STATES.values()}
         labels |= set(I.EXT_TRANSIENT.values())
         labels.add("ABSENT")

@@ -97,7 +97,7 @@
      ],
      [
       "2d3246",
-      "DECK 1.7\nabc1234\nHOT",
+      "DECK 1.9\nabc1234\nHOT",
       null
      ],
      [
@@ -123,153 +123,39 @@
     ]
    },
    {
-    "do": "press 5",
+    "do": "press 3",
     "effects": [],
     "files": {},
-    "page": "info",
+    "page": "info_extensions",
     "screen": [
      [
       "3c3c3c",
       "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/3",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 5",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "PROBLEMS\n0",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n3/3",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 5",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.7\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
       null
      ],
      [
       "be1e1e",
-      "SHELL EXT\n13 ON\n1 ERROR",
+      "Demo\nBroken\nERROR",
       null
      ],
      [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/3",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press None",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.7\nabc1234\nHOT",
+      "d77800",
+      "Demo Late\nOFF",
       null
      ],
      [
       "193728",
-      "EXT\nON\nv3 c1.10",
+      "Demo On\n00\nON",
       null
      ],
      [
-      "be1e1e",
-      "SHELL EXT\n13 ON\n1 ERROR",
-      null
-     ],
-     [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
+      "193728",
+      "Demo On\n01\nON",
       null
      ],
      [
       "465a82",
-      "MORE\n1/3",
+      "MORE\n1/5",
       null
      ]
     ]
@@ -281,6 +167,234 @@
      "gnome-extensions list --details"
     ],
     "files": {},
+    "page": "info_extensions",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "be1e1e",
+      "Demo\nBroken\nERROR",
+      null
+     ],
+     [
+      "d77800",
+      "Demo Late\nOFF",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n00\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n01\nON",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/5",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 5",
+    "effects": [],
+    "files": {},
+    "page": "info_extensions",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n02\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n03\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n04\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n05\nON",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n2/5",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 5",
+    "effects": [],
+    "files": {},
+    "page": "info_extensions",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n06\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n07\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n08\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n09\nON",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n3/5",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 5",
+    "effects": [],
+    "files": {},
+    "page": "info_extensions",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n10\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n11\nON",
+      null
+     ],
+     [
+      "d77800",
+      "Demo Wake\nSTARTING",
+      null
+     ],
+     [
+      "193728",
+      "ERPLibre\nHome\nON",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n4/5",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 5",
+    "effects": [],
+    "files": {},
+    "page": "info_extensions",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "4b4b52",
+      "An\nExtraord…\nOFF",
+      null
+     ],
+     [
+      "4b4b52",
+      "anonymous\n@demo.in…\nOFF",
+      null
+     ],
+     [
+      "4b4b52",
+      "Demo Old\nOUTDATED",
+      null
+     ],
+     [
+      "4b4b52",
+      "Zz Off\nOFF",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n5/5",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 5",
+    "effects": [],
+    "files": {},
+    "page": "info_extensions",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "be1e1e",
+      "Demo\nBroken\nERROR",
+      null
+     ],
+     [
+      "d77800",
+      "Demo Late\nOFF",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n00\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n01\nON",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/5",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 0",
+    "effects": [],
+    "files": {},
     "page": "info",
     "screen": [
      [
@@ -290,7 +404,7 @@
      ],
      [
       "2d3246",
-      "DECK 1.7\nabc1234\nHOT",
+      "DECK 1.9\nabc1234\nHOT",
       null
      ],
      [
@@ -311,234 +425,6 @@
      [
       "465a82",
       "MORE\n1/3",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 5",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/3",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 5",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "PROBLEMS\n0",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n3/3",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 5",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.7\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
-      null
-     ],
-     [
-      "be1e1e",
-      "SHELL EXT\n13 ON\n1 ERROR",
-      null
-     ],
-     [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/3",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 5",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/3",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 5",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "PROBLEMS\n0",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n3/3",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 1",
-    "effects": [],
-    "files": {},
-    "page": "surveillance",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "26262e",
-      "EXT",
-      null
-     ],
-     [
-      "26262e",
-      "TRACKER",
-      null
-     ],
-     [
-      "26262e",
-      "SERVICE",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/3",
-      null
-     ],
-     [
-      "3c4682",
-      "HIST",
       null
      ]
     ]
@@ -578,78 +464,6 @@
       "32466e",
       "SURV",
       "surveillance"
-     ]
-    ]
-   },
-   {
-    "do": "press 0",
-    "effects": [],
-    "files": {},
-    "page": "tiling",
-    "screen": [
-     [
-      "aa5a14",
-      "0,0",
-      null
-     ],
-     [
-      "82440f",
-      "1,0",
-      null
-     ],
-     [
-      "aa5a14",
-      "2,0",
-      null
-     ],
-     [
-      "285096",
-      "0,1",
-      null
-     ],
-     [
-      "1e3c70",
-      "1,1",
-      null
-     ],
-     [
-      "285096",
-      "2,1",
-      null,
-      [
-       [
-        "text",
-        [
-         62,
-         46
-        ],
-        "5",
-        {
-         "fill": [
-          0,
-          0,
-          0
-         ],
-         "font": 26
-        }
-       ],
-       [
-        "text",
-        [
-         61,
-         45
-        ],
-        "5",
-        {
-         "fill": [
-          255,
-          255,
-          255
-         ],
-         "font": 26
-        }
-       ]
-      ]
      ]
     ]
    }
@@ -770,7 +584,7 @@
      ],
      [
       "2d3246",
-      "DECK 1.7\nabc1234\nHOT",
+      "DECK 1.9\nabc1234\nHOT",
       null
      ],
      [
@@ -806,145 +620,49 @@
     ]
    },
    {
-    "do": "press 7",
+    "do": "press 3",
     "effects": [],
     "files": {},
-    "page": "info",
+    "page": "info_extensions",
     "screen": [
      [
       "3c3c3c",
       "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
-      null
-     ],
-     [
-      "193728",
-      "PROBLEMS\n0",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/2",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 7",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.7\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
       null
      ],
      [
       "be1e1e",
-      "SHELL EXT\n13 ON\n1 ERROR",
+      "Demo\nBroken\nERROR",
       null
      ],
      [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press None",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.7\nabc1234\nHOT",
+      "d77800",
+      "Demo Late\nOFF",
       null
      ],
      [
       "193728",
-      "EXT\nON\nv3 c1.10",
+      "Demo On\n00\nON",
       null
      ],
      [
-      "be1e1e",
-      "SHELL EXT\n13 ON\n1 ERROR",
+      "193728",
+      "Demo On\n01\nON",
       null
      ],
      [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
+      "193728",
+      "Demo On\n02\nON",
       null
      ],
      [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
+      "193728",
+      "Demo On\n03\nON",
       null
      ],
      [
       "465a82",
-      "MORE\n1/2",
+      "MORE\n1/4",
       null
      ]
     ]
@@ -956,6 +674,294 @@
      "gnome-extensions list --details"
     ],
     "files": {},
+    "page": "info_extensions",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "be1e1e",
+      "Demo\nBroken\nERROR",
+      null
+     ],
+     [
+      "d77800",
+      "Demo Late\nOFF",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n00\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n01\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n02\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n03\nON",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/4",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 7",
+    "effects": [],
+    "files": {},
+    "page": "info_extensions",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n04\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n05\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n06\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n07\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n08\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n09\nON",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n2/4",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 7",
+    "effects": [],
+    "files": {},
+    "page": "info_extensions",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n10\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n11\nON",
+      null
+     ],
+     [
+      "d77800",
+      "Demo Wake\nSTARTING",
+      null
+     ],
+     [
+      "193728",
+      "ERPLibre\nHome\nON",
+      null
+     ],
+     [
+      "4b4b52",
+      "An\nExtraord…\nOFF",
+      null
+     ],
+     [
+      "4b4b52",
+      "anonymous\n@demo.in…\nOFF",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n3/4",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 7",
+    "effects": [],
+    "files": {},
+    "page": "info_extensions",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "4b4b52",
+      "Demo Old\nOUTDATED",
+      null
+     ],
+     [
+      "4b4b52",
+      "Zz Off\nOFF",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n4/4",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 7",
+    "effects": [],
+    "files": {},
+    "page": "info_extensions",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "be1e1e",
+      "Demo\nBroken\nERROR",
+      null
+     ],
+     [
+      "d77800",
+      "Demo Late\nOFF",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n00\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n01\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n02\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n03\nON",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/4",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 7",
+    "effects": [],
+    "files": {},
+    "page": "info_extensions",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n04\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n05\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n06\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n07\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n08\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n09\nON",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n2/4",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 0",
+    "effects": [],
+    "files": {},
     "page": "info",
     "screen": [
      [
@@ -965,7 +971,7 @@
      ],
      [
       "2d3246",
-      "DECK 1.7\nabc1234\nHOT",
+      "DECK 1.9\nabc1234\nHOT",
       null
      ],
      [
@@ -996,294 +1002,6 @@
      [
       "465a82",
       "MORE\n1/2",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 7",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
-      null
-     ],
-     [
-      "193728",
-      "PROBLEMS\n0",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/2",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 7",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.7\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
-      null
-     ],
-     [
-      "be1e1e",
-      "SHELL EXT\n13 ON\n1 ERROR",
-      null
-     ],
-     [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 7",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
-      null
-     ],
-     [
-      "193728",
-      "PROBLEMS\n0",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/2",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 7",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.7\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
-      null
-     ],
-     [
-      "be1e1e",
-      "SHELL EXT\n13 ON\n1 ERROR",
-      null
-     ],
-     [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 7",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
-      null
-     ],
-     [
-      "193728",
-      "PROBLEMS\n0",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/2",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press 1",
-    "effects": [],
-    "files": {},
-    "page": "info",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
-      null
-     ],
-     [
-      "193728",
-      "PROBLEMS\n0",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/2",
       null
      ]
     ]
@@ -1333,88 +1051,6 @@
       "32466e",
       "SURV",
       "surveillance"
-     ]
-    ]
-   },
-   {
-    "do": "press 0",
-    "effects": [],
-    "files": {},
-    "page": "tiling",
-    "screen": [
-     [
-      "aa5a14",
-      "0,0",
-      null
-     ],
-     [
-      "82440f",
-      "1,0",
-      null
-     ],
-     [
-      "aa5a14",
-      "2,0",
-      null
-     ],
-     [
-      "82440f",
-      "3,0",
-      null
-     ],
-     [
-      "285096",
-      "0,1",
-      null
-     ],
-     [
-      "1e3c70",
-      "1,1",
-      null
-     ],
-     [
-      "285096",
-      "2,1",
-      null
-     ],
-     [
-      "1e3c70",
-      "3,1",
-      null,
-      [
-       [
-        "text",
-        [
-         91,
-         67
-        ],
-        "5",
-        {
-         "fill": [
-          0,
-          0,
-          0
-         ],
-         "font": 40
-        }
-       ],
-       [
-        "text",
-        [
-         90,
-         66
-        ],
-        "5",
-        {
-         "fill": [
-          255,
-          255,
-          255
-         ],
-         "font": 40
-        }
-       ]
-      ]
      ]
     ]
    }
@@ -1605,7 +1241,7 @@
      ],
      [
       "2d3246",
-      "DECK 1.7\nabc1234\nHOT",
+      "DECK 1.9\nabc1234\nHOT",
       null
      ],
      [
@@ -1676,10 +1312,10 @@
     ]
    },
    {
-    "do": "press None",
+    "do": "press 3",
     "effects": [],
     "files": {},
-    "page": "info",
+    "page": "info_extensions",
     "screen": [
      [
       "3c3c3c",
@@ -1687,73 +1323,73 @@
       null
      ],
      [
-      "2d3246",
-      "DECK 1.7\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
-      null
-     ],
-     [
       "be1e1e",
-      "SHELL EXT\n13 ON\n1 ERROR",
+      "Demo\nBroken\nERROR",
       null
      ],
      [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
+      "d77800",
+      "Demo Late\nOFF",
       null
      ],
      [
       "193728",
-      "PROBLEMS\n0",
+      "Demo On\n00\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n01\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n02\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n03\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n04\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n05\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n06\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n07\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n08\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n09\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n10\nON",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/2",
       null
      ]
     ]
@@ -1765,7 +1401,7 @@
      "gnome-extensions list --details"
     ],
     "files": {},
-    "page": "info",
+    "page": "info_extensions",
     "screen": [
      [
       "3c3c3c",
@@ -1773,79 +1409,494 @@
       null
      ],
      [
-      "2d3246",
-      "DECK 1.7\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
-      null
-     ],
-     [
       "be1e1e",
-      "SHELL EXT\n13 ON\n1 ERROR",
+      "Demo\nBroken\nERROR",
       null
      ],
      [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
+      "d77800",
+      "Demo Late\nOFF",
       null
      ],
      [
       "193728",
-      "PROBLEMS\n0",
+      "Demo On\n00\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n01\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n02\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n03\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n04\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n05\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n06\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n07\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n08\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n09\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n10\nON",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/2",
       null
      ]
     ]
    },
    {
-    "do": "press 1",
+    "do": "press 14",
+    "effects": [],
+    "files": {},
+    "page": "info_extensions",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n11\nON",
+      null
+     ],
+     [
+      "d77800",
+      "Demo Wake\nSTARTING",
+      null
+     ],
+     [
+      "193728",
+      "ERPLibre\nHome\nON",
+      null
+     ],
+     [
+      "4b4b52",
+      "An\nExtraord…\nOFF",
+      null
+     ],
+     [
+      "4b4b52",
+      "anonymous\n@demo.in…\nOFF",
+      null
+     ],
+     [
+      "4b4b52",
+      "Demo Old\nOUTDATED",
+      null
+     ],
+     [
+      "4b4b52",
+      "Zz Off\nOFF",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n2/2",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 14",
+    "effects": [],
+    "files": {},
+    "page": "info_extensions",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "be1e1e",
+      "Demo\nBroken\nERROR",
+      null
+     ],
+     [
+      "d77800",
+      "Demo Late\nOFF",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n00\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n01\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n02\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n03\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n04\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n05\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n06\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n07\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n08\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n09\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n10\nON",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/2",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 14",
+    "effects": [],
+    "files": {},
+    "page": "info_extensions",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n11\nON",
+      null
+     ],
+     [
+      "d77800",
+      "Demo Wake\nSTARTING",
+      null
+     ],
+     [
+      "193728",
+      "ERPLibre\nHome\nON",
+      null
+     ],
+     [
+      "4b4b52",
+      "An\nExtraord…\nOFF",
+      null
+     ],
+     [
+      "4b4b52",
+      "anonymous\n@demo.in…\nOFF",
+      null
+     ],
+     [
+      "4b4b52",
+      "Demo Old\nOUTDATED",
+      null
+     ],
+     [
+      "4b4b52",
+      "Zz Off\nOFF",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n2/2",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 14",
+    "effects": [],
+    "files": {},
+    "page": "info_extensions",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "be1e1e",
+      "Demo\nBroken\nERROR",
+      null
+     ],
+     [
+      "d77800",
+      "Demo Late\nOFF",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n00\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n01\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n02\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n03\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n04\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n05\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n06\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n07\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n08\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n09\nON",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n10\nON",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/2",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 14",
+    "effects": [],
+    "files": {},
+    "page": "info_extensions",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "193728",
+      "Demo On\n11\nON",
+      null
+     ],
+     [
+      "d77800",
+      "Demo Wake\nSTARTING",
+      null
+     ],
+     [
+      "193728",
+      "ERPLibre\nHome\nON",
+      null
+     ],
+     [
+      "4b4b52",
+      "An\nExtraord…\nOFF",
+      null
+     ],
+     [
+      "4b4b52",
+      "anonymous\n@demo.in…\nOFF",
+      null
+     ],
+     [
+      "4b4b52",
+      "Demo Old\nOUTDATED",
+      null
+     ],
+     [
+      "4b4b52",
+      "Zz Off\nOFF",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n2/2",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 0",
     "effects": [],
     "files": {},
     "page": "info",
@@ -1857,7 +1908,7 @@
      ],
      [
       "2d3246",
-      "DECK 1.7\nabc1234\nHOT",
+      "DECK 1.9\nabc1234\nHOT",
       null
      ],
      [
@@ -2007,123 +2058,6 @@
       "32466e",
       "SURV",
       "surveillance"
-     ]
-    ]
-   },
-   {
-    "do": "press 0",
-    "effects": [],
-    "files": {},
-    "page": "tiling",
-    "screen": [
-     [
-      "aa5a14",
-      "0,0",
-      null
-     ],
-     [
-      "82440f",
-      "1,0",
-      null
-     ],
-     [
-      "aa5a14",
-      "2,0",
-      null
-     ],
-     [
-      "82440f",
-      "3,0",
-      null
-     ],
-     [
-      "aa5a14",
-      "4,0",
-      null
-     ],
-     [
-      "285096",
-      "0,1",
-      null
-     ],
-     [
-      "1e3c70",
-      "1,1",
-      null
-     ],
-     [
-      "285096",
-      "2,1",
-      null
-     ],
-     [
-      "1e3c70",
-      "3,1",
-      null
-     ],
-     [
-      "285096",
-      "4,1",
-      null
-     ],
-     [
-      "aa5a14",
-      "0,2",
-      null
-     ],
-     [
-      "82440f",
-      "1,2",
-      null
-     ],
-     [
-      "aa5a14",
-      "2,2",
-      null
-     ],
-     [
-      "82440f",
-      "3,2",
-      null
-     ],
-     [
-      "aa5a14",
-      "4,2",
-      null,
-      [
-       [
-        "text",
-        [
-         55,
-         41
-        ],
-        "5",
-        {
-         "fill": [
-          0,
-          0,
-          0
-         ],
-         "font": 24
-        }
-       ],
-       [
-        "text",
-        [
-         54,
-         40
-        ],
-        "5",
-        {
-         "fill": [
-          255,
-          255,
-          255
-         ],
-         "font": 24
-        }
-       ]
-      ]
      ]
     ]
    }
@@ -2484,7 +2418,7 @@
      ],
      [
       "2d3246",
-      "DECK 1.7\nabc1234\nHOT",
+      "DECK 1.9\nabc1234\nHOT",
       null
      ],
      [
@@ -2640,10 +2574,10 @@
     ]
    },
    {
-    "do": "press None",
+    "do": "press 3",
     "effects": [],
     "files": {},
-    "page": "info",
+    "page": "info_extensions",
     "screen": [
      [
       "3c3c3c",
@@ -2651,103 +2585,103 @@
       null
      ],
      [
-      "2d3246",
-      "DECK 1.7\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
-      null
-     ],
-     [
       "be1e1e",
-      "SHELL EXT\n13 ON\n1 ERROR",
+      "Demo\nBroken\nERROR",
       null
      ],
      [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
+      "d77800",
+      "Demo Late\nOFF",
       null
      ],
      [
       "193728",
-      "PROBLEMS\n0",
+      "Demo On\n00\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n01\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n02\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n03\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n04\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n05\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n06\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n07\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n08\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n09\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n10\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n11\nON",
+      null
+     ],
+     [
+      "d77800",
+      "Demo Wake\nSTARTING",
+      null
+     ],
+     [
+      "193728",
+      "ERPLibre\nHome\nON",
+      null
+     ],
+     [
+      "4b4b52",
+      "An\nExtraord…\nOFF",
+      null
+     ],
+     [
+      "4b4b52",
+      "anonymous\n@demo.in…\nOFF",
+      null
+     ],
+     [
+      "4b4b52",
+      "Demo Old\nOUTDATED",
+      null
+     ],
+     [
+      "4b4b52",
+      "Zz Off\nOFF",
       null
      ],
      [
@@ -2814,7 +2748,7 @@
      "gnome-extensions list --details"
     ],
     "files": {},
-    "page": "info",
+    "page": "info_extensions",
     "screen": [
      [
       "3c3c3c",
@@ -2822,103 +2756,103 @@
       null
      ],
      [
-      "2d3246",
-      "DECK 1.7\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
-      null
-     ],
-     [
       "be1e1e",
-      "SHELL EXT\n13 ON\n1 ERROR",
+      "Demo\nBroken\nERROR",
       null
      ],
      [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
+      "d77800",
+      "Demo Late\nOFF",
       null
      ],
      [
       "193728",
-      "PROBLEMS\n0",
+      "Demo On\n00\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n01\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n02\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n03\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n04\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n05\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n06\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n07\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n08\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n09\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n10\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "Demo On\n11\nON",
+      null
+     ],
+     [
+      "d77800",
+      "Demo Wake\nSTARTING",
+      null
+     ],
+     [
+      "193728",
+      "ERPLibre\nHome\nON",
+      null
+     ],
+     [
+      "4b4b52",
+      "An\nExtraord…\nOFF",
+      null
+     ],
+     [
+      "4b4b52",
+      "anonymous\n@demo.in…\nOFF",
+      null
+     ],
+     [
+      "4b4b52",
+      "Demo Old\nOUTDATED",
+      null
+     ],
+     [
+      "4b4b52",
+      "Zz Off\nOFF",
       null
      ],
      [
@@ -2979,7 +2913,7 @@
     ]
    },
    {
-    "do": "press 1",
+    "do": "press 0",
     "effects": [],
     "files": {},
     "page": "info",
@@ -2991,7 +2925,7 @@
      ],
      [
       "2d3246",
-      "DECK 1.7\nabc1234\nHOT",
+      "DECK 1.9\nabc1234\nHOT",
       null
      ],
      [
@@ -3311,208 +3245,6 @@
       "14141e",
       "",
       null
-     ]
-    ]
-   },
-   {
-    "do": "press 0",
-    "effects": [],
-    "files": {},
-    "page": "tiling",
-    "screen": [
-     [
-      "aa5a14",
-      "0,0",
-      null
-     ],
-     [
-      "82440f",
-      "1,0",
-      null
-     ],
-     [
-      "aa5a14",
-      "2,0",
-      null
-     ],
-     [
-      "82440f",
-      "3,0",
-      null
-     ],
-     [
-      "aa5a14",
-      "4,0",
-      null
-     ],
-     [
-      "82440f",
-      "5,0",
-      null
-     ],
-     [
-      "aa5a14",
-      "6,0",
-      null
-     ],
-     [
-      "82440f",
-      "7,0",
-      null
-     ],
-     [
-      "285096",
-      "0,1",
-      null
-     ],
-     [
-      "1e3c70",
-      "1,1",
-      null
-     ],
-     [
-      "285096",
-      "2,1",
-      null
-     ],
-     [
-      "1e3c70",
-      "3,1",
-      null
-     ],
-     [
-      "285096",
-      "4,1",
-      null
-     ],
-     [
-      "1e3c70",
-      "5,1",
-      null
-     ],
-     [
-      "285096",
-      "6,1",
-      null
-     ],
-     [
-      "1e3c70",
-      "7,1",
-      null
-     ],
-     [
-      "aa5a14",
-      "0,2",
-      null
-     ],
-     [
-      "82440f",
-      "1,2",
-      null
-     ],
-     [
-      "aa5a14",
-      "2,2",
-      null
-     ],
-     [
-      "82440f",
-      "3,2",
-      null
-     ],
-     [
-      "aa5a14",
-      "4,2",
-      null
-     ],
-     [
-      "82440f",
-      "5,2",
-      null
-     ],
-     [
-      "aa5a14",
-      "6,2",
-      null
-     ],
-     [
-      "82440f",
-      "7,2",
-      null
-     ],
-     [
-      "285096",
-      "0,3",
-      null
-     ],
-     [
-      "1e3c70",
-      "1,3",
-      null
-     ],
-     [
-      "285096",
-      "2,3",
-      null
-     ],
-     [
-      "1e3c70",
-      "3,3",
-      null
-     ],
-     [
-      "285096",
-      "4,3",
-      null
-     ],
-     [
-      "1e3c70",
-      "5,3",
-      null
-     ],
-     [
-      "285096",
-      "6,3",
-      null
-     ],
-     [
-      "1e3c70",
-      "7,3",
-      null,
-      [
-       [
-        "text",
-        [
-         73,
-         54
-        ],
-        "5",
-        {
-         "fill": [
-          0,
-          0,
-          0
-         ],
-         "font": 32
-        }
-       ],
-       [
-        "text",
-        [
-         72,
-         53
-        ],
-        "5",
-        {
-         "fill": [
-          255,
-          255,
-          255
-         ],
-         "font": 32
-        }
-       ]
-      ]
      ]
     ]
    }

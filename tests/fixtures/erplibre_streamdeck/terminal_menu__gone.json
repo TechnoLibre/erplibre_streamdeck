@@ -141,6 +141,7 @@
    {
     "do": "loop 1",
     "effects": [
+     "gdbus GetWorkspaces",
      "gdbus ListTerminals"
     ],
     "files": {
@@ -210,6 +211,7 @@
    {
     "do": "loop 2",
     "effects": [
+     "gdbus GetWorkspaces",
      "gdbus ListTerminals"
     ],
     "files": {
@@ -250,8 +252,8 @@
       null
      ],
      [
-      "235b37",
-      "Build",
+      "27405e",
+      "R1C1\nBuild",
       null,
       [
        [
@@ -273,8 +275,8 @@
       ]
      ],
      [
-      "4e545b",
-      "demo:\n~/src",
+      "406898",
+      "R1C1\ndemo:\n~/src",
       null,
       [
        [
@@ -287,9 +289,9 @@
         ],
         {
          "outline": [
-          120,
-          130,
-          140
+          98,
+          160,
+          234
          ],
          "width": 5
         }
@@ -297,8 +299,8 @@
       ]
      ],
      [
-      "303438",
-      "a very\nlong\nterminal…",
+      "235b37",
+      "R2C1\na very\nlong…",
       null,
       [
        [
@@ -311,17 +313,17 @@
         ],
         {
          "fill": [
-          120,
-          130,
-          140
+          87,
+          227,
+          137
          ]
         }
        ]
       ]
      ],
      [
-      "303438",
-      "notes",
+      "3c3c44",
+      "R1C2\nnotes",
       null,
       [
        [
@@ -334,9 +336,9 @@
         ],
         {
          "fill": [
-          120,
-          130,
-          140
+          150,
+          150,
+          170
          ]
         }
        ]
@@ -528,6 +530,7 @@
    {
     "do": "loop 1",
     "effects": [
+     "gdbus GetWorkspaces",
      "gdbus ListTerminals"
     ],
     "files": {
@@ -568,8 +571,8 @@
       null
      ],
      [
-      "622720",
-      "Logs",
+      "235b37",
+      "R2C1\nLogs",
       null,
       [
        [
@@ -625,6 +628,7 @@
    {
     "do": "loop 2",
     "effects": [
+     "gdbus GetWorkspaces",
      "gdbus ListTerminals"
     ],
     "files": {
@@ -665,8 +669,8 @@
       null
      ],
      [
-      "235b37",
-      "Build",
+      "27405e",
+      "R1C1\nBuild",
       null,
       [
        [
@@ -688,8 +692,8 @@
       ]
      ],
      [
-      "4e545b",
-      "demo:\n~/src",
+      "406898",
+      "R1C1\ndemo:\n~/src",
       null,
       [
        [
@@ -702,9 +706,9 @@
         ],
         {
          "outline": [
-          120,
-          130,
-          140
+          98,
+          160,
+          234
          ],
          "width": 7
         }
@@ -712,8 +716,8 @@
       ]
      ],
      [
-      "303438",
-      "a very\nlong\nterminal…",
+      "235b37",
+      "R2C1\na very\nlong…",
       null,
       [
        [
@@ -726,17 +730,17 @@
         ],
         {
          "fill": [
-          120,
-          130,
-          140
+          87,
+          227,
+          137
          ]
         }
        ]
       ]
      ],
      [
-      "303438",
-      "notes",
+      "3c3c44",
+      "R1C2\nnotes",
       null,
       [
        [
@@ -749,9 +753,9 @@
         ],
         {
          "fill": [
-          120,
-          130,
-          140
+          150,
+          150,
+          170
          ]
         }
        ]
@@ -1023,6 +1027,7 @@
    {
     "do": "loop 1",
     "effects": [
+     "gdbus GetWorkspaces",
      "gdbus ListTerminals"
     ],
     "files": {
@@ -1063,8 +1068,8 @@
       null
      ],
      [
-      "622720",
-      "Logs",
+      "235b37",
+      "R2C1\nLogs",
       null,
       [
        [
@@ -1174,6 +1179,7 @@
    {
     "do": "loop 2",
     "effects": [
+     "gdbus GetWorkspaces",
      "gdbus ListTerminals"
     ],
     "files": {
@@ -1214,8 +1220,8 @@
       null
      ],
      [
-      "235b37",
-      "Build",
+      "27405e",
+      "R1C1\nBuild",
       null,
       [
        [
@@ -1237,8 +1243,8 @@
       ]
      ],
      [
-      "4e545b",
-      "demo:\n~/src",
+      "406898",
+      "R1C1\ndemo:\n~/src",
       null,
       [
        [
@@ -1251,9 +1257,9 @@
         ],
         {
          "outline": [
-          120,
-          130,
-          140
+          98,
+          160,
+          234
          ],
          "width": 4
         }
@@ -1261,8 +1267,8 @@
       ]
      ],
      [
-      "303438",
-      "a very\nlong\nterminal…",
+      "235b37",
+      "R2C1\na very\nlong…",
       null,
       [
        [
@@ -1275,17 +1281,17 @@
         ],
         {
          "fill": [
-          120,
-          130,
-          140
+          87,
+          227,
+          137
          ]
         }
        ]
       ]
      ],
      [
-      "303438",
-      "notes",
+      "3c3c44",
+      "R1C2\nnotes",
       null,
       [
        [
@@ -1298,9 +1304,9 @@
         ],
         {
          "fill": [
-          120,
-          130,
-          140
+          150,
+          150,
+          170
          ]
         }
        ]
@@ -1777,6 +1783,7 @@
    {
     "do": "loop 1",
     "effects": [
+     "gdbus GetWorkspaces",
      "gdbus ListTerminals"
     ],
     "files": {
@@ -1817,8 +1824,8 @@
       null
      ],
      [
-      "622720",
-      "Logs",
+      "235b37",
+      "R2C1\nLogs",
       null,
       [
        [
@@ -2013,6 +2020,7 @@
    {
     "do": "loop 2",
     "effects": [
+     "gdbus GetWorkspaces",
      "gdbus ListTerminals"
     ],
     "files": {
@@ -2053,8 +2061,8 @@
       null
      ],
      [
-      "235b37",
-      "Build",
+      "27405e",
+      "R1C1\nBuild",
       null,
       [
        [
@@ -2076,8 +2084,8 @@
       ]
      ],
      [
-      "4e545b",
-      "demo:\n~/src",
+      "406898",
+      "R1C1\ndemo:\n~/src",
       null,
       [
        [
@@ -2090,9 +2098,9 @@
         ],
         {
          "outline": [
-          120,
-          130,
-          140
+          98,
+          160,
+          234
          ],
          "width": 6
         }
@@ -2100,8 +2108,8 @@
       ]
      ],
      [
-      "303438",
-      "a very\nlong\nterminal…",
+      "235b37",
+      "R2C1\na very\nlong…",
       null,
       [
        [
@@ -2114,17 +2122,17 @@
         ],
         {
          "fill": [
-          120,
-          130,
-          140
+          87,
+          227,
+          137
          ]
         }
        ]
       ]
      ],
      [
-      "303438",
-      "notes",
+      "3c3c44",
+      "R1C2\nnotes",
       null,
       [
        [
@@ -2137,9 +2145,9 @@
         ],
         {
          "fill": [
-          120,
-          130,
-          140
+          150,
+          150,
+          170
          ]
         }
        ]

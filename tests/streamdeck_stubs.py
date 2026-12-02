@@ -738,6 +738,7 @@ class PackageTarget:
         "layout_delete_confirm": ("layouts", {"slot": "pending"}),
         "tiling": ("tiling", {"corner1": "corner1"}),
         "terminal_menu": ("terminals", {"menu_id": "menu_id"}),
+        "info_extension": ("info", {"uuid": "ext_uuid"}),
     }
     # page id -> (plugin id, function of the plugin module). goto calls
     # that function with the plugin's context in place of kernel.goto:

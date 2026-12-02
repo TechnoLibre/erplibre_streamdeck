@@ -6,11 +6,16 @@ press opens its menu, which renames it or gives it a colour.
 Everything comes from the ERPLibre Home extension (its contract 1.9):
 ListTerminals gives the terminal windows with the name and the colour
 the user gave them, the names and colours the extension's terminals
-indicator shows too; FocusWindowById focuses one, RenameTerminal opens
-the extension's rename dialog in the Shell and SetTerminalColor colours
-one. A poll reads ListTerminals every POLL_SEC, away from the lock,
-while the home screen shows the button or one of the two pages shows,
-and only while the extension's interface is present. `state().snap` is
+indicator shows too, and the workspace of each; GetWorkspaces, read
+right after it (the extension's contract 1.7), gives the colour of each
+workspace and, from its contract 1.12, its place in the layout;
+FocusWindowById focuses one, RenameTerminal opens the extension's
+rename dialog in the Shell and SetTerminalColor colours one. A failed
+GetWorkspaces leaves the terminals without their workspace's colour and
+place, and the read stays good. A poll reads both every POLL_SEC,
+away from the lock, while the home screen shows the button or one of
+the two pages shows, and only while the extension's interface is
+present. `state().snap` is
 the last snapshot read (parse_snapshot), None until one is;
 `state().status` says why there is none: "missing" (no answer, the
 extension absent or its answer unreadable) or "old" (an extension older
@@ -22,15 +27,21 @@ icon; TERM N/A without an answer, EXT OLD with an older extension. A
 press opens the page on its first screen.
 
 Page "terminals": BACK on key 0, then one key per terminal in the
-extension's order (by workspace, then window id): its label wrapped on
-a dark shade of its colour (TERM_PLAIN without one) under a band of
-the colour itself, the focused one on a lighter shade framed in its
-colour. MORE (ui/pager.py) pages through the terminals the deck has no
-room for. A tap, at the release, focuses the terminal and reads the
-terminals again in the same job. A press held kernel.HOLD_SEC on a
-terminal, its ring filling meanwhile, opens that terminal's menu. Both
-act on the terminal the key showed at the press (`state().pressed`),
-not on one a poll has put there since; ERR when it is gone.
+extension's order (by workspace, then window id): its workspace's
+place ("R2C3", "C3" or "R3", GetWorkspaces' `place`) on the first line
+and its label wrapped on the others, or the label alone on LABEL_LINES
+lines without a place; on a dark shade of its workspace's colour
+(WS_THEME for a workspace without one; the terminal's own colour, else
+TERM_PLAIN, for a window on every workspace or when GetWorkspaces does
+not answer) under a band of the terminal's own colour, or of the
+background's without one; the focused one on a lighter shade, framed
+in the band's colour. MORE (ui/pager.py) pages through the terminals
+the deck has no room for. A tap, at the release, focuses the terminal
+and reads the terminals again in the same job. A press held
+kernel.HOLD_SEC on a terminal, its ring filling meanwhile, opens that
+terminal's menu. Both act on the terminal the key showed at the press
+(`state().pressed`), not on one a poll has put there since; ERR when it
+is gone.
 
 Page "terminal_menu": BACK on key 0 (to the list), the terminal's face
 on key 1 when the deck has MENU_PREVIEW_KEYS keys or more (a press
@@ -48,6 +59,7 @@ from erplibre_streamdeck import dbus as dbus_mod
 from erplibre_streamdeck.plugin import (
     PLUGIN_API, HomeButton, KeyFace, Page, Plugin, Poll, RepeatLog,
 )
+from erplibre_streamdeck.plugins import workspaces
 from erplibre_streamdeck.ui import colors, pager, render
 from erplibre_streamdeck.ui.colors import hex_color, shade
 from erplibre_streamdeck.ui.text import wrap_button_label
@@ -87,8 +99,9 @@ _POLL_LOG = RepeatLog(_log, "Terminals")
 def parse_snapshot(data):
     """The ListTerminals answer `data` (decoded JSON) as {"palette":
     [{"name", "hex", "rgb"}], "terminals": [{"id", "label", "hex",
-    "color", "focused"}]}, `color` an RGB tuple or None for a terminal
-    without one, in the extension's order; None when it is not an
+    "color", "workspace", "focused"}]}, `color` an RGB tuple or None for
+    a terminal without one, `workspace` an index or None for a window on
+    every workspace, in the extension's order; None when it is not an
     answer: not an object, no terminal list, or a terminal without a
     text id of digits. A missing label reads as the id; a palette
     entry that is not a `#rrggbb` is dropped."""
@@ -111,6 +124,7 @@ def parse_snapshot(data):
             "label": label if isinstance(label, str) and label else tid,
             "hex": t.get("color") if color else "",
             "color": color,
+            "workspace": _index(t.get("workspace")),
             "focused": t.get("focused") is True,
         })
     palette = []
@@ -129,10 +143,43 @@ def parse_snapshot(data):
     return {"palette": palette, "terminals": terminals}
 
 
+def _index(value):
+    """`value` when it is a workspace index (an int, not a bool, from
+    0), else None."""
+    return value if type(value) is int and value >= 0 else None
+
+
+def workspace_marks(dbus, log):
+    """{workspace index: (RGB, place)} of one GetWorkspaces call, a
+    workspace without a colour taking WS_THEME as the Workspaces page
+    shows it, `place` "" from an extension older than its contract
+    1.12; {} when the call fails or its answer is unreadable."""
+    read = workspaces.read_workspaces(dbus, log)
+    if read["snap"] is None:
+        return {}
+    return {ws["index"]: (ws["color"] or colors.WS_THEME, ws["place"])
+            for ws in read["snap"]["workspaces"]}
+
+
+def with_workspaces(snap, marks):
+    """`snap` with "ws_color" and "ws_place" on each terminal: the
+    colour and place of its workspace in `marks` (workspace_marks),
+    None and "" when it has none there."""
+    terminals = []
+    for t in snap["terminals"]:
+        color, place = marks.get(t["workspace"], (None, ""))
+        terminals.append(dict(t, ws_color=color, ws_place=place))
+    return dict(snap, terminals=terminals)
+
+
 def read_terminals(dbus, log):
     """{"snap": parse_snapshot(...) or None, "status": "ok" | "old" |
-    "missing"} of one ListTerminals call. An extension that lacks the
-    method (Reply.lacks, in any locale of the Shell) is older: "old"."""
+    "missing"} of one ListTerminals call, then, once it answered with a
+    terminal on one workspace, of GetWorkspaces for the colour and place
+    of each terminal's workspace (with_workspaces), whose failure
+    changes neither the snapshot's terminals nor the status. An
+    extension that lacks ListTerminals (Reply.lacks, in any locale of
+    the Shell) is older: "old"."""
     r = dbus.call("ListTerminals", timeout=CALL_TIMEOUT_SEC)
     if not r.ok:
         log(f"ListTerminals dbus: {r.stderr}")
@@ -147,6 +194,10 @@ def read_terminals(dbus, log):
     if snap is None:
         log(f"ListTerminals answer unreadable: {r.stdout}")
         return {"snap": None, "status": "missing"}
+    if any(t["workspace"] is not None for t in snap["terminals"]):
+        snap = with_workspaces(snap, workspace_marks(dbus, log))
+    else:
+        snap = with_workspaces(snap, {})
     return {"snap": snap, "status": "ok"}
 
 
@@ -201,8 +252,15 @@ def _find(ctx, tid):
 # ------------------------------------------------------------------ faces
 
 
-def _label(text):
-    return wrap_button_label(text, LABEL_CHARS, LABEL_LINES)
+def _label(text, place=""):
+    """`text` wrapped on LABEL_LINES lines; under `place`, a line of its
+    own, when there is one."""
+    if not place:
+        return wrap_button_label(text, LABEL_CHARS, LABEL_LINES)
+    return "\n".join((
+        wrap_button_label(place, LABEL_CHARS, 1),
+        wrap_button_label(text, LABEL_CHARS, LABEL_LINES - 1),
+    ))
 
 
 def _band(color):
@@ -227,16 +285,19 @@ def _frame(color):
 
 
 def terminal_face(t):
-    """The KeyFace of terminal `t`: its label on a shade of its colour,
-    under a band of it, or lighter and framed when it has the focus."""
-    color = t["color"] or colors.TERM_PLAIN
+    """The KeyFace of terminal `t`: its workspace's place ("ws_place")
+    over its label, on a shade of its workspace's colour ("ws_color";
+    its own colour, else TERM_PLAIN, without one), under a band of its
+    own colour, else of the background's; lighter and framed in the
+    band's colour when it has the focus. A `t` straight from
+    parse_snapshot, without both fields, has neither."""
+    base = t.get("ws_color") or t["color"] or colors.TERM_PLAIN
+    mark = t["color"] or base
+    text = _label(t["label"], t.get("ws_place", ""))
     if t["focused"]:
-        return KeyFace(
-            shade(color, FOCUSED_SHADE), _label(t["label"]),
-            extra_draw=_frame(color),
-        )
-    return KeyFace(shade(color, SHADE), _label(t["label"]),
-                   extra_draw=_band(color))
+        return KeyFace(shade(base, FOCUSED_SHADE), text,
+                       extra_draw=_frame(mark))
+    return KeyFace(shade(base, SHADE), text, extra_draw=_band(mark))
 
 
 def _unavailable(ctx):
