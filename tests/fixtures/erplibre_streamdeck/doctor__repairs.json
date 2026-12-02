@@ -22,7 +22,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/6",
+      "MORE\n1/7",
       null
      ],
      [
@@ -64,7 +64,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/6",
+      "MORE\n1/7",
       null
      ],
      [
@@ -104,7 +104,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/6",
+      "MORE\n1/7",
       null
      ],
      [
@@ -146,7 +146,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/6",
+      "MORE\n1/7",
       null
      ],
      [
@@ -360,120 +360,6 @@
     ]
    },
    {
-    "do": "press None",
-    "effects": [],
-    "files": {},
-    "page": "doctor",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "d77800",
-      "OTHER\nCOPY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "press None",
-    "effects": [],
-    "files": {},
-    "page": "doctor",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "d77800",
-      "OTHER\nCOPY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
-    ]
-   },
-   {
-    "do": "threads",
-    "effects": [],
-    "files": {},
-    "page": "doctor",
-    "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "d77800",
-      "OTHER\nCOPY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
-    ]
-   },
-   {
     "do": "loop 1",
     "effects": [],
     "files": {},
@@ -510,6 +396,161 @@
       null
      ]
     ]
+   },
+   {
+    "do": "press 1",
+    "effects": [],
+    "files": {},
+    "page": "doctor_confirm",
+    "screen": [
+     [
+      "b40000",
+      "CANCEL",
+      null
+     ],
+     [
+      "d77800",
+      "OTHER\nCOPY",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "00b428",
+      "OK\nRESTART",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 5",
+    "effects": [],
+    "files": {},
+    "page": "doctor_confirm",
+    "screen": [
+     [
+      "b40000",
+      "CANCEL",
+      null
+     ],
+     [
+      "d77800",
+      "OTHER\nCOPY",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "threads",
+    "effects": [
+     "<REPO>/.venv.erplibre/bin/python <REPO>/script/todo/erplibre_home_doctor.py --json",
+     "systemctl --user restart demo-deck.service"
+    ],
+    "files": {},
+    "page": "doctor_confirm",
+    "screen": [
+     [
+      "b40000",
+      "CANCEL",
+      null
+     ],
+     [
+      "d77800",
+      "OTHER\nCOPY",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [],
+    "files": {},
+    "page": "idle",
+    "screen": [
+     [
+      "0050a0",
+      "TILE",
+      "tile"
+     ],
+     [
+      "783c00",
+      "TIMER",
+      "timer"
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "642828",
+      "MIC\nN/A",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ]
+    ]
    }
   ],
   "4x2": [
@@ -538,7 +579,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/4",
+      "MORE\n1/5",
       null
      ],
      [
@@ -590,7 +631,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/4",
+      "MORE\n1/5",
       null
      ],
      [
@@ -640,7 +681,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/4",
+      "MORE\n1/5",
       null
      ],
      [
@@ -692,7 +733,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/4",
+      "MORE\n1/5",
       null
      ],
      [
@@ -956,6 +997,54 @@
      [
       "00c83c",
       "OK!",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [],
+    "files": {},
+    "page": "doctor",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "d77800",
+      "OTHER\nCOPY",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
       null
      ]
     ]
@@ -1920,6 +2009,89 @@
     ]
    },
    {
+    "do": "loop 1",
+    "effects": [],
+    "files": {},
+    "page": "doctor",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "d77800",
+      "OTHER\nCOPY",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
     "do": "press 1",
     "effects": [],
     "files": {},
@@ -2325,14 +2497,14 @@
       "surveillance"
      ],
      [
-      "14141e",
-      "",
-      null
+      "64325a",
+      "INFO",
+      "info"
      ],
      [
-      "14141e",
-      "",
-      null
+      "28463c",
+      "TERM",
+      "terminal"
      ],
      [
       "14141e",
@@ -2430,6 +2602,7 @@
     "do": "loop 1",
     "effects": [
      "gdbus GetWorkspaces",
+     "gdbus ListTerminals",
      "gdbus ListWindows",
      "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
@@ -2516,14 +2689,14 @@
       "surveillance"
      ],
      [
-      "14141e",
-      "",
-      null
+      "64325a",
+      "INFO",
+      "info"
      ],
      [
-      "14141e",
-      "",
-      null
+      "28463c",
+      "TERM\n0",
+      "terminal"
      ],
      [
       "14141e",
@@ -2704,14 +2877,14 @@
       "surveillance"
      ],
      [
-      "14141e",
-      "",
-      null
+      "64325a",
+      "INFO",
+      "info"
      ],
      [
-      "14141e",
-      "",
-      null
+      "28463c",
+      "TERM\n0",
+      "terminal"
      ],
      [
       "14141e",
@@ -2809,6 +2982,7 @@
     "do": "loop 1",
     "effects": [
      "gdbus GetWorkspaces",
+     "gdbus ListTerminals",
      "gdbus ListWindows",
      "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
@@ -2895,19 +3069,19 @@
       "surveillance"
      ],
      [
+      "64325a",
+      "INFO",
+      "info"
+     ],
+     [
+      "28463c",
+      "TERM\n0",
+      "terminal"
+     ],
+     [
       "be1e1e",
       "DOCTOR\n2",
       "doctor"
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
      ],
      [
       "14141e",
@@ -2997,7 +3171,7 @@
     ]
    },
    {
-    "do": "press 12",
+    "do": "press 14",
     "effects": [],
     "files": {},
     "page": "doctor",
@@ -3840,6 +4014,174 @@
     ]
    },
    {
+    "do": "loop 1",
+    "effects": [],
+    "files": {},
+    "page": "doctor",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "d77800",
+      "OTHER\nCOPY",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
     "do": "press 1",
     "effects": [],
     "files": {},
@@ -4431,14 +4773,14 @@
       "surveillance"
      ],
      [
-      "14141e",
-      "",
-      null
+      "64325a",
+      "INFO",
+      "info"
      ],
      [
-      "14141e",
-      "",
-      null
+      "28463c",
+      "TERM\n0",
+      "terminal"
      ],
      [
       "14141e",

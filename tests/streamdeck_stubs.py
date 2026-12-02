@@ -55,8 +55,9 @@ GOLDEN_UPDATE = "update-from-package"
 REPO_PLUGINS = frozenset(
     {
         "a11y", "bluetooth", "claude_sessions", "dev_reload", "doctor",
-        "layouts", "mpv_sessions", "resources", "sound", "surveillance",
-        "timers", "tiling", "todo_terminals", "translate", "workspaces",
+        "info", "layouts", "mpv_sessions", "resources", "sound", "surveillance",
+        "terminals", "timers", "tiling", "todo_terminals", "translate",
+        "workspaces",
     }
 )
 
@@ -736,6 +737,7 @@ class PackageTarget:
         "todo_session": ("todo_terminals", {"window_id": "window_id"}),
         "layout_delete_confirm": ("layouts", {"slot": "pending"}),
         "tiling": ("tiling", {"corner1": "corner1"}),
+        "terminal_menu": ("terminals", {"menu_id": "menu_id"}),
     }
     # page id -> (plugin id, function of the plugin module). goto calls
     # that function with the plugin's context in place of kernel.goto:
@@ -871,6 +873,10 @@ class Harness:
         self._stack.close()
         return False
 
+    def patch(self, target, name, value):
+        """Set `target.name` to `value` until the scenario ends."""
+        self._stack.enter_context(mock.patch.object(target, name, value))
+
     def _which(self, name, *args, **kw):
         return f"/usr/bin/{name}" if name in self.which else None
 
@@ -923,6 +929,15 @@ class Harness:
         self.target.press(key, True)
         self.target.press(key, False)
         self._step(f"press {key}")
+
+    def press_down(self, key):
+        """Press `key` and keep it down: a long press starts."""
+        self.target.press(key, True)
+        self._step(f"down {key}")
+
+    def release(self, key):
+        self.target.press(key, False)
+        self._step(f"up {key}")
 
     def press_face(self, text):
         """Press the key whose face shows `text` (first in key order)."""

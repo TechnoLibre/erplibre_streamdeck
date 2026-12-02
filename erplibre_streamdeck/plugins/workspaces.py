@@ -41,6 +41,7 @@ from erplibre_streamdeck.plugin import (
     PLUGIN_API, HomeButton, KeyFace, Page, Plugin, Poll, RepeatLog,
 )
 from erplibre_streamdeck.ui import colors, pager, render
+from erplibre_streamdeck.ui.colors import hex_color, shade
 from erplibre_streamdeck.ui.text import wrap_button_label
 
 PAGE = "workspaces"
@@ -68,22 +69,6 @@ _POLL_LOG = RepeatLog(_log, "Workspaces")
 
 
 # ------------------------------------------------------------------ model
-
-
-def hex_color(value):
-    """`#rrggbb` as an RGB tuple; None for anything else, the theme's
-    colour ('') included."""
-    if not isinstance(value, str) or len(value) != 7 or value[0] != "#":
-        return None
-    try:
-        return tuple(int(value[i : i + 2], 16) for i in (1, 3, 5))
-    except ValueError:
-        return None
-
-
-def shade(rgb, share):
-    """`rgb` with each component scaled by `share`, rounded."""
-    return tuple(round(c * share) for c in rgb)
 
 
 def parse_snapshot(data):

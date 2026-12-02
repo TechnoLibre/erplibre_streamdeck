@@ -1,6 +1,6 @@
 # Contract between the deck program and ERPLibre
 
-**Contract version: 1.3**
+**Contract version: 1.7**
 
 The deck program runs on its own (see `README.md`). ERPLibre also clones
 this repository at `script/stream_deck/deck/`, by Google Repo or by
@@ -178,7 +178,9 @@ deck flashes ERR, and key 0 of the controller prints a line.
      automatic layout; an invalid entry is skipped. Dials and the touch
      screen are outside format 1; the controller ignores the file.
    - `~/.config/erplibre-home/settings.json` (display style, accessibility,
-     `translator_*` keys and `resources_gauge`, the gauge style of the
+     `translator_*` keys, `layout_workspaces` and `layout_terminals`,
+     the two options of the layout page (booleans, true and false when
+     absent), and `resources_gauge`, the gauge style of the
      Resources page: `bar`, `ring` or `line`, any other value reading as
      `bar`) and `layouts.json` (window layouts): the deck's own, each
      replaced atomically. Another program that writes
@@ -257,7 +259,12 @@ deck flashes ERR, and key 0 of the controller prints a line.
      `extension_hot_exit`, `extension_reload`, `systemctl_user` (verbs
      `start`, `restart`, `reset-failed`) and `terminal`; `manual` is
      shown, never run. Without the file the Surveillance page shows
-     what the deck records itself, and the doctor tile never shows.
+     what the deck records itself, and the doctor tile never shows;
+   - the first line of `.erplibre-semver-version` (the ERPLibre release),
+     `.odoo-version` (the Odoo version) and `.erplibre-version` (the
+     active version, `odoo<X.Y>_python<version>`, whose `<X.Y>` stands
+     for the Odoo version when `.odoo-version` is missing), which the
+     Info page shows. A missing file reads N/A.
 2. **From the GNOME extension:** the D-Bus object `/org/gnome/Shell/
    Extensions/ERPLibreHome`, interface
    `org.gnome.Shell.Extensions.ERPLibreHome`, on `org.gnome.Shell`, and
@@ -271,11 +278,49 @@ deck flashes ERR, and key 0 of the controller prints a line.
    open. The Workspaces button and page read `GetWorkspaces`, rename
    with `RenameWorkspace(-1)` and switch with `ActivateWorkspace`
    (the extension's contract 1.7); with an older extension the button
-   reads EXT OLD and the page offers no workspace.
+   reads EXT OLD and the page offers no workspace. The tiling page tiles
+   with `TileWindow` and draws the focused window over its grid from
+   `GetFocusedWindowRect` (the extension's contract 1.8); with an older
+   extension it reads `GetFocusedWindowId`, `ListWindows` and
+   `GetMonitorGeometry` instead, the primary monitor's work area
+   standing for the window's. The Terminals button and pages read
+   `ListTerminals`, focus with `FocusWindowById`, rename with
+   `RenameTerminal` and colour with `SetTerminalColor` (the extension's
+   contract 1.9); with an older extension the button reads EXT OLD and
+   the page offers no terminal. The layout page saves the windows with
+   `CaptureLayout` and restores them with `RestoreLayout`, passing its
+   two options (the extension's contract 1.10), each window with its
+   screen, put back on that screen; with an older extension it saves
+   with `ListWindows` and restores with `ApplyLayout`, which always
+   moves the windows to their workspaces and reopens no terminal. The
+   Info page reads
+   the extension's GNOME state, version and directory with
+   `gnome-extensions info erplibre-home@technolibre.ca` (item 3), and
+   the `**Contract version: X.Y**` line of the `CONTRACT.md` in that
+   directory, which it compares with the 1.10 the deck relies on
+   (`erplibre_streamdeck.dbus.EXTENSION_CONTRACT`).
 3. **From GNOME Shell,** on `org.gnome.Shell.Extensions`, object
    `/org/gnome/Shell/Extensions`: `InstallRemoteExtension(uuid)`, whose
    consent dialog the user answers, and `EnableExtension(uuid)`, both
-   only on a repair the user confirmed on the deck.
+   only on a repair the user confirmed on the deck. The Info page also
+   runs, with a timeout of 5 s and `LC_ALL=C.UTF-8`, `gnome-extensions
+   info <uuid>` (the fields `Path:`, `Version:` and `State:`, the state
+   among `ACTIVE`, `INACTIVE`, `ERROR`, `OUT OF DATE`, or `ENABLED` and
+   `DISABLED` before GNOME 45; a failure that says the extension
+   "doesn't exist" reads absent) and `gnome-shell --version` (`GNOME
+   Shell <version>`), until it answers once, and `gnome-extensions list
+   --details`, with the same timeout and locale: one entry per installed
+   extension, separated by a blank line, a line holding its uuid at
+   column 0, then indented `Key: value` lines, `Name:` or else
+   `Description:` first, among which it reads `Name:`, `Enabled:`
+   (`Yes` or `No`) and `State:` (the states above, or a transient one
+   such as `ACTIVATING`); a line that is not a known key, such as the
+   rest of a multi-line description at column 0, continues the field
+   above it, and a missing `Name:` reads as the uuid. It only reads:
+   the deck enables or disables no extension from this list. Without
+   `gnome-extensions` the EXT key shows `?` and the SHELL EXT key N/A,
+   without `gnome-shell` the GNOME key shows N/A, and the rest of the
+   deck works.
 
 ## Changing this contract
 

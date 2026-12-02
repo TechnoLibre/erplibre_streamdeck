@@ -45,6 +45,10 @@ LABELS = {
         # Layout slot prompts
         'SAVE':       'ENREG',
         'EMPTY':      'VIDE',
+        'WKSP\nON':   'ESPACE\nOUI',
+        'WKSP\nOFF':  'ESPACE\nNON',
+        'TERM\nON':   'TERM\nOUI',
+        'TERM\nOFF':  'TERM\nNON',
         # Errors
         'NO\nEXT':    'EXT\nABS',
         'DECK\nTOO\nSMALL': 'DECK\nTROP\nPETIT',
@@ -82,7 +86,46 @@ LABELS = {
         # Workspaces: home button and page
         'WKSP':       'ESPACE',
         'WKSP\nN/A':  'ESPACE\nN/D',
-        'RENAME':     'RENOMMER',
+        'RENAME':     'NOMMER',
+        # Terminals: home button and menu
+        'TERM':       'TERM',
+        'TERM\nN/A':  'TERM\nN/D',
+        'NO\nCOLOR':  'SANS\nCOULEUR',
+        'NO\nTERMS':  'AUCUN\nTERM',
+        # Info: home button and page
+        'INFO':       'INFO',
+        'DECK':       'DECK',
+        'EXT':        'EXT',
+        'ERPLIBRE':   'ERPLIBRE',
+        'ODOO':       'ODOO',
+        'GNOME':      'GNOME',
+        'KERNEL':     'NOYAU',
+        'UPTIME':     'ALLUMÉ',
+        'LOAD':       'CHARGE',
+        'PROBLEMS':   'ALERTES',
+        'HOT':        'À CHAUD',
+        'ON':         'ACTIVE',
+        'OFF':        'INACTIVE',
+        'ERROR':      'ERREUR',
+        'OUTDATED':   'PÉRIMÉE',
+        'ABSENT':     'ABSENTE',
+        # Transient GNOME extension states (info.EXT_TRANSIENT)
+        'STARTING':   'DÉMARRE',
+        'STOPPING':   "S'ARRÊTE",
+        'LOADING':    'TÉLÉCH.',
+        'REMOVED':    'RETIRÉE',
+        'UNKNOWN':    'INCONNU',
+        'NEED':       'MIN',
+        'NO D-BUS':   'D-BUS ABS',
+        'SHELL EXT':  'EXT SHELL',
+        'NONE':       'AUCUNE',
+        # Counts of the SHELL EXT key: `{n}` is the number, at most two
+        # digits within a key's nine characters.
+        '{n} ON':     '{n} ACTIVE',
+        '{n} OFF':    '{n} INACT',
+        '{n} ERROR':  '{n} ERREUR',
+        'CPU':        'CPU',
+        'd':          'j',
         # Probe groups
         'TRACKER':    'SUIVI',
         'SERVICE':    'SERVICE',

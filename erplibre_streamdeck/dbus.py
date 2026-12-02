@@ -34,6 +34,11 @@ import subprocess
 from dataclasses import dataclass
 
 DEST = "org.gnome.Shell"
+# The extension's GNOME uuid, and the version of its contract the deck
+# relies on (CONTRACT.md, What the deck relies on, item 2): the newest
+# methods the deck calls are those of that version.
+EXTENSION_UUID = "erplibre-home@technolibre.ca"
+EXTENSION_CONTRACT = "1.10"
 PATH = "/org/gnome/Shell/Extensions/ERPLibreHome"
 IFACE = "org.gnome.Shell.Extensions.ERPLibreHome"
 SHELL_EXTENSIONS_DEST = "org.gnome.Shell.Extensions"

@@ -49,11 +49,13 @@ class Context:
         return i18n.t(label)
 
     def set_key(self, key, color, text="", icon=None, extra_draw=None):
-        """Paint one key; `color` may be a KeyFace."""
+        """Paint one key; `color` may be a KeyFace. The kernel keeps the
+        face, for the ring of a long press drawn over it."""
         if isinstance(color, KeyFace):
             color, text, icon, extra_draw = (
                 color.color, color.text, color.icon, color.extra_draw
             )
+        self._kernel.faces[key] = KeyFace(color, text, icon, extra_draw)
         render.set_key(
             self._kernel.deck, key, color, text, icon, extra_draw
         )
@@ -98,6 +100,11 @@ class Context:
         """The extension's D-Bus interface was present at the kernel's
         last check."""
         return self._kernel.dbus_ok
+
+    def has_page(self, page_id):
+        """A loaded plugin declares page `page_id`, so goto() shows it;
+        "idle", the home screen, always is."""
+        return page_id == "idle" or page_id in self._kernel.pages
 
     def goto(self, page_id):
         self._kernel.goto(page_id)

@@ -91,10 +91,10 @@ class SnapshotTest(unittest.TestCase):
         self.assertIsNone(W._active(snap))
 
     def test_colours(self):
-        self.assertEqual((255, 163, 72), W.hex_color("#ffa348"))
+        self.assertEqual((255, 163, 72), colors.hex_color("#ffa348"))
         for value in ("", "none", "#fff", "#gggggg", None, 7):
-            self.assertIsNone(W.hex_color(value))
-        self.assertEqual((40, 0, 100), W.shade((80, 1, 200), 0.5))
+            self.assertIsNone(colors.hex_color(value))
+        self.assertEqual((40, 0, 100), colors.shade((80, 1, 200), 0.5))
 
 
 class ReadTest(unittest.TestCase):

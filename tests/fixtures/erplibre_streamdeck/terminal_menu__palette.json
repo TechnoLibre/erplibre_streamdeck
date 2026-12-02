@@ -1,0 +1,7808 @@
+{
+ "format": 1,
+ "geometries": {
+  "3x2": [
+   {
+    "do": "boot",
+    "effects": [
+     "gdbus introspect"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "idle",
+    "screen": [
+     [
+      "0050a0",
+      "TILE",
+      "tile"
+     ],
+     [
+      "783c00",
+      "TIMER",
+      "timer"
+     ],
+     [
+      "465a82",
+      "MORE\n1/7",
+      null
+     ],
+     [
+      "642828",
+      "MIC\nN/A",
+      null
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
+      null
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ]
+    ]
+   },
+   {
+    "do": "goto terminal_menu",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "463c3c",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [
+     "gdbus ListTerminals"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         79,
+         79
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 5
+        }
+       ]
+      ]
+     ],
+     [
+      "465a82",
+      "MORE\n1/4",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 1",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         79,
+         79
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 5
+        }
+       ]
+      ]
+     ],
+     [
+      "465a82",
+      "MORE\n1/4",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "threads",
+    "effects": [
+     "gdbus RenameTerminal 12"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         79,
+         79
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 5
+        }
+       ]
+      ]
+     ],
+     [
+      "465a82",
+      "MORE\n1/4",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/4",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 3",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         79,
+         79
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 5
+        }
+       ]
+      ]
+     ],
+     [
+      "465a82",
+      "MORE\n1/4",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "threads",
+    "effects": [
+     "gdbus ListTerminals",
+     "gdbus SetTerminalColor 12 '#62a0ea'"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         79,
+         79
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 5
+        }
+       ]
+      ]
+     ],
+     [
+      "465a82",
+      "MORE\n1/4",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [
+     "gdbus ListTerminals"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         79,
+         79
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 5
+        }
+       ]
+      ]
+     ],
+     [
+      "465a82",
+      "MORE\n1/4",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 5",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n2/4",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [
+     "gdbus ListTerminals"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n2/4",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 2",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n2/4",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "threads",
+    "effects": [
+     "gdbus ListTerminals",
+     "gdbus SetTerminalColor 12 ''"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n2/4",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [
+     "gdbus ListTerminals"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n2/4",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 0",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminals",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         79,
+         11
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "4e545b",
+      "demo:\n~/src",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         79,
+         79
+        ],
+        {
+         "outline": [
+          120,
+          130,
+          140
+         ],
+         "width": 5
+        }
+       ]
+      ]
+     ],
+     [
+      "622720",
+      "Logs",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         79,
+         11
+        ],
+        {
+         "fill": [
+          246,
+          97,
+          81
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "303438",
+      "a very\nlong\nterminal…",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         79,
+         11
+        ],
+        {
+         "fill": [
+          120,
+          130,
+          140
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "465a82",
+      "MORE\n1/2",
+      null
+     ]
+    ]
+   }
+  ],
+  "4x2": [
+   {
+    "do": "boot",
+    "effects": [
+     "gdbus introspect"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "idle",
+    "screen": [
+     [
+      "0050a0",
+      "TILE",
+      "tile"
+     ],
+     [
+      "783c00",
+      "TIMER",
+      "timer"
+     ],
+     [
+      "a02878",
+      "DEV\nRELOAD",
+      "dev_reload"
+     ],
+     [
+      "465a82",
+      "MORE\n1/5",
+      null
+     ],
+     [
+      "642828",
+      "MIC\nN/A",
+      null
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
+      null
+     ],
+     [
+      "d4a017",
+      "Refactor the demo",
+      "robot"
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ]
+    ]
+   },
+   {
+    "do": "goto terminal_menu",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "28463c",
+      "TERM",
+      "terminal"
+     ],
+     [
+      "463c3c",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [
+     "gdbus ListTerminals"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         17
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         119
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 7
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/3",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 2",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         17
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         119
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 7
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/3",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "threads",
+    "effects": [
+     "gdbus RenameTerminal 12"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         17
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         119
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 7
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/3",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         119
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 7
+        }
+       ]
+      ]
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/3",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 4",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         17
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         119
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 7
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/3",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "threads",
+    "effects": [
+     "gdbus ListTerminals",
+     "gdbus SetTerminalColor 12 '#62a0ea'"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         17
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         119
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 7
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/3",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [
+     "gdbus ListTerminals"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         17
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         119
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 7
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/3",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 7",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         17
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n2/3",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [
+     "gdbus ListTerminals"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         17
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n2/3",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 3",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         17
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n2/3",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "threads",
+    "effects": [
+     "gdbus ListTerminals",
+     "gdbus SetTerminalColor 12 ''"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         17
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n2/3",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [
+     "gdbus ListTerminals"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         17
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n2/3",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 0",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminals",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         17
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "4e545b",
+      "demo:\n~/src",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         119
+        ],
+        {
+         "outline": [
+          120,
+          130,
+          140
+         ],
+         "width": 7
+        }
+       ]
+      ]
+     ],
+     [
+      "622720",
+      "Logs",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         17
+        ],
+        {
+         "fill": [
+          246,
+          97,
+          81
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "303438",
+      "a very\nlong\nterminal…",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         17
+        ],
+        {
+         "fill": [
+          120,
+          130,
+          140
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "303438",
+      "notes",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         17
+        ],
+        {
+         "fill": [
+          120,
+          130,
+          140
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "303438",
+      "Console",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         119,
+         17
+        ],
+        {
+         "fill": [
+          120,
+          130,
+          140
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   }
+  ],
+  "5x3": [
+   {
+    "do": "boot",
+    "effects": [
+     "gdbus introspect"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "idle",
+    "screen": [
+     [
+      "0050a0",
+      "TILE",
+      "tile"
+     ],
+     [
+      "783c00",
+      "TIMER",
+      "timer"
+     ],
+     [
+      "a02878",
+      "DEV\nRELOAD",
+      "dev_reload"
+     ],
+     [
+      "643cb4",
+      "SOUND",
+      "sound"
+     ],
+     [
+      "509650",
+      "LAYOUT",
+      "layout"
+     ],
+     [
+      "b4a03c",
+      "A11Y",
+      "a11y"
+     ],
+     [
+      "0064c8",
+      "BT",
+      "bt"
+     ],
+     [
+      "a05ac8",
+      "TRANSL",
+      "translator"
+     ],
+     [
+      "783c00",
+      "TODO",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/2",
+      null
+     ],
+     [
+      "642828",
+      "MIC\nN/A",
+      null
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
+      null
+     ],
+     [
+      "d4a017",
+      "Refactor the demo",
+      "robot"
+     ],
+     [
+      "00838f",
+      "Write the demo",
+      "robot"
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ]
+    ]
+   },
+   {
+    "do": "goto terminal_menu",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "28463c",
+      "TERM",
+      "terminal"
+     ],
+     [
+      "463c3c",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [
+     "gdbus ListTerminals"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         10
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         71
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 4
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "cdab8f",
+      "",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 2",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         10
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         71
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 4
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "cdab8f",
+      "",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "threads",
+    "effects": [
+     "gdbus RenameTerminal 12"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         10
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         71
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 4
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "cdab8f",
+      "",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         71
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 4
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "cdab8f",
+      "",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 4",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         10
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         71
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 4
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "cdab8f",
+      "",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "threads",
+    "effects": [
+     "gdbus ListTerminals",
+     "gdbus SetTerminalColor 12 '#62a0ea'"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         10
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         71
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 4
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "cdab8f",
+      "",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [
+     "gdbus ListTerminals"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         10
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         71
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 4
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "cdab8f",
+      "",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 3",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         10
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         71
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 4
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "cdab8f",
+      "",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "threads",
+    "effects": [
+     "gdbus ListTerminals",
+     "gdbus SetTerminalColor 12 ''"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         10
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         71
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 4
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "cdab8f",
+      "",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [
+     "gdbus ListTerminals"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         10
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         71
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 4
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "cdab8f",
+      "",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 0",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminals",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         10
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "4e545b",
+      "demo:\n~/src",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         71
+        ],
+        {
+         "outline": [
+          120,
+          130,
+          140
+         ],
+         "width": 4
+        }
+       ]
+      ]
+     ],
+     [
+      "622720",
+      "Logs",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         10
+        ],
+        {
+         "fill": [
+          246,
+          97,
+          81
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "303438",
+      "a very\nlong\nterminal…",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         10
+        ],
+        {
+         "fill": [
+          120,
+          130,
+          140
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "303438",
+      "notes",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         10
+        ],
+        {
+         "fill": [
+          120,
+          130,
+          140
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "303438",
+      "Console",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         71,
+         10
+        ],
+        {
+         "fill": [
+          120,
+          130,
+          140
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   }
+  ],
+  "8x4": [
+   {
+    "do": "boot",
+    "effects": [
+     "gdbus introspect"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "idle",
+    "screen": [
+     [
+      "0050a0",
+      "TILE",
+      "tile"
+     ],
+     [
+      "783c00",
+      "TIMER",
+      "timer"
+     ],
+     [
+      "a02878",
+      "DEV\nRELOAD",
+      "dev_reload"
+     ],
+     [
+      "643cb4",
+      "SOUND",
+      "sound"
+     ],
+     [
+      "509650",
+      "LAYOUT",
+      "layout"
+     ],
+     [
+      "b4a03c",
+      "A11Y",
+      "a11y"
+     ],
+     [
+      "0064c8",
+      "BT",
+      "bt"
+     ],
+     [
+      "a05ac8",
+      "TRANSL",
+      "translator"
+     ],
+     [
+      "783c00",
+      "TODO",
+      null
+     ],
+     [
+      "3c5a78",
+      "WKSP",
+      null
+     ],
+     [
+      "1e786e",
+      "RSRC",
+      "resources"
+     ],
+     [
+      "32466e",
+      "SURV",
+      "surveillance"
+     ],
+     [
+      "64325a",
+      "INFO",
+      "info"
+     ],
+     [
+      "28463c",
+      "TERM",
+      "terminal"
+     ],
+     [
+      "2864b4",
+      "Demo\nstream",
+      null
+     ],
+     [
+      "d4a017",
+      "Refactor the demo",
+      "robot"
+     ],
+     [
+      "00838f",
+      "Write the demo",
+      "robot"
+     ],
+     [
+      "8c5a32",
+      "TODO 1",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "642828",
+      "MIC\nN/A",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "009650",
+      "*\n1",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "goto terminal_menu",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "28463c",
+      "TERM",
+      "terminal"
+     ],
+     [
+      "463c3c",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [
+     "gdbus ListTerminals"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         13
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         95
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 6
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "cdab8f",
+      "",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 2",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         13
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         95
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 6
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "cdab8f",
+      "",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "threads",
+    "effects": [
+     "gdbus RenameTerminal 12"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         13
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         95
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 6
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "cdab8f",
+      "",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         95
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 6
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 4",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         13
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         95
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 6
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "cdab8f",
+      "",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "threads",
+    "effects": [
+     "gdbus ListTerminals",
+     "gdbus SetTerminalColor 12 '#62a0ea'"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         13
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         95
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 6
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "cdab8f",
+      "",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [
+     "gdbus ListTerminals"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         13
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         95
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 6
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "cdab8f",
+      "",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 3",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         13
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         95
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 6
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "cdab8f",
+      "",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "threads",
+    "effects": [
+     "gdbus ListTerminals",
+     "gdbus SetTerminalColor 12 ''"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         13
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "5a5a28",
+      "…",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         95
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 6
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "cdab8f",
+      "",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [
+     "gdbus ListTerminals"
+    ],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminal_menu",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         13
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "785a1e",
+      "RENAME",
+      null
+     ],
+     [
+      "3c3c46",
+      "NO\nCOLOR",
+      null
+     ],
+     [
+      "62a0ea",
+      "",
+      null
+     ],
+     [
+      "57e389",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         95
+        ],
+        {
+         "outline": [
+          20,
+          20,
+          20
+         ],
+         "width": 6
+        }
+       ]
+      ]
+     ],
+     [
+      "f8e45c",
+      "",
+      null
+     ],
+     [
+      "ffa348",
+      "",
+      null
+     ],
+     [
+      "f66151",
+      "",
+      null
+     ],
+     [
+      "c061cb",
+      "",
+      null
+     ],
+     [
+      "cdab8f",
+      "",
+      null
+     ],
+     [
+      "ffffff",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 0",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "terminals",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "235b37",
+      "Build",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         13
+        ],
+        {
+         "fill": [
+          87,
+          227,
+          137
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "4e545b",
+      "demo:\n~/src",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         95
+        ],
+        {
+         "outline": [
+          120,
+          130,
+          140
+         ],
+         "width": 6
+        }
+       ]
+      ]
+     ],
+     [
+      "622720",
+      "Logs",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         13
+        ],
+        {
+         "fill": [
+          246,
+          97,
+          81
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "303438",
+      "a very\nlong\nterminal…",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         13
+        ],
+        {
+         "fill": [
+          120,
+          130,
+          140
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "303438",
+      "notes",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         13
+        ],
+        {
+         "fill": [
+          120,
+          130,
+          140
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "303438",
+      "Console",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         0,
+         0,
+         95,
+         13
+        ],
+        {
+         "fill": [
+          120,
+          130,
+          140
+         ]
+        }
+       ]
+      ]
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   }
+  ]
+ },
+ "inputs": "FULL: 1 mpv (pid 1), 2 Claude sessions (awaiting_stop with a notification, working), 3 timers (2 running), 1 TODO terminal whose log ends on a 2-item menu, layout slot 1, sink 40 %, source muted, 2 sinks 1 source, bluetooth on with 2 paired 1 connected, 6 terminal windows (the second focused, two coloured)"
+}

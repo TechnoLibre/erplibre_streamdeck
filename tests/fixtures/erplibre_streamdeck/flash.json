@@ -51,7 +51,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/6",
+      "MORE\n1/7",
       null
      ],
      [
@@ -118,7 +118,7 @@
      ],
      [
       "465a82",
-      "MORE\n2/6",
+      "MORE\n2/7",
       null
      ],
      [
@@ -185,7 +185,7 @@
      ],
      [
       "465a82",
-      "MORE\n2/6",
+      "MORE\n2/7",
       null
      ],
      [
@@ -254,7 +254,7 @@
      ],
      [
       "465a82",
-      "MORE\n2/6",
+      "MORE\n2/7",
       null
      ],
      [
@@ -321,7 +321,7 @@
      ],
      [
       "465a82",
-      "MORE\n2/6",
+      "MORE\n2/7",
       null
      ],
      [
@@ -388,7 +388,7 @@
      ],
      [
       "465a82",
-      "MORE\n2/6",
+      "MORE\n2/7",
       null
      ],
      [
@@ -459,7 +459,7 @@
      ],
      [
       "465a82",
-      "MORE\n2/6",
+      "MORE\n2/7",
       null
      ],
      [
@@ -535,7 +535,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/4",
+      "MORE\n1/5",
       null
      ],
      [
@@ -612,7 +612,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/4",
+      "MORE\n1/5",
       null
      ],
      [
@@ -691,7 +691,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/4",
+      "MORE\n1/5",
       null
      ],
      [
@@ -926,7 +926,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/4",
+      "MORE\n1/5",
       null
      ],
      [
@@ -1733,6 +1733,16 @@
       "surveillance"
      ],
      [
+      "64325a",
+      "INFO",
+      "info"
+     ],
+     [
+      "28463c",
+      "TERM",
+      "terminal"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -1750,16 +1760,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -1930,6 +1930,16 @@
       "surveillance"
      ],
      [
+      "64325a",
+      "INFO",
+      "info"
+     ],
+     [
+      "28463c",
+      "TERM",
+      "terminal"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -1947,16 +1957,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -2129,6 +2129,16 @@
       "surveillance"
      ],
      [
+      "64325a",
+      "INFO",
+      "info"
+     ],
+     [
+      "28463c",
+      "TERM",
+      "terminal"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -2146,16 +2156,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -2326,6 +2326,16 @@
       "surveillance"
      ],
      [
+      "64325a",
+      "INFO",
+      "info"
+     ],
+     [
+      "28463c",
+      "TERM",
+      "terminal"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -2343,16 +2353,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -2523,6 +2523,16 @@
       "surveillance"
      ],
      [
+      "64325a",
+      "INFO",
+      "info"
+     ],
+     [
+      "28463c",
+      "TERM",
+      "terminal"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -2540,16 +2550,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -2628,6 +2628,7 @@
     "do": "loop 2",
     "effects": [
      "gdbus GetWorkspaces",
+     "gdbus ListTerminals",
      "gdbus ListWindows",
      "gdbus TrackerStatus",
      "wpctl get-volume @DEFAULT_AUDIO_SOURCE@"
@@ -2743,6 +2744,16 @@
       "surveillance"
      ],
      [
+      "64325a",
+      "INFO",
+      "info"
+     ],
+     [
+      "28463c",
+      "TERM\n6",
+      "terminal"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -2760,16 +2771,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -2846,5 +2847,5 @@
    }
   ]
  },
- "inputs": "FULL: 1 mpv (pid 1), 2 Claude sessions (awaiting_stop with a notification, working), 3 timers (2 running), 1 TODO terminal whose log ends on a 2-item menu, layout slot 1, sink 40 %, source muted, 2 sinks 1 source, bluetooth on with 2 paired 1 connected"
+ "inputs": "FULL: 1 mpv (pid 1), 2 Claude sessions (awaiting_stop with a notification, working), 3 timers (2 running), 1 TODO terminal whose log ends on a 2-item menu, layout slot 1, sink 40 %, source muted, 2 sinks 1 source, bluetooth on with 2 paired 1 connected, 6 terminal windows (the second focused, two coloured)"
 }

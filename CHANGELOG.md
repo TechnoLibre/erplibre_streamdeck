@@ -8,6 +8,88 @@ version that matters to ERPLibre and the GNOME extension is the one of
 ## [Unreleased]
 
 ### Added
+- The layout page saves and restores per screen: a save reads the
+  extension's `CaptureLayout`, which gives each window its screen
+  (connector, index, name, size) and its rectangle on it, and a load
+  calls `RestoreLayout`, which puts each window back on its own screen
+  even when the screens were rearranged, scales it to a screen of
+  another size, sends the windows of an absent screen to the primary
+  one, and restores the maximized and fullscreen states. Two toggles
+  beside BACK, kept in settings.json and passed with each call: WKSP
+  (`layout_workspaces`, on by default, what every load did before)
+  also restores the workspaces; TERM (`layout_terminals`, off by
+  default) records the terminals' folders and reopens a saved terminal
+  that is closed, in its folder. A filled slot previews one frame per
+  screen, laid out as the screens were, with its windows. With an
+  extension older than its contract 1.10 the page saves with
+  `ListWindows` and loads with `ApplyLayout`, as before; a slot saved
+  before restores and previews as it did. The deck now relies on the
+  extension's contract 1.10 (`dbus.EXTENSION_CONTRACT`); contract 1.7.
+- The Terminals button and pages, plugin `terminals`: the TERM home
+  button, on the new `terminal` icon, counts the terminal windows and
+  opens one key per window, in the extension's order (by workspace,
+  then window), its name or title on its colour, the focused one
+  framed; a tap focuses it. Holding a key 3 s, while a ring fills
+  around it, opens that window's menu; both act on the window the key
+  showed when pressed, even if the list moved meanwhile: RENAME (the extension's dialog),
+  NO COLOR and the extension's palette, the window itself on a deck of
+  8 keys or more. Read every second from the extension's
+  `ListTerminals` while shown, renamed with `RenameTerminal`, coloured
+  with `SetTerminalColor` (its contract 1.9); with an older extension
+  the button reads EXT OLD. The deck now relies on the extension's
+  contract 1.9 (`dbus.EXTENSION_CONTRACT`); the catalog gains
+  `plugin:terminals` and the `terminal` icon; contract 1.6.
+- Long presses, an addition to `PLUGIN_API` 1: a `Page` given `holds`
+  and `hold` shows a ring filling around a key held on it and calls
+  `hold` once the key has been down 3 s (`kernel.HOLD_SEC`); a release
+  before then reaches `handle` as a short press. A thread advances the
+  ring, so a loop pass stalled on a slow call does not freeze it. Key 0
+  never holds; a flash, a page change or another key cancels the hold.
+  Pages without them behave as before.
+- The tiling page draws the focused window over its grid: each key the
+  window covers, fully or in part, has the covered fraction of its face
+  filled with a light grey laid over the key's colour at 55 %, the `c,r`
+  label still on top, before the first corner and while the second is
+  picked; on the selected first corner, the covered fraction is
+  outlined in that grey instead. A poll reads the window every second while the page shows,
+  away from the lock, from the extension's `GetFocusedWindowRect` (its
+  contract 1.8); an extension that lacks it is read through
+  `GetFocusedWindowId`, `ListWindows` and `GetMonitorGeometry`, the
+  primary monitor's work area; without an answer no window shows.
+  Opening the page and a tile drop the last read. The deck now relies
+  on the extension's contract 1.8 (`dbus.EXTENSION_CONTRACT`, which the
+  Info page compares); contract 1.5.
+- The Info page, plugin `info`, home button INFO (after SURV): BACK,
+  then one key per item, MORE paging the items a small deck has no
+  room for. DECK shows the deck's contract version, the short commit of
+  its clone read from `.git` without running git, and HOT while the hot
+  reload watcher runs (RESTART, orange, when the watcher is off and the
+  checkout moved since start). EXT shows the extension's GNOME state
+  (`gnome-extensions info`), its version and the version of the
+  `CONTRACT.md` it ships, coloured like a Surveillance group, with NEED
+  1.7 when that contract is older than the 1.7 the deck relies on,
+  `c<X.Y> ≠1.7` when it has a newer major, NO D-BUS when its object is
+  missing. SHELL EXT counts the installed GNOME Shell extensions
+  (`gnome-extensions list --details`): the number ON, then the number
+  in ERROR or OUT OF DATE while enabled, red, or else the number OFF
+  (a turned off extension counts as OFF whatever its state); orange while
+  one is enabled but not active. A press opens the page
+  `info_extensions`: BACK, then one key per extension, enabled first
+  and then by name, MORE paging them, each with its name and state
+  (a transient one in a short word: STARTING, STOPPING, LOADING,
+  REMOVED), green, grey (disabled), orange or red; the page only
+  reads, a press
+  on an extension changes nothing. ERPLIBRE shows the checkout's
+  release and Odoo version; GNOME, Shell version and session type; KERNEL, UPTIME and
+  LOAD (orange from one runnable task per CPU, red from two); PROBLEMS,
+  the number open in the alert book, opens the Surveillance page.
+  `gnome-extensions info` and `gnome-extensions list --details` run
+  every 5 s, `gnome-shell --version` until it answers once, only while
+  the Info or the extensions page shows, away from the lock. `Context.has_page()` is added to `PLUGIN_API` 1, and
+  `dbus.EXTENSION_CONTRACT` states the extension's contract the deck
+  relies on. The deck now relies on the checkout's version files,
+  `gnome-extensions info`, `gnome-extensions list --details` and
+  `gnome-shell --version`; contract 1.4.
 - Hot reload of the deck program, module `hot_reload`: when a `.py`
   file of the package, of the user plugin directory or an imported
   module of the repository root or of the ERPLibre checkout's
@@ -90,6 +172,20 @@ version that matters to ERPLibre and the GNOME extension is the one of
   interpreter of the tests that run the real Stream Deck library.
 
 ### Changed
+- The Info page's EXT key writes an extension contract of a newer
+  major as `c<X.Y>≠1.10`, without the space, so the two-digit minor
+  still fits a line of the key; for the same reason its French NEED
+  label is MIN (`EXIGE 1.10` lost its last digit).
+- The French RENAME label is NOMMER: RENOMMER is one pixel wider than a
+  72 px key at the label size and lost its edges.
+- The tiling page counts down its idle timeout: the last key shows the
+  whole seconds left before the page goes home, 5 to 1, in its lower
+  right corner, and starts again at each press.
+- The tiling grid is striped by the parity of its rows and columns,
+  counted from 0 as the `c,r` labels show them: an even row is orange,
+  an odd row blue, and an even column the stronger shade of its row's
+  colour (`colors.GRID_EVEN_EVEN` to `colors.GRID_ODD_ODD`). The first
+  corner keeps `SELECTED`.
 - The TIMER home button is green while a tracker timer runs and brown
   otherwise; the home dashboard no longer adds a tile per running
   timer, and the timer page loses CLEAN DASH, which only hid those
@@ -133,6 +229,17 @@ version that matters to ERPLibre and the GNOME extension is the one of
 - The speech-to-text guide is `TRANSLATOR.md` (formerly `gpt.md`).
 
 ### Fixed
+- A press on a key past the deck's grid (the two touch points a Neo
+  reports as keys 8 and 9) reaches no page and leaves the last pressed
+  key as it was: on the tiling page it was a row below the grid, and
+  the window went past the bottom of the screen. The tiling page also
+  ignores such a key itself.
+- The TODO session page shows a TODO menu split into sections whole: a
+  blank line and a « ── title ── » line inside the numbered block no
+  longer end it, so only the entries of the last section showed. A
+  menu longer than the item keys pages behind MORE on the last of them
+  instead of losing its last entries, and starts again on its first
+  page when the menu changes.
 - A method an older extension lacks is now recognised whatever the
   Shell's locale (`Reply.lacks`: the D-Bus error name and the method it
   quotes, not the translated message), for Workspaces' EXT OLD and the

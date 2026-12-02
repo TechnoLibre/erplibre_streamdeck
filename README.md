@@ -4,6 +4,7 @@
 The deck program of ERPLibre Home for the Elgato Stream Deck: a small
 kernel that runs plugin pages (accessibility, Bluetooth, sound, window
 layouts, tiling, timers, Claude and mpv sessions, TODO terminals,
+terminal windows,
 speech-to-text translator, workstation resources, surveillance and
 doctor), the classic controller, the deck lock that
 lets one program at a time open the deck, and the translator. Every
@@ -110,8 +111,8 @@ erplibre_streamdeck/
 ├── ui/           # rendering, colours, gauges, i18n / rendu,
 │                 # couleurs, jauges, i18n
 └── plugins/      # a11y, bluetooth, claude_sessions, dev_reload,
-                  # doctor, layouts, mpv_sessions, resources, sound,
-                  # surveillance, tiling, timers, todo_terminals,
+                  # doctor, info, layouts, mpv_sessions, resources,
+                  # sound, surveillance, tiling, timers, todo_terminals,
                   # translate, workspaces
 ```
 
@@ -148,9 +149,26 @@ GEAR opens the gauge style: a vertical bar filled from the bottom (the default),
 The metrics come from ERPLibre's `script/todo/system_resources.py`, shared with TODO, read every 2 s while the page shows; it reads `/proc` and `/sys` only. nvidia-smi (every 4 s) and `nmcli networking connectivity` (every 30 s) run in a thread of the plugin, also only while the page shows, and only on a host that has them. On its own, without an ERPLibre checkout, the page shows CPU, RAM, DISK and NET as N/A, and the journal says why once.
 
 
+### Tiling page
+
+The TILE home button opens a grid in which every key stands for one cell of the work area of the focused window's monitor, labelled `column,row` from `0,0`. Press one corner, then the other: the extension tiles the focused window onto the box they span, out of fullscreen or maximized first, and the deck goes home with OK. Without a press for 5 s the page goes home on its own; the last key counts the seconds left in its lower right corner, from 5, starting again at each press. The keys are striped so the rows and columns read at a glance: counted from 0 as their labels show, an even row is orange, an odd row blue, and an even column the stronger shade of its row's colour. The focused window shows over the grid as a translucent grey, on the part of each key it covers, before the first corner and while the second is picked, outlined in that grey on the selected first corner; it is read every second while the page shows, from the extension's `GetFocusedWindowRect` (its contract 1.8), or, with an older extension, from `GetFocusedWindowId`, `ListWindows` and `GetMonitorGeometry`, which give the primary monitor only. A window whose application refuses a size as small as its box (a minimum size, frequent on the narrow cells of an XL or a Studio) ends larger, kept inside the work area by the extension. Five seconds without a press go home, and the keys a deck reports past its grid, such as a Neo's touch points, do nothing.
+
+
+### Layout page
+
+The LAYOUT home button opens three window layout slots: SAVE 1-3 record every window, LOAD 1-3 put them back, and DEL 1-3, on a deck of four rows, ask before emptying a slot; on the home screen of a deck of three rows or more, the three keys under LAYOUT load a slot directly. Each window is saved with its screen, identified by its connector (`DP-1`, `HDMI-1`…), and its rectangle on that screen: a load puts it back on that same screen even when the screens were rearranged or plugged into other ports in another order, scales it on a screen of another size, and sends the windows of a screen that is absent to the primary one. Maximized and fullscreen windows get that state back once their rectangle has settled. A filled LOAD key previews its slot: one frame per screen that held a window, laid out as the screens were, with its windows inside.
+
+Two toggles sit beside BACK, kept in `~/.config/erplibre-home/settings.json`: WKSP (`layout_workspaces`, on by default) also puts each window back on its workspace (or on every workspace, as saved); off, the windows stay on the workspaces they are on and only their screen and rectangle change. TERM (`layout_terminals`, off by default) makes a save also record which windows are terminals (ptyxis, GNOME Terminal, Console) and the folder of their shells, best effort, as the extension's terminals menu reads them; a load then reopens each saved terminal that is closed, with its terminal, in that folder, and places it like the others, while a terminal still open is only placed. The deck reads the windows with the extension's `CaptureLayout` and restores them with `RestoreLayout`, passing both options (its contract 1.10); with an older extension it uses `ListWindows` and `ApplyLayout`, which always restore the workspaces and reopen no terminal. A slot saved before the screens were recorded restores its windows at their saved coordinates, and previews them in one frame.
+
+
 ### Workspaces page
 
 The workspace home button shows the label the ERPLibre Home extension puts in the top bar for the active GNOME workspace, with its row or column prefix when the extension shows one (`R2 · Code`), on a dark shade of that workspace's colour under a band of the colour itself; it follows switches and renames within a second. Before the first read it shows WKSP; without the extension, WKSP N/A; with an extension older than its contract 1.7, EXT OLD. Its page has BACK, RENAME, which opens in GNOME Shell the same rename dialog as the extension's workspaces menu, for the active workspace, and one key per workspace in index order, its label on its colour, with that workspace's own row or column prefix when the extension shows one (`R1 · Mail`, `R2 · Code`), the active one lighter and framed; a press switches to that workspace. When the workspaces outnumber the keys, the last key is MORE, and the page opens on the screen that holds the active workspace. The workspaces are read from the extension's `GetWorkspaces` every second, only while the button or the page shows.
+
+
+### Terminals page
+
+The TERM home button, on a terminal icon, counts the terminal windows (ptyxis, GNOME Terminal, Console) and opens one key per window, in the order of the ERPLibre Home extension: by workspace, windows on every workspace last, then by window. Each key shows the window's name, or its title when it has none, on a dark shade of its colour under a band of the colour itself; the focused window is lighter and framed. A tap focuses the window. Holding a key 3 s, while a ring fills around it from 12 o'clock, opens that window's menu: BACK to the list, the window itself on a deck of 8 keys or more (a press focuses it), RENAME, which opens in GNOME Shell the same rename dialog as the extension's terminals menu, NO COLOR, and one key per colour of the extension's palette, the current one framed, MORE paging them on a small deck. A release before 3 s is a tap; another key pressed meanwhile cancels the hold. Both act on the window the key showed when pressed, even when the list has moved since; ERR when that window has closed. Names and colours are the extension's, shared with its terminals menu, and survive a restart of GNOME Shell. Before the first read the button shows TERM; without the extension, TERM N/A; with an extension older than its contract 1.9, EXT OLD. The windows are read from the extension's `ListTerminals` every second, only while the button or a terminals page shows; when the window of an open menu closes, the menu goes back to the list.
 
 
 ### Surveillance and doctor
@@ -160,6 +178,13 @@ The deck keeps an alert book: the problems open now and the history of the alert
 SURV, a permanent home key (also on the last key of the deck on every home page that does not show its button), is red while a broken problem is open, orange while only degraded ones are. Its page has one key per probe group (extension, tracker, service, settings, tools, translator, hooks, then each plugin that failed): dim when nothing is open, red or orange with the number of open problems otherwise. A group key opens, in the ERPLibre Home extension, the log of that group: its open problems with the commands that repair them, and its alerts. HIST shows the newest alerts, their age and group, one per key, and opens the whole history in the extension.
 
 The DOCTOR tile appears on the home dashboard only while an open problem has a repair the deck can run. Its page lists the open problems, red or orange; a problem opens a confirmation page: CANCEL, the problem (its log), and one key per repair, OK for those the deck runs. The tracker absent offers two: GNOME's own install dialog for the tracker alone (no sudo), or the whole set of suggested GNOME extensions in a terminal. A repair that needs sudo always runs in a terminal (ptyxis, gnome-terminal, kgx, then xterm) through the doctor's `--run-repair`, which shows the exact command and asks before running it; the password is typed there, never through the deck, and nothing uses pkexec. After a repair the doctor probes again: a solved problem disappears, one that needs a new session stays orange as RELOGIN.
+
+
+### Info page
+
+The INFO home button opens what runs: key 0 is BACK, then one key per item, in this order. DECK: the deck's contract version, the short commit of its clone, and HOT while the hot reload watcher runs, so the code of the working tree is the code on the deck; with the watcher off, RESTART in orange once the checkout has moved since the deck started. EXT: the ERPLibre Home extension's GNOME state (ON, OFF, ERROR, OUTDATED, ABSENT), its version and the version of its contract (`v1 c1.10`), dim green when all is well, orange with NEED 1.10 when its contract is older than the one the deck relies on, `c2.0≠1.10` when it has a newer major, or NO D-BUS when its D-Bus object does not answer, red when it does not run. SHELL EXT: every installed GNOME Shell extension, counted: the number ON, then the number in ERROR or OUT OF DATE while enabled in red when there is one, else the number OFF (a turned off extension counts as OFF, whatever its state); orange while one is enabled but not active. A press opens the extensions page: BACK returns to the Info page, then one key per extension, the enabled ones first, then by name, MORE paging them on a small deck; each key shows the extension's name on two lines and its state (ON, OFF, ERROR, OUTDATED, or a short word for a transient state: STARTING, STOPPING, LOADING, REMOVED), dim green when active, grey when disabled, red in error or out of date, orange otherwise. The page only reads: pressing an extension does not enable or disable it. ERPLIBRE: the checkout's release and Odoo version. GNOME: GNOME Shell's version and the session type. KERNEL, cut to fit a key, UPTIME, and LOAD, the 1-minute load with the CPU count, orange from one runnable task per CPU and red from two. PROBLEMS: the number of problems open in the alert book, coloured like SURV; a press opens the Surveillance page. When the items outnumber the keys, the last key is MORE.
+
+The page reads `gnome-extensions info`, the extension's `CONTRACT.md` and `gnome-extensions list --details` every 5 s while it or the extensions page shows, and `gnome-shell --version` until it answers once, only while the page shows and away from the deck's lock; the commit is read from the clone's `.git` without running git, the rest from `/proc` and the checkout's version files. Before the first read each item shows "…"; what cannot be read shows N/A (`?` for the extension's state without `gnome-extensions`), and the journal says why once.
 
 
 ### Home key layout (`keymap.json`)
@@ -317,6 +342,10 @@ PLUGIN = Plugin(
 #### Reporting problems
 
 `ctx.report(problem_id, severity="broken", message="", detail="", group=None)` opens a problem in the deck's alert book, shown on the Surveillance page; `"degraded"` is the milder severity, and `"ok"` resolves the problem. A report that repeats the open problem only refreshes it, so a poll may report on every pass. The id follows `[a-z][a-z0-9_.-]{0,63}`: one of the doctor's catalogue when the problem is one it knows, so the doctor offers its repair. `ctx.flash(False, reason)` also records the reason as an alert of the plugin, for 10 minutes; `grace=False` skips the 10 s D-Bus grace delay, for a failure that is not the extension's D-Bus. `ctx.alerts()` reads the book. These are additions to `PLUGIN_API` 1: a plugin that ignores them works as before.
+
+#### Long presses
+
+A page that passes `holds=` and `hold=` to `Page` gets long presses: a press of a key for which `holds(ctx, key)` is true shows a ring that fills around the key, and reaches `handle` only at the release, as a short press; held 3 s (`kernel.HOLD_SEC`), it calls `hold(ctx, key)` once instead, and the release that follows reaches no one. Key 0 never holds; a flash, a page change or another key cancels the hold. A page without them sees a press at once, as before. This too is an addition to `PLUGIN_API` 1.
 
 
 ## Translator

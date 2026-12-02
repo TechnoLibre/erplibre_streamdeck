@@ -138,6 +138,35 @@ def set_key(deck, key, color, text="", icon=None, extra_draw=None):
         pass
 
 
+# The ring of a long press: its width and its margin from the key's
+# edge, as shares of the key's side.
+HOLD_RING_WIDTH = 0.08
+HOLD_RING_MARGIN = 0.04
+
+
+def hold_ring(progress):
+    """extra_draw of the ring of a long press, `progress` from 0 to 1: a
+    dim full circle near the key's edge, and over it an arc in
+    colors.HOLD from 12 o'clock, clockwise, over that share of the
+    turn. The arc lies on a wider one in colors.HOLD_EDGE, so it stays
+    seen where it crosses a light face or band."""
+    progress = max(0.0, min(1.0, progress))
+
+    def draw_ring(draw, w, h):
+        side = min(w, h)
+        width = max(2, round(side * HOLD_RING_WIDTH))
+        m = round(side * HOLD_RING_MARGIN)
+        box = (m, m, w - 1 - m, h - 1 - m)
+        draw.ellipse(box, outline=colors.HOLD_TRACK, width=width)
+        if progress > 0:
+            end = -90 + 360 * progress
+            edge = (m - 1, m - 1, w - m, h - m)
+            draw.arc(edge, -90, end, fill=colors.HOLD_EDGE, width=width + 2)
+            draw.arc(box, -90, end, fill=colors.HOLD, width=width)
+
+    return draw_ring
+
+
 def too_small(ctx):
     """The page a deck too small for it shows: BACK on key 0, the
     warning in the middle key, the rest empty."""
