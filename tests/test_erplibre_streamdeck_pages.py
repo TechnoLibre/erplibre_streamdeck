@@ -67,6 +67,28 @@ WINDOWS = [
     {"id": "102", "wm_class": "Demo-browser", "title": "Demo page",
      "x": 960, "y": 0, "w": 960, "h": 540, "stacking": 2},
 ]
+# What CaptureLayout answers: WINDOWS with their screen, and a third
+# window on a second screen, right of the first.
+SCREEN_A = {"connector": "DP-1", "index": 0, "name": "Demo A",
+            "w": 1920, "h": 1080}
+SCREEN_B = {"connector": "DP-2", "index": 1, "name": "Demo B",
+            "w": 2560, "h": 1440}
+CAPTURED = [
+    dict(WINDOWS[0], monitor=0, workspace=0, maximized=0, fullscreen=False,
+         sticky=False, all_workspaces=False, screen=SCREEN_A,
+         rect={"x": 0, "y": 0, "w": 960, "h": 1080}, terminal="ptyxis",
+         cwds=["/srv/demo"]),
+    dict(WINDOWS[1], monitor=0, workspace=0, maximized=0, fullscreen=False,
+         sticky=False, all_workspaces=False, screen=SCREEN_A,
+         rect={"x": 960, "y": 0, "w": 960, "h": 540}, terminal=None,
+         cwds=[]),
+    {"id": "104", "wm_class": "Demo-editor", "title": "Draft",
+     "x": 1920, "y": 0, "w": 1280, "h": 1440, "stacking": 3, "monitor": 1,
+     "workspace": 1, "maximized": 0, "fullscreen": False, "sticky": False,
+     "all_workspaces": False, "screen": SCREEN_B,
+     "rect": {"x": 0, "y": 0, "w": 1280, "h": 1440}, "terminal": None,
+     "cwds": []},
+]
 # What layout slot 1 holds before any save: one window, unlike WINDOWS,
 # so a save over it shows in the file and the preview.
 SAVED_WINDOWS = [
@@ -150,7 +172,7 @@ DOCTOR_CMD = (
 )
 TRACKER_UUID = "demo-tracker@example.org"
 INFO = (
-    "INFO: EMPTY, the extension ACTIVE (version 3, contract 1.9), "
+    "INFO: EMPTY, the extension ACTIVE (version 3, contract 1.10), "
     "ERPLibre 0.42.0 on Odoo 17.0, GNOME Shell 47.3 on wayland, kernel "
     "6.1.0-99-demo, up 2 d 7 h, load 0.52 on 4 CPU, deck commit "
     "abc1234, hot reload on, then a failure of the timers plugin"
@@ -361,6 +383,7 @@ def _actions(h):
         json.dumps({"ok": True, "reason": "", "id": "t4"})))
     answer("gdbus HotReload", S.gvariant_string("reloaded"))
     answer("gdbus ApplyLayout", "(2,)\n")
+    answer("gdbus RestoreLayout", "(3,)\n")
     answer("gdbus ShowProbeLog", TRUE)
     answer("gdbus ShowAlertHistory", TRUE)
     answer("gdbus GetFocusedWindowId", S.gvariant_string("201"))
@@ -386,6 +409,7 @@ def empty_world(h):
     answer("gdbus ListTrackerTimers", S.gvariant_string("[]"))
     answer("gdbus TrackerStatus", tracker_status([]))
     answer("gdbus ListWindows", S.gvariant_string("[]"))
+    answer("gdbus CaptureLayout", S.gvariant_string("[]"))
     answer("gdbus GetWorkspaces", WORKSPACES_EMPTY)
     answer("gdbus ListTerminals", terminals_answer([]))
     answer("gdbus GetFocusedWindowRect", NO_FOCUS)
@@ -407,6 +431,7 @@ def full_world(h):
     answer("gdbus ListTrackerTimers", S.gvariant_string(json.dumps(TIMERS)))
     answer("gdbus TrackerStatus", tracker_status(TIMERS))
     answer("gdbus ListWindows", S.gvariant_string(json.dumps(WINDOWS)))
+    answer("gdbus CaptureLayout", S.gvariant_string(json.dumps(CAPTURED)))
     answer("gdbus GetWorkspaces", WORKSPACES_FULL)
     answer("gdbus ListTerminals", terminals_answer(TERMINALS))
     answer("wpctl get-volume @DEFAULT_AUDIO_SINK@", "Volume: 0.40\n")
@@ -542,7 +567,7 @@ def info_world(h):
     ext = S.SANDBOX / "tmp" / "ext"
     ext.mkdir(parents=True, exist_ok=True)
     (ext / "CONTRACT.md").write_text(
-        "# Contract\n\n**Contract version: 1.9**\n", encoding="utf-8"
+        "# Contract\n\n**Contract version: 1.10**\n", encoding="utf-8"
     )
     h.which |= {"gnome-extensions", "gnome-shell"}
     h.proc.answer(
@@ -831,7 +856,10 @@ class Scenarios:
             h.goto("layout")
             if h.deck.cols < 4 or h.deck.rows < 3:
                 return  # DECK TOO SMALL
-            tap_job(h, row(h, 1, 1))  # SAVE 1
+            tap(h, 1)  # WKSP: ON to OFF
+            tap(h, 2)  # TERM: OFF to ON
+            tap_job(h, row(h, 1, 1))  # SAVE 1, with the folders
+            h.loop(1)  # LOAD 1 previews the two screens it saved
             tap_job(h, row(h, 2, 1))  # LOAD 1
             tap(h, row(h, 2, 2))  # LOAD 2, an empty slot
             delete = row(h, 3, 1)  # DEL 1

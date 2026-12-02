@@ -18,9 +18,10 @@ for. Each key carries two or three short lines:
   OFF, ERROR, OUTDATED, ABSENT, `?` without an answer), and on a third
   line its metadata version and the version of the CONTRACT.md its Path
   holds (`v1 c1.7`); instead NEED <version> when that contract is older
-  than dbus.EXTENSION_CONTRACT, `c<have> ≠<need>` when it has a newer
-  MAJOR, NO D-BUS when the kernel's last check found its D-Bus object
-  missing. Coloured like a Surveillance group:
+  than dbus.EXTENSION_CONTRACT (French MIN, so `MIN 1.10` holds on one
+  line of a key), `c<have>≠<need>` when it has a newer MAJOR (no space,
+  so `c2.0≠1.10` holds too), NO D-BUS when the kernel's last check
+  found its D-Bus object missing. Coloured like a Surveillance group:
   dim green, orange (an older contract, no D-Bus object), red (not
   running).
 - ERPLIBRE: the checkout's release and Odoo version (read_erplibre),
@@ -499,7 +500,7 @@ def ext_face(ctx, ext, dbus_ok):
     if ext["status"] == "absent":
         detail = ""
     elif contract_newer(ext["contract"]):
-        detail = f"c{ext['contract']} ≠{dbus_mod.EXTENSION_CONTRACT}"
+        detail = f"c{ext['contract']}≠{dbus_mod.EXTENSION_CONTRACT}"
     elif contract_mismatch(ext["contract"]):
         detail = f"{t('NEED')} {dbus_mod.EXTENSION_CONTRACT}"
     elif not dbus_ok:

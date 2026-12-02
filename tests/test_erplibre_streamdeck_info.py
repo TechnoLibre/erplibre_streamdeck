@@ -452,11 +452,25 @@ class FacesTest(unittest.TestCase):
         )
         self.assertEqual(problems.state_color("degraded"), face.color)
 
+    def test_ext_contract_lines_whole_in_french(self):
+        with mock.patch.object(i18n, "LANG", "fr"):
+            for contract in ("1.0", "9.0"):
+                face = self.face("ext", _data(ext={"contract": contract}))
+                detail = face.text.split("\n")[2]
+                self.assertNotIn("…", detail)
+                self.assertTrue(
+                    detail.endswith(dbus_mod.EXTENSION_CONTRACT), detail
+                )
+            face = self.face("ext", _data(ext={"contract": "1.0"}))
+            self.assertEqual(
+                f"EXT\nACTIVE\nMIN {dbus_mod.EXTENSION_CONTRACT}", face.text
+            )
+
     def test_ext_newer_major_contract(self):
         newer = _data(ext={"contract": "9.0"})
         face = self.face("ext", newer)
         self.assertEqual(
-            f"EXT\nON\nc9.0 ≠{dbus_mod.EXTENSION_CONTRACT}", face.text
+            f"EXT\nON\nc9.0≠{dbus_mod.EXTENSION_CONTRACT}", face.text
         )
         self.assertEqual(problems.state_color("degraded"), face.color)
         self.assertTrue(I.contract_newer("9.0", "1.7"))

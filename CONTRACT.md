@@ -1,6 +1,6 @@
 # Contract between the deck program and ERPLibre
 
-**Contract version: 1.6**
+**Contract version: 1.7**
 
 The deck program runs on its own (see `README.md`). ERPLibre also clones
 this repository at `script/stream_deck/deck/`, by Google Repo or by
@@ -178,7 +178,9 @@ deck flashes ERR, and key 0 of the controller prints a line.
      automatic layout; an invalid entry is skipped. Dials and the touch
      screen are outside format 1; the controller ignores the file.
    - `~/.config/erplibre-home/settings.json` (display style, accessibility,
-     `translator_*` keys and `resources_gauge`, the gauge style of the
+     `translator_*` keys, `layout_workspaces` and `layout_terminals`,
+     the two options of the layout page (booleans, true and false when
+     absent), and `resources_gauge`, the gauge style of the
      Resources page: `bar`, `ring` or `line`, any other value reading as
      `bar`) and `layouts.json` (window layouts): the deck's own, each
      replaced atomically. Another program that writes
@@ -285,11 +287,17 @@ deck flashes ERR, and key 0 of the controller prints a line.
    `ListTerminals`, focus with `FocusWindowById`, rename with
    `RenameTerminal` and colour with `SetTerminalColor` (the extension's
    contract 1.9); with an older extension the button reads EXT OLD and
-   the page offers no terminal. The Info page reads
+   the page offers no terminal. The layout page saves the windows with
+   `CaptureLayout` and restores them with `RestoreLayout`, passing its
+   two options (the extension's contract 1.10), each window with its
+   screen, put back on that screen; with an older extension it saves
+   with `ListWindows` and restores with `ApplyLayout`, which always
+   moves the windows to their workspaces and reopens no terminal. The
+   Info page reads
    the extension's GNOME state, version and directory with
    `gnome-extensions info erplibre-home@technolibre.ca` (item 3), and
    the `**Contract version: X.Y**` line of the `CONTRACT.md` in that
-   directory, which it compares with the 1.9 the deck relies on
+   directory, which it compares with the 1.10 the deck relies on
    (`erplibre_streamdeck.dbus.EXTENSION_CONTRACT`).
 3. **From GNOME Shell,** on `org.gnome.Shell.Extensions`, object
    `/org/gnome/Shell/Extensions`: `InstallRemoteExtension(uuid)`, whose

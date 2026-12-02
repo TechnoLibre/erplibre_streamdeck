@@ -453,6 +453,16 @@
       null
      ],
      [
+      "0082aa",
+      "WKSP\nON",
+      null
+     ],
+     [
+      "3c3c3c",
+      "TERM\nOFF",
+      null
+     ],
+     [
       "14141e",
       "",
       null
@@ -460,6 +470,307 @@
      [
       "14141e",
       "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "b48c00",
+      "SAVE\n1",
+      null
+     ],
+     [
+      "b48c00",
+      "SAVE\n2",
+      null
+     ],
+     [
+      "b48c00",
+      "SAVE\n3",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "009650",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         2.0,
+         16.88,
+         70.0,
+         55.12
+        ],
+        {
+         "fill": [
+          60,
+          90,
+          130
+         ],
+         "outline": [
+          220,
+          220,
+          220
+         ],
+         "width": 1
+        }
+       ],
+       [
+        "text",
+        [
+         3,
+         1
+        ],
+        "1",
+        {
+         "fill": [
+          255,
+          220,
+          0
+         ],
+         "font": 14
+        }
+       ]
+      ]
+     ],
+     [
+      "3c3c3c",
+      "LOAD 2\nEMPTY",
+      null
+     ],
+     [
+      "3c3c3c",
+      "LOAD 3\nEMPTY",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 1",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_workspaces": false
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "layout",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "3c3c3c",
+      "WKSP\nOFF",
+      null
+     ],
+     [
+      "3c3c3c",
+      "TERM\nOFF",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "b48c00",
+      "SAVE\n1",
+      null
+     ],
+     [
+      "b48c00",
+      "SAVE\n2",
+      null
+     ],
+     [
+      "b48c00",
+      "SAVE\n3",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "009650",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         2.0,
+         16.88,
+         70.0,
+         55.12
+        ],
+        {
+         "fill": [
+          60,
+          90,
+          130
+         ],
+         "outline": [
+          220,
+          220,
+          220
+         ],
+         "width": 1
+        }
+       ],
+       [
+        "text",
+        [
+         3,
+         1
+        ],
+        "1",
+        {
+         "fill": [
+          255,
+          220,
+          0
+         ],
+         "font": 14
+        }
+       ]
+      ]
+     ],
+     [
+      "3c3c3c",
+      "LOAD 2\nEMPTY",
+      null
+     ],
+     [
+      "3c3c3c",
+      "LOAD 3\nEMPTY",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 2",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "layout",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "3c3c3c",
+      "WKSP\nOFF",
+      null
+     ],
+     [
+      "0082aa",
+      "TERM\nON",
       null
      ],
      [
@@ -588,6 +899,10 @@
        }
       }
      },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
+     },
      "STATE/erplibre-home/todo_terminals.json": [
       {
        "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
@@ -605,13 +920,13 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "3c3c3c",
+      "WKSP\nOFF",
       null
      ],
      [
-      "14141e",
-      "",
+      "0082aa",
+      "TERM\nON",
       null
      ],
      [
@@ -719,38 +1034,117 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ListWindows"
+     "gdbus CaptureLayout '{\"terminals\": true}'"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
        "1": {
-        "count": 2,
+        "count": 3,
         "saved_at": "<T>",
         "windows": [
          {
+          "all_workspaces": false,
+          "cwds": [
+           "/srv/demo"
+          ],
+          "fullscreen": false,
           "h": 1080,
           "id": "101",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 1080,
+           "w": 960,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 1,
+          "sticky": false,
+          "terminal": "ptyxis",
           "title": "TODO",
           "w": 960,
           "wm_class": "Demo-terminal",
+          "workspace": 0,
           "x": 0,
           "y": 0
          },
          {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
           "h": 540,
           "id": "102",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 540,
+           "w": 960,
+           "x": 960,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 2,
+          "sticky": false,
+          "terminal": null,
           "title": "Demo page",
           "w": 960,
           "wm_class": "Demo-browser",
+          "workspace": 0,
           "x": 960,
+          "y": 0
+         },
+         {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
+          "h": 1440,
+          "id": "104",
+          "maximized": 0,
+          "monitor": 1,
+          "rect": {
+           "h": 1440,
+           "w": 1280,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-2",
+           "h": 1440,
+           "index": 1,
+           "name": "Demo B",
+           "w": 2560
+          },
+          "stacking": 3,
+          "sticky": false,
+          "terminal": null,
+          "title": "Draft",
+          "w": 1280,
+          "wm_class": "Demo-editor",
+          "workspace": 1,
+          "x": 1920,
           "y": 0
          }
         ]
        }
       }
+     },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
      },
      "STATE/erplibre-home/todo_terminals.json": [
       {
@@ -769,13 +1163,13 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "3c3c3c",
+      "WKSP\nOFF",
       null
      ],
      [
-      "14141e",
-      "",
+      "0082aa",
+      "TERM\nON",
       null
      ],
      [
@@ -887,32 +1281,111 @@
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
        "1": {
-        "count": 2,
+        "count": 3,
         "saved_at": "<T>",
         "windows": [
          {
+          "all_workspaces": false,
+          "cwds": [
+           "/srv/demo"
+          ],
+          "fullscreen": false,
           "h": 1080,
           "id": "101",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 1080,
+           "w": 960,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 1,
+          "sticky": false,
+          "terminal": "ptyxis",
           "title": "TODO",
           "w": 960,
           "wm_class": "Demo-terminal",
+          "workspace": 0,
           "x": 0,
           "y": 0
          },
          {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
           "h": 540,
           "id": "102",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 540,
+           "w": 960,
+           "x": 960,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 2,
+          "sticky": false,
+          "terminal": null,
           "title": "Demo page",
           "w": 960,
           "wm_class": "Demo-browser",
+          "workspace": 0,
           "x": 960,
+          "y": 0
+         },
+         {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
+          "h": 1440,
+          "id": "104",
+          "maximized": 0,
+          "monitor": 1,
+          "rect": {
+           "h": 1440,
+           "w": 1280,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-2",
+           "h": 1440,
+           "index": 1,
+           "name": "Demo B",
+           "w": 2560
+          },
+          "stacking": 3,
+          "sticky": false,
+          "terminal": null,
+          "title": "Draft",
+          "w": 1280,
+          "wm_class": "Demo-editor",
+          "workspace": 1,
+          "x": 1920,
           "y": 0
          }
         ]
        }
       }
+     },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
      },
      "STATE/erplibre-home/todo_terminals.json": [
       {
@@ -936,8 +1409,8 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "0082aa",
+      "TERM\nON",
       null
      ],
      [
@@ -984,6 +1457,335 @@
       "00c83c",
       "OK!",
       null
+     ],
+     [
+      "3c3c3c",
+      "LOAD 2\nEMPTY",
+      null
+     ],
+     [
+      "3c3c3c",
+      "LOAD 3\nEMPTY",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 3,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "all_workspaces": false,
+          "cwds": [
+           "/srv/demo"
+          ],
+          "fullscreen": false,
+          "h": 1080,
+          "id": "101",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 1080,
+           "w": 960,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
+          "stacking": 1,
+          "sticky": false,
+          "terminal": "ptyxis",
+          "title": "TODO",
+          "w": 960,
+          "wm_class": "Demo-terminal",
+          "workspace": 0,
+          "x": 0,
+          "y": 0
+         },
+         {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
+          "h": 540,
+          "id": "102",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 540,
+           "w": 960,
+           "x": 960,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
+          "stacking": 2,
+          "sticky": false,
+          "terminal": null,
+          "title": "Demo page",
+          "w": 960,
+          "wm_class": "Demo-browser",
+          "workspace": 0,
+          "x": 960,
+          "y": 0
+         },
+         {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
+          "h": 1440,
+          "id": "104",
+          "maximized": 0,
+          "monitor": 1,
+          "rect": {
+           "h": 1440,
+           "w": 1280,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-2",
+           "h": 1440,
+           "index": 1,
+           "name": "Demo B",
+           "w": 2560
+          },
+          "stacking": 3,
+          "sticky": false,
+          "terminal": null,
+          "title": "Draft",
+          "w": 1280,
+          "wm_class": "Demo-editor",
+          "workspace": 1,
+          "x": 1920,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "layout",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "3c3c3c",
+      "WKSP\nOFF",
+      null
+     ],
+     [
+      "0082aa",
+      "TERM\nON",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "b48c00",
+      "SAVE\n1",
+      null
+     ],
+     [
+      "b48c00",
+      "SAVE\n2",
+      null
+     ],
+     [
+      "b48c00",
+      "SAVE\n3",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "009650",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         2.0,
+         25.07,
+         31.14,
+         41.46
+        ],
+        {
+         "fill": [
+          25,
+          25,
+          35
+         ],
+         "outline": [
+          150,
+          150,
+          150
+         ],
+         "width": 1
+        }
+       ],
+       [
+        "rectangle",
+        [
+         31.14,
+         25.07,
+         70.0,
+         46.93
+        ],
+        {
+         "fill": [
+          25,
+          25,
+          35
+         ],
+         "outline": [
+          150,
+          150,
+          150
+         ],
+         "width": 1
+        }
+       ],
+       [
+        "rectangle",
+        [
+         2.0,
+         25.07,
+         16.57,
+         41.46
+        ],
+        {
+         "fill": [
+          60,
+          90,
+          130
+         ],
+         "outline": [
+          220,
+          220,
+          220
+         ],
+         "width": 1
+        }
+       ],
+       [
+        "rectangle",
+        [
+         16.57,
+         25.07,
+         31.14,
+         33.27
+        ],
+        {
+         "fill": [
+          60,
+          90,
+          130
+         ],
+         "outline": [
+          220,
+          220,
+          220
+         ],
+         "width": 1
+        }
+       ],
+       [
+        "rectangle",
+        [
+         31.14,
+         25.07,
+         50.57,
+         46.93
+        ],
+        {
+         "fill": [
+          60,
+          90,
+          130
+         ],
+         "outline": [
+          220,
+          220,
+          220
+         ],
+         "width": 1
+        }
+       ],
+       [
+        "text",
+        [
+         3,
+         1
+        ],
+        "1",
+        {
+         "fill": [
+          255,
+          220,
+          0
+         ],
+         "font": 14
+        }
+       ]
+      ]
      ],
      [
       "3c3c3c",
@@ -1009,32 +1811,111 @@
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
        "1": {
-        "count": 2,
+        "count": 3,
         "saved_at": "<T>",
         "windows": [
          {
+          "all_workspaces": false,
+          "cwds": [
+           "/srv/demo"
+          ],
+          "fullscreen": false,
           "h": 1080,
           "id": "101",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 1080,
+           "w": 960,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 1,
+          "sticky": false,
+          "terminal": "ptyxis",
           "title": "TODO",
           "w": 960,
           "wm_class": "Demo-terminal",
+          "workspace": 0,
           "x": 0,
           "y": 0
          },
          {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
           "h": 540,
           "id": "102",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 540,
+           "w": 960,
+           "x": 960,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 2,
+          "sticky": false,
+          "terminal": null,
           "title": "Demo page",
           "w": 960,
           "wm_class": "Demo-browser",
+          "workspace": 0,
           "x": 960,
+          "y": 0
+         },
+         {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
+          "h": 1440,
+          "id": "104",
+          "maximized": 0,
+          "monitor": 1,
+          "rect": {
+           "h": 1440,
+           "w": 1280,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-2",
+           "h": 1440,
+           "index": 1,
+           "name": "Demo B",
+           "w": 2560
+          },
+          "stacking": 3,
+          "sticky": false,
+          "terminal": null,
+          "title": "Draft",
+          "w": 1280,
+          "wm_class": "Demo-editor",
+          "workspace": 1,
+          "x": 1920,
           "y": 0
          }
         ]
        }
       }
+     },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
      },
      "STATE/erplibre-home/todo_terminals.json": [
       {
@@ -1053,13 +1934,13 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "3c3c3c",
+      "WKSP\nOFF",
       null
      ],
      [
-      "14141e",
-      "",
+      "0082aa",
+      "TERM\nON",
       null
      ],
      [
@@ -1127,38 +2008,117 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ApplyLayout '[{\"id\": \"101\", \"wm_class\": \"Demo-terminal\", \"title\": \"TODO\", \"x\": 0, \"y\": 0, \"w\": 960, \"h\": 1080, \"stacking\": 1}, {\"id\": \"102\", \"wm_class\": \"Demo-browser\", \"title\": \"Demo page\", \"x\": 960, \"y\": 0, \"w\": 960, \"h\": 540, \"stacking\": 2}]'"
+     "gdbus RestoreLayout '{\"windows\": [{\"id\": \"101\", \"wm_class\": \"Demo-terminal\", \"title\": \"TODO\", \"x\": 0, \"y\": 0, \"w\": 960, \"h\": 1080, \"stacking\": 1, \"monitor\": 0, \"workspace\": 0, \"maximized\": 0, \"fullscreen\": false, \"sticky\": false, \"all_workspaces\": false, \"screen\": {\"connector\": \"DP-1\", \"index\": 0, \"name\": \"Demo A\", \"w\": 1920, \"h\": 1080}, \"rect\": {\"x\": 0, \"y\": 0, \"w\": 960, \"h\": 1080}, \"terminal\": \"ptyxis\", \"cwds\": [\"/srv/demo\"]}, {\"id\": \"102\", \"wm_class\": \"Demo-browser\", \"title\": \"Demo page\", \"x\": 960, \"y\": 0, \"w\": 960, \"h\": 540, \"stacking\": 2, \"monitor\": 0, \"workspace\": 0, \"maximized\": 0, \"fullscreen\": false, \"sticky\": false, \"all_workspaces\": false, \"screen\": {\"connector\": \"DP-1\", \"index\": 0, \"name\": \"Demo A\", \"w\": 1920, \"h\": 1080}, \"rect\": {\"x\": 960, \"y\": 0, \"w\": 960, \"h\": 540}, \"terminal\": null, \"cwds\": []}, {\"id\": \"104\", \"wm_class\": \"Demo-editor\", \"title\": \"Draft\", \"x\": 1920, \"y\": 0, \"w\": 1280, \"h\": 1440, \"stacking\": 3, \"monitor\": 1, \"workspace\": 1, \"maximized\": 0, \"fullscreen\": false, \"sticky\": false, \"all_workspaces\": false, \"screen\": {\"connector\": \"DP-2\", \"index\": 1, \"name\": \"Demo B\", \"w\": 2560, \"h\": 1440}, \"rect\": {\"x\": 0, \"y\": 0, \"w\": 1280, \"h\": 1440}, \"terminal\": null, \"cwds\": []}], \"workspaces\": false, \"terminals\": true}'"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
        "1": {
-        "count": 2,
+        "count": 3,
         "saved_at": "<T>",
         "windows": [
          {
+          "all_workspaces": false,
+          "cwds": [
+           "/srv/demo"
+          ],
+          "fullscreen": false,
           "h": 1080,
           "id": "101",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 1080,
+           "w": 960,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 1,
+          "sticky": false,
+          "terminal": "ptyxis",
           "title": "TODO",
           "w": 960,
           "wm_class": "Demo-terminal",
+          "workspace": 0,
           "x": 0,
           "y": 0
          },
          {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
           "h": 540,
           "id": "102",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 540,
+           "w": 960,
+           "x": 960,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 2,
+          "sticky": false,
+          "terminal": null,
           "title": "Demo page",
           "w": 960,
           "wm_class": "Demo-browser",
+          "workspace": 0,
           "x": 960,
+          "y": 0
+         },
+         {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
+          "h": 1440,
+          "id": "104",
+          "maximized": 0,
+          "monitor": 1,
+          "rect": {
+           "h": 1440,
+           "w": 1280,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-2",
+           "h": 1440,
+           "index": 1,
+           "name": "Demo B",
+           "w": 2560
+          },
+          "stacking": 3,
+          "sticky": false,
+          "terminal": null,
+          "title": "Draft",
+          "w": 1280,
+          "wm_class": "Demo-editor",
+          "workspace": 1,
+          "x": 1920,
           "y": 0
          }
         ]
        }
       }
+     },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
      },
      "STATE/erplibre-home/todo_terminals.json": [
       {
@@ -1177,13 +2137,13 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "3c3c3c",
+      "WKSP\nOFF",
       null
      ],
      [
-      "14141e",
-      "",
+      "0082aa",
+      "TERM\nON",
       null
      ],
      [
@@ -1255,32 +2215,111 @@
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
        "1": {
-        "count": 2,
+        "count": 3,
         "saved_at": "<T>",
         "windows": [
          {
+          "all_workspaces": false,
+          "cwds": [
+           "/srv/demo"
+          ],
+          "fullscreen": false,
           "h": 1080,
           "id": "101",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 1080,
+           "w": 960,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 1,
+          "sticky": false,
+          "terminal": "ptyxis",
           "title": "TODO",
           "w": 960,
           "wm_class": "Demo-terminal",
+          "workspace": 0,
           "x": 0,
           "y": 0
          },
          {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
           "h": 540,
           "id": "102",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 540,
+           "w": 960,
+           "x": 960,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 2,
+          "sticky": false,
+          "terminal": null,
           "title": "Demo page",
           "w": 960,
           "wm_class": "Demo-browser",
+          "workspace": 0,
           "x": 960,
+          "y": 0
+         },
+         {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
+          "h": 1440,
+          "id": "104",
+          "maximized": 0,
+          "monitor": 1,
+          "rect": {
+           "h": 1440,
+           "w": 1280,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-2",
+           "h": 1440,
+           "index": 1,
+           "name": "Demo B",
+           "w": 2560
+          },
+          "stacking": 3,
+          "sticky": false,
+          "terminal": null,
+          "title": "Draft",
+          "w": 1280,
+          "wm_class": "Demo-editor",
+          "workspace": 1,
+          "x": 1920,
           "y": 0
          }
         ]
        }
       }
+     },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
      },
      "STATE/erplibre-home/todo_terminals.json": [
       {
@@ -1299,13 +2338,13 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "3c3c3c",
+      "WKSP\nOFF",
       null
      ],
      [
-      "14141e",
-      "",
+      "0082aa",
+      "TERM\nON",
       null
      ],
      [
@@ -1377,32 +2416,111 @@
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
        "1": {
-        "count": 2,
+        "count": 3,
         "saved_at": "<T>",
         "windows": [
          {
+          "all_workspaces": false,
+          "cwds": [
+           "/srv/demo"
+          ],
+          "fullscreen": false,
           "h": 1080,
           "id": "101",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 1080,
+           "w": 960,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 1,
+          "sticky": false,
+          "terminal": "ptyxis",
           "title": "TODO",
           "w": 960,
           "wm_class": "Demo-terminal",
+          "workspace": 0,
           "x": 0,
           "y": 0
          },
          {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
           "h": 540,
           "id": "102",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 540,
+           "w": 960,
+           "x": 960,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 2,
+          "sticky": false,
+          "terminal": null,
           "title": "Demo page",
           "w": 960,
           "wm_class": "Demo-browser",
+          "workspace": 0,
           "x": 960,
+          "y": 0
+         },
+         {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
+          "h": 1440,
+          "id": "104",
+          "maximized": 0,
+          "monitor": 1,
+          "rect": {
+           "h": 1440,
+           "w": 1280,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-2",
+           "h": 1440,
+           "index": 1,
+           "name": "Demo B",
+           "w": 2560
+          },
+          "stacking": 3,
+          "sticky": false,
+          "terminal": null,
+          "title": "Draft",
+          "w": 1280,
+          "wm_class": "Demo-editor",
+          "workspace": 1,
+          "x": 1920,
           "y": 0
          }
         ]
        }
       }
+     },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
      },
      "STATE/erplibre-home/todo_terminals.json": [
       {
@@ -1421,13 +2539,13 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "3c3c3c",
+      "WKSP\nOFF",
       null
      ],
      [
-      "14141e",
-      "",
+      "0082aa",
+      "TERM\nON",
       null
      ],
      [
@@ -1734,6 +2852,16 @@
       null
      ],
      [
+      "0082aa",
+      "WKSP\nON",
+      null
+     ],
+     [
+      "3c3c3c",
+      "TERM\nOFF",
+      null
+     ],
+     [
       "14141e",
       "",
       null
@@ -1741,6 +2869,477 @@
      [
       "14141e",
       "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "b48c00",
+      "SAVE\n1",
+      null
+     ],
+     [
+      "b48c00",
+      "SAVE\n2",
+      null
+     ],
+     [
+      "b48c00",
+      "SAVE\n3",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "009650",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         2.0,
+         22.12,
+         94.0,
+         73.88
+        ],
+        {
+         "fill": [
+          60,
+          90,
+          130
+         ],
+         "outline": [
+          220,
+          220,
+          220
+         ],
+         "width": 1
+        }
+       ],
+       [
+        "text",
+        [
+         3,
+         1
+        ],
+        "1",
+        {
+         "fill": [
+          255,
+          220,
+          0
+         ],
+         "font": 14
+        }
+       ]
+      ]
+     ],
+     [
+      "3c3c3c",
+      "LOAD 2\nEMPTY",
+      null
+     ],
+     [
+      "3c3c3c",
+      "LOAD 3\nEMPTY",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "b40000",
+      "DEL 1",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 1",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_workspaces": false
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "layout",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "3c3c3c",
+      "WKSP\nOFF",
+      null
+     ],
+     [
+      "3c3c3c",
+      "TERM\nOFF",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "b48c00",
+      "SAVE\n1",
+      null
+     ],
+     [
+      "b48c00",
+      "SAVE\n2",
+      null
+     ],
+     [
+      "b48c00",
+      "SAVE\n3",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "009650",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         2.0,
+         22.12,
+         94.0,
+         73.88
+        ],
+        {
+         "fill": [
+          60,
+          90,
+          130
+         ],
+         "outline": [
+          220,
+          220,
+          220
+         ],
+         "width": 1
+        }
+       ],
+       [
+        "text",
+        [
+         3,
+         1
+        ],
+        "1",
+        {
+         "fill": [
+          255,
+          220,
+          0
+         ],
+         "font": 14
+        }
+       ]
+      ]
+     ],
+     [
+      "3c3c3c",
+      "LOAD 2\nEMPTY",
+      null
+     ],
+     [
+      "3c3c3c",
+      "LOAD 3\nEMPTY",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "b40000",
+      "DEL 1",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 2",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 1,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "h": 1080,
+          "id": "103",
+          "stacking": 1,
+          "title": "Notes",
+          "w": 1920,
+          "wm_class": "Demo-editor",
+          "x": 0,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "layout",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "3c3c3c",
+      "WKSP\nOFF",
+      null
+     ],
+     [
+      "0082aa",
+      "TERM\nON",
       null
      ],
      [
@@ -1954,6 +3553,10 @@
        }
       }
      },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
+     },
      "STATE/erplibre-home/todo_terminals.json": [
       {
        "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
@@ -1971,13 +3574,13 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "3c3c3c",
+      "WKSP\nOFF",
       null
      ],
      [
-      "14141e",
-      "",
+      "0082aa",
+      "TERM\nON",
       null
      ],
      [
@@ -2170,38 +3773,117 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ListWindows"
+     "gdbus CaptureLayout '{\"terminals\": true}'"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
        "1": {
-        "count": 2,
+        "count": 3,
         "saved_at": "<T>",
         "windows": [
          {
+          "all_workspaces": false,
+          "cwds": [
+           "/srv/demo"
+          ],
+          "fullscreen": false,
           "h": 1080,
           "id": "101",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 1080,
+           "w": 960,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 1,
+          "sticky": false,
+          "terminal": "ptyxis",
           "title": "TODO",
           "w": 960,
           "wm_class": "Demo-terminal",
+          "workspace": 0,
           "x": 0,
           "y": 0
          },
          {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
           "h": 540,
           "id": "102",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 540,
+           "w": 960,
+           "x": 960,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 2,
+          "sticky": false,
+          "terminal": null,
           "title": "Demo page",
           "w": 960,
           "wm_class": "Demo-browser",
+          "workspace": 0,
           "x": 960,
+          "y": 0
+         },
+         {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
+          "h": 1440,
+          "id": "104",
+          "maximized": 0,
+          "monitor": 1,
+          "rect": {
+           "h": 1440,
+           "w": 1280,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-2",
+           "h": 1440,
+           "index": 1,
+           "name": "Demo B",
+           "w": 2560
+          },
+          "stacking": 3,
+          "sticky": false,
+          "terminal": null,
+          "title": "Draft",
+          "w": 1280,
+          "wm_class": "Demo-editor",
+          "workspace": 1,
+          "x": 1920,
           "y": 0
          }
         ]
        }
       }
+     },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
      },
      "STATE/erplibre-home/todo_terminals.json": [
       {
@@ -2220,13 +3902,13 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "3c3c3c",
+      "WKSP\nOFF",
       null
      ],
      [
-      "14141e",
-      "",
+      "0082aa",
+      "TERM\nON",
       null
      ],
      [
@@ -2423,32 +4105,111 @@
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
        "1": {
-        "count": 2,
+        "count": 3,
         "saved_at": "<T>",
         "windows": [
          {
+          "all_workspaces": false,
+          "cwds": [
+           "/srv/demo"
+          ],
+          "fullscreen": false,
           "h": 1080,
           "id": "101",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 1080,
+           "w": 960,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 1,
+          "sticky": false,
+          "terminal": "ptyxis",
           "title": "TODO",
           "w": 960,
           "wm_class": "Demo-terminal",
+          "workspace": 0,
           "x": 0,
           "y": 0
          },
          {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
           "h": 540,
           "id": "102",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 540,
+           "w": 960,
+           "x": 960,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 2,
+          "sticky": false,
+          "terminal": null,
           "title": "Demo page",
           "w": 960,
           "wm_class": "Demo-browser",
+          "workspace": 0,
           "x": 960,
+          "y": 0
+         },
+         {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
+          "h": 1440,
+          "id": "104",
+          "maximized": 0,
+          "monitor": 1,
+          "rect": {
+           "h": 1440,
+           "w": 1280,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-2",
+           "h": 1440,
+           "index": 1,
+           "name": "Demo B",
+           "w": 2560
+          },
+          "stacking": 3,
+          "sticky": false,
+          "terminal": null,
+          "title": "Draft",
+          "w": 1280,
+          "wm_class": "Demo-editor",
+          "workspace": 1,
+          "x": 1920,
           "y": 0
          }
         ]
        }
       }
+     },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
      },
      "STATE/erplibre-home/todo_terminals.json": [
       {
@@ -2472,8 +4233,8 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "0082aa",
+      "TERM\nON",
       null
      ],
      [
@@ -2550,6 +4311,420 @@
       "00c83c",
       "OK!",
       null
+     ],
+     [
+      "3c3c3c",
+      "LOAD 2\nEMPTY",
+      null
+     ],
+     [
+      "3c3c3c",
+      "LOAD 3\nEMPTY",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "b40000",
+      "DEL 1",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [],
+    "files": {
+     "CONFIG/erplibre-home/layouts.json": {
+      "slots": {
+       "1": {
+        "count": 3,
+        "saved_at": "<T>",
+        "windows": [
+         {
+          "all_workspaces": false,
+          "cwds": [
+           "/srv/demo"
+          ],
+          "fullscreen": false,
+          "h": 1080,
+          "id": "101",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 1080,
+           "w": 960,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
+          "stacking": 1,
+          "sticky": false,
+          "terminal": "ptyxis",
+          "title": "TODO",
+          "w": 960,
+          "wm_class": "Demo-terminal",
+          "workspace": 0,
+          "x": 0,
+          "y": 0
+         },
+         {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
+          "h": 540,
+          "id": "102",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 540,
+           "w": 960,
+           "x": 960,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
+          "stacking": 2,
+          "sticky": false,
+          "terminal": null,
+          "title": "Demo page",
+          "w": 960,
+          "wm_class": "Demo-browser",
+          "workspace": 0,
+          "x": 960,
+          "y": 0
+         },
+         {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
+          "h": 1440,
+          "id": "104",
+          "maximized": 0,
+          "monitor": 1,
+          "rect": {
+           "h": 1440,
+           "w": 1280,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-2",
+           "h": 1440,
+           "index": 1,
+           "name": "Demo B",
+           "w": 2560
+          },
+          "stacking": 3,
+          "sticky": false,
+          "terminal": null,
+          "title": "Draft",
+          "w": 1280,
+          "wm_class": "Demo-editor",
+          "workspace": 1,
+          "x": 1920,
+          "y": 0
+         }
+        ]
+       }
+      }
+     },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
+     },
+     "STATE/erplibre-home/todo_terminals.json": [
+      {
+       "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
+       "name": "TODO 1",
+       "opened_at": 1799999000.0,
+       "window_id": "101"
+      }
+     ]
+    },
+    "page": "layout",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "3c3c3c",
+      "WKSP\nOFF",
+      null
+     ],
+     [
+      "0082aa",
+      "TERM\nON",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "b48c00",
+      "SAVE\n1",
+      null
+     ],
+     [
+      "b48c00",
+      "SAVE\n2",
+      null
+     ],
+     [
+      "b48c00",
+      "SAVE\n3",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "009650",
+      "",
+      null,
+      [
+       [
+        "rectangle",
+        [
+         2.0,
+         33.21,
+         41.43,
+         55.39
+        ],
+        {
+         "fill": [
+          25,
+          25,
+          35
+         ],
+         "outline": [
+          150,
+          150,
+          150
+         ],
+         "width": 1
+        }
+       ],
+       [
+        "rectangle",
+        [
+         41.43,
+         33.21,
+         94.0,
+         62.79
+        ],
+        {
+         "fill": [
+          25,
+          25,
+          35
+         ],
+         "outline": [
+          150,
+          150,
+          150
+         ],
+         "width": 1
+        }
+       ],
+       [
+        "rectangle",
+        [
+         2.0,
+         33.21,
+         21.71,
+         55.39
+        ],
+        {
+         "fill": [
+          60,
+          90,
+          130
+         ],
+         "outline": [
+          220,
+          220,
+          220
+         ],
+         "width": 1
+        }
+       ],
+       [
+        "rectangle",
+        [
+         21.71,
+         33.21,
+         41.43,
+         44.3
+        ],
+        {
+         "fill": [
+          60,
+          90,
+          130
+         ],
+         "outline": [
+          220,
+          220,
+          220
+         ],
+         "width": 1
+        }
+       ],
+       [
+        "rectangle",
+        [
+         41.43,
+         33.21,
+         67.71,
+         62.79
+        ],
+        {
+         "fill": [
+          60,
+          90,
+          130
+         ],
+         "outline": [
+          220,
+          220,
+          220
+         ],
+         "width": 1
+        }
+       ],
+       [
+        "text",
+        [
+         3,
+         1
+        ],
+        "1",
+        {
+         "fill": [
+          255,
+          220,
+          0
+         ],
+         "font": 14
+        }
+       ]
+      ]
      ],
      [
       "3c3c3c",
@@ -2630,32 +4805,111 @@
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
        "1": {
-        "count": 2,
+        "count": 3,
         "saved_at": "<T>",
         "windows": [
          {
+          "all_workspaces": false,
+          "cwds": [
+           "/srv/demo"
+          ],
+          "fullscreen": false,
           "h": 1080,
           "id": "101",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 1080,
+           "w": 960,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 1,
+          "sticky": false,
+          "terminal": "ptyxis",
           "title": "TODO",
           "w": 960,
           "wm_class": "Demo-terminal",
+          "workspace": 0,
           "x": 0,
           "y": 0
          },
          {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
           "h": 540,
           "id": "102",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 540,
+           "w": 960,
+           "x": 960,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 2,
+          "sticky": false,
+          "terminal": null,
           "title": "Demo page",
           "w": 960,
           "wm_class": "Demo-browser",
+          "workspace": 0,
           "x": 960,
+          "y": 0
+         },
+         {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
+          "h": 1440,
+          "id": "104",
+          "maximized": 0,
+          "monitor": 1,
+          "rect": {
+           "h": 1440,
+           "w": 1280,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-2",
+           "h": 1440,
+           "index": 1,
+           "name": "Demo B",
+           "w": 2560
+          },
+          "stacking": 3,
+          "sticky": false,
+          "terminal": null,
+          "title": "Draft",
+          "w": 1280,
+          "wm_class": "Demo-editor",
+          "workspace": 1,
+          "x": 1920,
           "y": 0
          }
         ]
        }
       }
+     },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
      },
      "STATE/erplibre-home/todo_terminals.json": [
       {
@@ -2674,13 +4928,13 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "3c3c3c",
+      "WKSP\nOFF",
       null
      ],
      [
-      "14141e",
-      "",
+      "0082aa",
+      "TERM\nON",
       null
      ],
      [
@@ -2833,38 +5087,117 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ApplyLayout '[{\"id\": \"101\", \"wm_class\": \"Demo-terminal\", \"title\": \"TODO\", \"x\": 0, \"y\": 0, \"w\": 960, \"h\": 1080, \"stacking\": 1}, {\"id\": \"102\", \"wm_class\": \"Demo-browser\", \"title\": \"Demo page\", \"x\": 960, \"y\": 0, \"w\": 960, \"h\": 540, \"stacking\": 2}]'"
+     "gdbus RestoreLayout '{\"windows\": [{\"id\": \"101\", \"wm_class\": \"Demo-terminal\", \"title\": \"TODO\", \"x\": 0, \"y\": 0, \"w\": 960, \"h\": 1080, \"stacking\": 1, \"monitor\": 0, \"workspace\": 0, \"maximized\": 0, \"fullscreen\": false, \"sticky\": false, \"all_workspaces\": false, \"screen\": {\"connector\": \"DP-1\", \"index\": 0, \"name\": \"Demo A\", \"w\": 1920, \"h\": 1080}, \"rect\": {\"x\": 0, \"y\": 0, \"w\": 960, \"h\": 1080}, \"terminal\": \"ptyxis\", \"cwds\": [\"/srv/demo\"]}, {\"id\": \"102\", \"wm_class\": \"Demo-browser\", \"title\": \"Demo page\", \"x\": 960, \"y\": 0, \"w\": 960, \"h\": 540, \"stacking\": 2, \"monitor\": 0, \"workspace\": 0, \"maximized\": 0, \"fullscreen\": false, \"sticky\": false, \"all_workspaces\": false, \"screen\": {\"connector\": \"DP-1\", \"index\": 0, \"name\": \"Demo A\", \"w\": 1920, \"h\": 1080}, \"rect\": {\"x\": 960, \"y\": 0, \"w\": 960, \"h\": 540}, \"terminal\": null, \"cwds\": []}, {\"id\": \"104\", \"wm_class\": \"Demo-editor\", \"title\": \"Draft\", \"x\": 1920, \"y\": 0, \"w\": 1280, \"h\": 1440, \"stacking\": 3, \"monitor\": 1, \"workspace\": 1, \"maximized\": 0, \"fullscreen\": false, \"sticky\": false, \"all_workspaces\": false, \"screen\": {\"connector\": \"DP-2\", \"index\": 1, \"name\": \"Demo B\", \"w\": 2560, \"h\": 1440}, \"rect\": {\"x\": 0, \"y\": 0, \"w\": 1280, \"h\": 1440}, \"terminal\": null, \"cwds\": []}], \"workspaces\": false, \"terminals\": true}'"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
        "1": {
-        "count": 2,
+        "count": 3,
         "saved_at": "<T>",
         "windows": [
          {
+          "all_workspaces": false,
+          "cwds": [
+           "/srv/demo"
+          ],
+          "fullscreen": false,
           "h": 1080,
           "id": "101",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 1080,
+           "w": 960,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 1,
+          "sticky": false,
+          "terminal": "ptyxis",
           "title": "TODO",
           "w": 960,
           "wm_class": "Demo-terminal",
+          "workspace": 0,
           "x": 0,
           "y": 0
          },
          {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
           "h": 540,
           "id": "102",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 540,
+           "w": 960,
+           "x": 960,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 2,
+          "sticky": false,
+          "terminal": null,
           "title": "Demo page",
           "w": 960,
           "wm_class": "Demo-browser",
+          "workspace": 0,
           "x": 960,
+          "y": 0
+         },
+         {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
+          "h": 1440,
+          "id": "104",
+          "maximized": 0,
+          "monitor": 1,
+          "rect": {
+           "h": 1440,
+           "w": 1280,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-2",
+           "h": 1440,
+           "index": 1,
+           "name": "Demo B",
+           "w": 2560
+          },
+          "stacking": 3,
+          "sticky": false,
+          "terminal": null,
+          "title": "Draft",
+          "w": 1280,
+          "wm_class": "Demo-editor",
+          "workspace": 1,
+          "x": 1920,
           "y": 0
          }
         ]
        }
       }
+     },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
      },
      "STATE/erplibre-home/todo_terminals.json": [
       {
@@ -2883,13 +5216,13 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "3c3c3c",
+      "WKSP\nOFF",
       null
      ],
      [
-      "14141e",
-      "",
+      "0082aa",
+      "TERM\nON",
       null
      ],
      [
@@ -3046,32 +5379,111 @@
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
        "1": {
-        "count": 2,
+        "count": 3,
         "saved_at": "<T>",
         "windows": [
          {
+          "all_workspaces": false,
+          "cwds": [
+           "/srv/demo"
+          ],
+          "fullscreen": false,
           "h": 1080,
           "id": "101",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 1080,
+           "w": 960,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 1,
+          "sticky": false,
+          "terminal": "ptyxis",
           "title": "TODO",
           "w": 960,
           "wm_class": "Demo-terminal",
+          "workspace": 0,
           "x": 0,
           "y": 0
          },
          {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
           "h": 540,
           "id": "102",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 540,
+           "w": 960,
+           "x": 960,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 2,
+          "sticky": false,
+          "terminal": null,
           "title": "Demo page",
           "w": 960,
           "wm_class": "Demo-browser",
+          "workspace": 0,
           "x": 960,
+          "y": 0
+         },
+         {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
+          "h": 1440,
+          "id": "104",
+          "maximized": 0,
+          "monitor": 1,
+          "rect": {
+           "h": 1440,
+           "w": 1280,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-2",
+           "h": 1440,
+           "index": 1,
+           "name": "Demo B",
+           "w": 2560
+          },
+          "stacking": 3,
+          "sticky": false,
+          "terminal": null,
+          "title": "Draft",
+          "w": 1280,
+          "wm_class": "Demo-editor",
+          "workspace": 1,
+          "x": 1920,
           "y": 0
          }
         ]
        }
       }
+     },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
      },
      "STATE/erplibre-home/todo_terminals.json": [
       {
@@ -3090,13 +5502,13 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "3c3c3c",
+      "WKSP\nOFF",
       null
      ],
      [
-      "14141e",
-      "",
+      "0082aa",
+      "TERM\nON",
       null
      ],
      [
@@ -3253,32 +5665,111 @@
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
        "1": {
-        "count": 2,
+        "count": 3,
         "saved_at": "<T>",
         "windows": [
          {
+          "all_workspaces": false,
+          "cwds": [
+           "/srv/demo"
+          ],
+          "fullscreen": false,
           "h": 1080,
           "id": "101",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 1080,
+           "w": 960,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 1,
+          "sticky": false,
+          "terminal": "ptyxis",
           "title": "TODO",
           "w": 960,
           "wm_class": "Demo-terminal",
+          "workspace": 0,
           "x": 0,
           "y": 0
          },
          {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
           "h": 540,
           "id": "102",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 540,
+           "w": 960,
+           "x": 960,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 2,
+          "sticky": false,
+          "terminal": null,
           "title": "Demo page",
           "w": 960,
           "wm_class": "Demo-browser",
+          "workspace": 0,
           "x": 960,
+          "y": 0
+         },
+         {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
+          "h": 1440,
+          "id": "104",
+          "maximized": 0,
+          "monitor": 1,
+          "rect": {
+           "h": 1440,
+           "w": 1280,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-2",
+           "h": 1440,
+           "index": 1,
+           "name": "Demo B",
+           "w": 2560
+          },
+          "stacking": 3,
+          "sticky": false,
+          "terminal": null,
+          "title": "Draft",
+          "w": 1280,
+          "wm_class": "Demo-editor",
+          "workspace": 1,
+          "x": 1920,
           "y": 0
          }
         ]
        }
       }
+     },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
      },
      "STATE/erplibre-home/todo_terminals.json": [
       {
@@ -3297,13 +5788,13 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "3c3c3c",
+      "WKSP\nOFF",
       null
      ],
      [
-      "14141e",
-      "",
+      "0082aa",
+      "TERM\nON",
       null
      ],
      [
@@ -3460,32 +5951,111 @@
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
        "1": {
-        "count": 2,
+        "count": 3,
         "saved_at": "<T>",
         "windows": [
          {
+          "all_workspaces": false,
+          "cwds": [
+           "/srv/demo"
+          ],
+          "fullscreen": false,
           "h": 1080,
           "id": "101",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 1080,
+           "w": 960,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 1,
+          "sticky": false,
+          "terminal": "ptyxis",
           "title": "TODO",
           "w": 960,
           "wm_class": "Demo-terminal",
+          "workspace": 0,
           "x": 0,
           "y": 0
          },
          {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
           "h": 540,
           "id": "102",
+          "maximized": 0,
+          "monitor": 0,
+          "rect": {
+           "h": 540,
+           "w": 960,
+           "x": 960,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-1",
+           "h": 1080,
+           "index": 0,
+           "name": "Demo A",
+           "w": 1920
+          },
           "stacking": 2,
+          "sticky": false,
+          "terminal": null,
           "title": "Demo page",
           "w": 960,
           "wm_class": "Demo-browser",
+          "workspace": 0,
           "x": 960,
+          "y": 0
+         },
+         {
+          "all_workspaces": false,
+          "cwds": [],
+          "fullscreen": false,
+          "h": 1440,
+          "id": "104",
+          "maximized": 0,
+          "monitor": 1,
+          "rect": {
+           "h": 1440,
+           "w": 1280,
+           "x": 0,
+           "y": 0
+          },
+          "screen": {
+           "connector": "DP-2",
+           "h": 1440,
+           "index": 1,
+           "name": "Demo B",
+           "w": 2560
+          },
+          "stacking": 3,
+          "sticky": false,
+          "terminal": null,
+          "title": "Draft",
+          "w": 1280,
+          "wm_class": "Demo-editor",
+          "workspace": 1,
+          "x": 1920,
           "y": 0
          }
         ]
        }
       }
+     },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
      },
      "STATE/erplibre-home/todo_terminals.json": [
       {
@@ -3667,6 +6237,10 @@
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {}
      },
+     "CONFIG/erplibre-home/settings.json": {
+      "layout_terminals": true,
+      "layout_workspaces": false
+     },
      "STATE/erplibre-home/todo_terminals.json": [
       {
        "log_path": "<SANDBOX>/home/.local/state/erplibre-home/todo/todo-demo.log",
@@ -3684,13 +6258,13 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "3c3c3c",
+      "WKSP\nOFF",
       null
      ],
      [
-      "14141e",
-      "",
+      "0082aa",
+      "TERM\nON",
       null
      ],
      [

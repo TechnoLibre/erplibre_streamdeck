@@ -45,6 +45,10 @@ LABELS = {
         # Layout slot prompts
         'SAVE':       'ENREG',
         'EMPTY':      'VIDE',
+        'WKSP\nON':   'ESPACE\nOUI',
+        'WKSP\nOFF':  'ESPACE\nNON',
+        'TERM\nON':   'TERM\nOUI',
+        'TERM\nOFF':  'TERM\nNON',
         # Errors
         'NO\nEXT':    'EXT\nABS',
         'DECK\nTOO\nSMALL': 'DECK\nTROP\nPETIT',
@@ -105,7 +109,7 @@ LABELS = {
         'ERROR':      'ERREUR',
         'OUTDATED':   'PÉRIMÉE',
         'ABSENT':     'ABSENTE',
-        'NEED':       'EXIGE',
+        'NEED':       'MIN',
         'NO D-BUS':   'D-BUS ABS',
         'CPU':        'CPU',
         'd':          'j',

@@ -8,6 +8,23 @@ version that matters to ERPLibre and the GNOME extension is the one of
 ## [Unreleased]
 
 ### Added
+- The layout page saves and restores per screen: a save reads the
+  extension's `CaptureLayout`, which gives each window its screen
+  (connector, index, name, size) and its rectangle on it, and a load
+  calls `RestoreLayout`, which puts each window back on its own screen
+  even when the screens were rearranged, scales it to a screen of
+  another size, sends the windows of an absent screen to the primary
+  one, and restores the maximized and fullscreen states. Two toggles
+  beside BACK, kept in settings.json and passed with each call: WKSP
+  (`layout_workspaces`, on by default, what every load did before)
+  also restores the workspaces; TERM (`layout_terminals`, off by
+  default) records the terminals' folders and reopens a saved terminal
+  that is closed, in its folder. A filled slot previews one frame per
+  screen, laid out as the screens were, with its windows. With an
+  extension older than its contract 1.10 the page saves with
+  `ListWindows` and loads with `ApplyLayout`, as before; a slot saved
+  before restores and previews as it did. The deck now relies on the
+  extension's contract 1.10 (`dbus.EXTENSION_CONTRACT`); contract 1.7.
 - The Terminals button and pages, plugin `terminals`: the TERM home
   button, on the new `terminal` icon, counts the terminal windows and
   opens one key per window, in the extension's order (by workspace,
@@ -143,6 +160,10 @@ version that matters to ERPLibre and the GNOME extension is the one of
   interpreter of the tests that run the real Stream Deck library.
 
 ### Changed
+- The Info page's EXT key writes an extension contract of a newer
+  major as `c<X.Y>≠1.10`, without the space, so the two-digit minor
+  still fits a line of the key; for the same reason its French NEED
+  label is MIN (`EXIGE 1.10` lost its last digit).
 - The French RENAME label is NOMMER: RENOMMER is one pixel wider than a
   72 px key at the label size and lost its edges.
 - The tiling page counts down its idle timeout: the last key shows the

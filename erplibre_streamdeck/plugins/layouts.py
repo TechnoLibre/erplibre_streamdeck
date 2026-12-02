@@ -1,7 +1,28 @@
 # © 2026 TechnoLibre (http://www.technolibre.ca)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
-"""Window layouts: three slots saved from and applied to the extension
-(ListWindows / ApplyLayout), stored in layouts.json."""
+"""Window layouts: three slots saved from and applied to the extension,
+stored in layouts.json.
+
+A save asks the extension's CaptureLayout for every window with its
+screen (connector, index, name, size) and its rectangle on that screen;
+a load hands the saved records to RestoreLayout, which puts each window
+back on its own screen even when the screens were rearranged. An
+extension older than its contract 1.10 lacks both: the save then reads
+ListWindows and the load calls ApplyLayout, as before.
+
+Two options, two toggle keys of the page, kept in settings.json and
+passed with each call:
+- `layout_workspaces` (default on, what every load did before it):
+  a load also puts each window back on its workspace; off, the windows
+  stay on the workspaces they are on;
+- `layout_terminals` (default off): a save also records the folder of
+  each terminal window's shells, and a load reopens a saved terminal
+  that is closed, in its folder, before placing it.
+
+The preview of a filled slot draws one frame per screen its windows
+were on, laid out as the screens were, each with its windows; a slot
+saved before the screens were recorded draws its windows in one
+frame."""
 
 import json
 import re
@@ -14,6 +35,12 @@ from erplibre_streamdeck.plugin import (
 from erplibre_streamdeck.ui import colors, render
 
 NUM_LAYOUT_SLOTS = 3
+
+# The keys of the two options in settings.json, and their defaults.
+WORKSPACES_SETTING = "layout_workspaces"
+TERMINALS_SETTING = "layout_terminals"
+DEFAULTS = {WORKSPACES_SETTING: True, TERMINALS_SETTING: False}
+DEFAULTS_OPTIONS = {"workspaces": True, "terminals": False}
 
 
 def _layouts_load():
@@ -28,41 +55,103 @@ def _layouts_save(data):
     jsonfile.write_atomic(paths.LAYOUTS_FILE, data)
 
 
-def _list_windows_dbus(dbus, log):
-    """Query the extension for all live windows. Returns list of dicts."""
+def _decode_windows(payload, log, method):
+    """The list a JSON answer holds; [] for anything else."""
     try:
-        r = dbus.call("ListWindows", timeout=3)
+        data = json.loads(payload) if payload else []
+    except ValueError as e:
+        log(f"{method} answer: {e}")
+        return []
+    return data if isinstance(data, list) else []
+
+
+def _list_windows_dbus(dbus, log, terminals=False):
+    """Every window, from CaptureLayout (with the terminals' folders
+    when `terminals`), or from ListWindows on an extension that lacks
+    it. Returns a list of dicts, [] on failure."""
+    try:
+        options = json.dumps({"terminals": bool(terminals)})
+        r = dbus.call("CaptureLayout", options, timeout=10)
+        if r.lacks("CaptureLayout"):
+            r = dbus.call("ListWindows", timeout=3)
+            method = "ListWindows"
+        else:
+            method = "CaptureLayout"
         if not r.ok:
-            log(f"ListWindows dbus: {r.stderr}")
+            log(f"{method} dbus: {r.stderr}")
             return []
-        payload = r.string
-        return json.loads(payload) if payload else []
+        return _decode_windows(r.string, log, method)
     except Exception as e:
         log(f"ListWindows error: {e}")
         return []
 
 
-def _apply_layout_dbus(dbus, log, windows):
-    """Apply a list of window records via D-Bus. Returns matched count."""
+def _matched(r):
+    m = re.search(r"\((-?\d+),\)", r.stdout.strip())
+    return int(m.group(1)) if m else 0
+
+
+def _apply_layout_dbus(dbus, log, windows, options=None):
+    """Restore window records via D-Bus: RestoreLayout with the options
+    ({workspaces, terminals}), or ApplyLayout on an extension that lacks
+    it, which always moves the windows to their workspaces. Returns the
+    number of windows the extension placed or reopens."""
+    opts = {**DEFAULTS_OPTIONS, **(options or {})}
     try:
-        payload = json.dumps(windows)
-        r = dbus.call("ApplyLayout", payload, timeout=10)
+        payload = json.dumps({
+            "windows": windows,
+            "workspaces": bool(opts["workspaces"]),
+            "terminals": bool(opts["terminals"]),
+        })
+        r = dbus.call("RestoreLayout", payload, timeout=10)
+        method = "RestoreLayout"
+        if r.lacks("RestoreLayout"):
+            r = dbus.call("ApplyLayout", json.dumps(windows), timeout=10)
+            method = "ApplyLayout"
         if not r.ok:
-            log(f"ApplyLayout dbus: {r.stderr}")
+            log(f"{method} dbus: {r.stderr}")
             return 0
-        m = re.search(r"\((\d+),\)", r.stdout.strip())
-        return int(m.group(1)) if m else 0
+        return _matched(r)
     except Exception as e:
         log(f"ApplyLayout error: {e}")
         return 0
 
 
-def _save_layout_slot(dbus, log, slot_id):
+def _options(ctx):
+    """{workspaces, terminals} from settings.json; a missing or
+    non-boolean value takes its default."""
+    data = ctx.settings.load()
+    if not isinstance(data, dict):
+        data = {}
+    out = {}
+    for setting, default in DEFAULTS.items():
+        value = data.get(setting)
+        out[setting] = value if isinstance(value, bool) else default
+    return {
+        "workspaces": out[WORKSPACES_SETTING],
+        "terminals": out[TERMINALS_SETTING],
+    }
+
+
+def _toggle(ctx, setting):
+    """Flips option `setting` in settings.json, reloaded right before,
+    so the other keys stay as they are."""
+    data = ctx.settings.load()
+    if not isinstance(data, dict):
+        data = {}
+    value = data.get(setting)
+    current = value if isinstance(value, bool) else DEFAULTS[setting]
+    data[setting] = not current
+    ctx.settings.save(data)
+
+
+def _save_layout_slot(dbus, log, slot_id, terminals=False):
     """Store the live windows in a slot of layouts.json; False when the
-    extension lists none. Runs outside the lock: only `dbus`, `log` and
-    the file, which the plugin's other callables cannot write while
-    this job keeps it busy."""
-    windows = _list_windows_dbus(dbus, log)
+    extension lists none. `terminals` asks for the terminals' folders.
+    Runs outside the lock: only `dbus`, `log` and the file, which the
+    plugin's other callables cannot write while this job keeps it
+    busy."""
+    windows = _list_windows_dbus(dbus, log, terminals)
     if not windows:
         return False
     data = _layouts_load()
@@ -84,10 +173,10 @@ def _slot_windows(slot_id):
     return slot.get("windows") or []
 
 
-def _load_layout(dbus, log, windows):
-    """ApplyLayout on saved window records; True when one matched. Runs
+def _load_layout(dbus, log, windows, options=None):
+    """Restore saved window records; True when one was placed. Runs
     outside the lock: only `dbus` and `log`."""
-    return _apply_layout_dbus(dbus, log, windows) > 0
+    return _apply_layout_dbus(dbus, log, windows, options) > 0
 
 
 def _flash_then(reason):
@@ -113,8 +202,10 @@ def _start_load(ctx, slot, reason):
         ctx.render()
         return
     dbus, log = ctx.dbus, ctx.log
+    options = _options(ctx)
     ctx.run_blocking(
-        lambda: _load_layout(dbus, log, windows), _flash_then(reason)
+        lambda: _load_layout(dbus, log, windows, options),
+        _flash_then(reason),
     )
 
 
@@ -128,52 +219,117 @@ def _delete_layout_slot(slot_id):
     return True
 
 
-def _draw_layout_preview(draw, w, h, windows, slot_num=None):
-    """Render a thumbnail of saved layout windows on a button-sized canvas.
-    Bounding box is computed from the windows themselves to keep the
-    preview readable even when only a sub-region of the screen is used."""
-    if not windows:
-        return
-    margin = 2
+WINDOW_OUTLINE = (220, 220, 220)
+WINDOW_FILL = (60, 90, 130)
+SCREEN_OUTLINE = (150, 150, 150)
+SCREEN_FILL = (25, 25, 35)
+
+
+def _screen_key(win):
+    """The identity of a record's screen: its connector, else its index;
+    None for a record without a screen of known size."""
+    screen = win.get("screen")
+    rect = win.get("rect")
+    if not isinstance(screen, dict) or not isinstance(rect, dict):
+        return None
+    if not screen.get("w") or not screen.get("h"):
+        return None
+    return screen.get("connector") or f"#{screen.get('index')}"
+
+
+def screens_of(windows):
+    """The screens of saved records, as {key: (x, y, w, h)}: each
+    screen's origin is its window's absolute position less its position
+    on the screen. None when a record has no screen (a slot saved before
+    the screens were recorded)."""
+    screens = {}
+    for win in windows:
+        key = _screen_key(win)
+        if key is None:
+            return None
+        rect = win["rect"]
+        screen = win["screen"]
+        screens.setdefault(key, (
+            win.get("x", 0) - rect.get("x", 0),
+            win.get("y", 0) - rect.get("y", 0),
+            screen["w"], screen["h"],
+        ))
+    return screens
+
+
+def _fit(boxes, w, h, margin):
+    """Scale and offset that fit the union of `boxes` ((x, y, w, h))
+    centred in a w x h canvas less `margin`: (scale, ox, oy, bx0,
+    by0)."""
     cw = max(1, w - 2 * margin)
     ch = max(1, h - 2 * margin)
-    xs = [win.get("x", 0) for win in windows]
-    ys = [win.get("y", 0) for win in windows]
-    xs2 = [win.get("x", 0) + win.get("w", 0) for win in windows]
-    ys2 = [win.get("y", 0) + win.get("h", 0) for win in windows]
-    bx0, by0 = min(xs), min(ys)
-    bx1, by1 = max(xs2), max(ys2)
-    bw = max(1, bx1 - bx0)
-    bh = max(1, by1 - by0)
+    bx0 = min(b[0] for b in boxes)
+    by0 = min(b[1] for b in boxes)
+    bw = max(1, max(b[0] + b[2] for b in boxes) - bx0)
+    bh = max(1, max(b[1] + b[3] for b in boxes) - by0)
     scale = min(cw / bw, ch / bh)
-    sw = bw * scale
-    sh = bh * scale
-    ox = margin + (cw - sw) / 2
-    oy = margin + (ch - sh) / 2
+    ox = margin + (cw - bw * scale) / 2
+    oy = margin + (ch - bh * scale) / 2
+    return scale, ox, oy, bx0, by0
+
+
+def _draw_windows(draw, windows, at, scale):
+    """Each window, bottom of the stack first, as a filled rectangle."""
     for win in sorted(windows, key=lambda v: v.get("stacking", 0)):
-        x = ox + (win.get("x", 0) - bx0) * scale
-        y = oy + (win.get("y", 0) - by0) * scale
+        x, y = at(win.get("x", 0), win.get("y", 0))
         rw = max(2, win.get("w", 0) * scale)
         rh = max(2, win.get("h", 0) * scale)
         draw.rectangle(
             (x, y, x + rw, y + rh),
-            outline=(220, 220, 220), width=1,
-            fill=(60, 90, 130),
+            outline=WINDOW_OUTLINE, width=1, fill=WINDOW_FILL,
         )
+
+
+def _draw_layout_preview(draw, w, h, windows, slot_num=None):
+    """Render a thumbnail of saved layout windows on a button-sized
+    canvas. Records that carry their screen draw one frame per screen,
+    placed as the screens were arranged, with their windows inside;
+    otherwise the box is computed from the windows themselves, which
+    keeps the preview readable when only a part of the screen is
+    used."""
+    if not windows:
+        return
+    margin = 2
+    screens = screens_of(windows)
+    boxes = list(screens.values()) if screens else [
+        (v.get("x", 0), v.get("y", 0), v.get("w", 0), v.get("h", 0))
+        for v in windows
+    ]
+    scale, ox, oy, bx0, by0 = _fit(boxes, w, h, margin)
+
+    def at(x, y):
+        return ox + (x - bx0) * scale, oy + (y - by0) * scale
+
+    if screens:
+        for sx, sy, sw, sh in screens.values():
+            x, y = at(sx, sy)
+            draw.rectangle(
+                (x, y, x + max(2, sw * scale), y + max(2, sh * scale)),
+                outline=SCREEN_OUTLINE, width=1, fill=SCREEN_FILL,
+            )
+    _draw_windows(draw, windows, at, scale)
     if slot_num is not None:
         font = render.load_label_font(14)
         draw.text((3, 1), str(slot_num), fill=(255, 220, 0), font=font)
 
 
 def _keys(geo):
-    """Layout page keys: back at 0, then SAVE / LOAD / DELETE rows of
-    three slots. Needs >= 4 cols and >= 3 rows, else None; the DELETE
-    row needs a fourth row."""
+    """Layout page keys: back at 0, the workspaces and terminals toggles
+    at 1 and 2, then SAVE / LOAD / DELETE rows of three slots. Needs
+    >= 4 cols and >= 3 rows, else None; the DELETE row needs a fourth
+    row."""
     if geo.cols < 4 or geo.rows < 3:
         return None
     c = geo.cols
     return {
         "back": 0,
+        "workspaces": 1,
+        "terminals": 2,
         "save": [c + 1 + i for i in range(NUM_LAYOUT_SLOTS)],
         "load": [2 * c + 1 + i for i in range(NUM_LAYOUT_SLOTS)],
         "delete": (
@@ -193,6 +349,13 @@ def _render_layout(ctx):
     slots = data.get("slots", {})
     # Each entry: (color, label, extra_draw_or_None)
     assignments = {lk["back"]: (colors.BACK, ctx.t("BACK"), None)}
+    opts = _options(ctx)
+    for name, label in (("workspaces", "WKSP"), ("terminals", "TERM")):
+        on = opts[name]
+        assignments[lk[name]] = (
+            colors.LAYOUT_OPT_ON if on else colors.LAYOUT_OPT_OFF,
+            ctx.t(f"{label}\n{'ON' if on else 'OFF'}"), None,
+        )
     for i, save_key in enumerate(lk["save"]):
         assignments[save_key] = (
             colors.SAVE, f"{ctx.t('SAVE')}\n{i + 1}", None)
@@ -236,11 +399,20 @@ def _handle_layout(ctx, key):
     if key == lk["back"]:
         ctx.home()
         return
+    if key == lk["workspaces"]:
+        _toggle(ctx, WORKSPACES_SETTING)
+        ctx.render()
+        return
+    if key == lk["terminals"]:
+        _toggle(ctx, TERMINALS_SETTING)
+        ctx.render()
+        return
     if key in lk["save"]:
         slot = lk["save"].index(key) + 1
         dbus, log = ctx.dbus, ctx.log
+        terminals = _options(ctx)["terminals"]
         ctx.run_blocking(
-            lambda: _save_layout_slot(dbus, log, slot),
+            lambda: _save_layout_slot(dbus, log, slot, terminals),
             _flash_then(f"layout save slot {slot} failed"),
         )
         return

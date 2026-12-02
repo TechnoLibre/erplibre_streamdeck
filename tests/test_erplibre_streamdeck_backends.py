@@ -12,6 +12,7 @@ import sys
 import tempfile
 import types
 import unittest
+from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -228,20 +229,25 @@ class BluetoothTest(unittest.TestCase):
             self.assertEqual([], bluetooth._bt_list_paired())
 
 
+OLD_METHOD = (
+    "GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No such method "
+    "\u201c{}\u201d"
+)
+
+
 class LayoutsTest(unittest.TestCase):
-    def test_save_then_load_round_trips_through_layouts_file(self):
-        answers = {
-            "ListWindows": done("('[{\"id\": \"1\", \"x\": 0}]',)\n"),
-            "ApplyLayout": done("(1,)\n"),
-        }
+    def round_trip(self, answers, slot_options=None, load_options=None):
+        """Saves slot 2 and loads it back over `answers` (method name to
+        CompletedProcess); returns (saved slot, gdbus calls as (method,
+        argument values))."""
         calls = []
 
         def run(argv, **kwargs):
-            calls.append(argv)
-            return answers[argv[argv.index("--method") + 1].rsplit(".", 1)[1]]
-
-        import tempfile
-        from pathlib import Path
+            method = argv[argv.index("--method") + 1].rsplit(".", 1)[1]
+            args = argv[argv.index("--method") + 2:]
+            calls.append((method, [S.gvariant_arg(a) for a in args
+                                   if a != "--"]))
+            return answers[method]
 
         log = lambda msg: None  # noqa: E731
         with tempfile.TemporaryDirectory() as tmp:
@@ -250,14 +256,99 @@ class LayoutsTest(unittest.TestCase):
                     mock.patch.object(
                         paths, "LAYOUTS_FILE", conf / "layouts.json"
                     ), mock.patch("subprocess.run", side_effect=run):
-                self.assertTrue(layouts._save_layout_slot(dbus, log, 2))
+                self.assertTrue(layouts._save_layout_slot(
+                    dbus, log, 2, **(slot_options or {})))
                 saved = layouts._layouts_load()["slots"]["2"]
-                self.assertEqual([{"id": "1", "x": 0}], saved["windows"])
-                self.assertEqual(1, saved["count"])
                 windows = layouts._slot_windows(2)
-                self.assertTrue(layouts._load_layout(dbus, log, windows))
+                self.assertTrue(layouts._load_layout(
+                    dbus, log, windows, load_options))
                 self.assertIsNone(layouts._slot_windows(3))
-        self.assertTrue(S.gvariant_arg(calls[-1][-1]).startswith('[{"id"'))
+        return saved, calls
+
+    def test_save_and_load_pass_the_options_to_the_extension(self):
+        answers = {
+            "CaptureLayout": done("('[{\"id\": \"1\", \"x\": 0}]',)\n"),
+            "RestoreLayout": done("(1,)\n"),
+        }
+        saved, calls = self.round_trip(
+            answers, {"terminals": True},
+            {"workspaces": False, "terminals": True},
+        )
+        self.assertEqual([{"id": "1", "x": 0}], saved["windows"])
+        self.assertEqual(1, saved["count"])
+        self.assertEqual(["CaptureLayout", "RestoreLayout"],
+                         [c[0] for c in calls])
+        self.assertEqual({"terminals": True}, json.loads(calls[0][1][0]))
+        self.assertEqual(
+            {"windows": [{"id": "1", "x": 0}], "workspaces": False,
+             "terminals": True},
+            json.loads(calls[1][1][0]),
+        )
+
+    def test_an_extension_older_than_1_10_saves_and_loads_as_before(self):
+        answers = {
+            "CaptureLayout": subprocess.CompletedProcess(
+                [], 1, "", OLD_METHOD.format("CaptureLayout")),
+            "RestoreLayout": subprocess.CompletedProcess(
+                [], 1, "", OLD_METHOD.format("RestoreLayout")),
+            "ListWindows": done("('[{\"id\": \"1\", \"x\": 0}]',)\n"),
+            "ApplyLayout": done("(1,)\n"),
+        }
+        saved, calls = self.round_trip(answers)
+        self.assertEqual([{"id": "1", "x": 0}], saved["windows"])
+        self.assertEqual(
+            ["CaptureLayout", "ListWindows", "RestoreLayout", "ApplyLayout"],
+            [c[0] for c in calls],
+        )
+        self.assertTrue(calls[-1][1][0].startswith('[{"id"'))
+
+    def test_a_restore_that_places_nothing_is_a_failure(self):
+        lines = []
+        answer = done("(0,)\n")
+        with mock.patch("subprocess.run", return_value=answer):
+            self.assertFalse(layouts._load_layout(
+                dbus, lines.append, [{"id": "1"}]))
+        failed = subprocess.CompletedProcess([], 1, "", "Timeout")
+        with mock.patch("subprocess.run", return_value=failed):
+            self.assertEqual(0, layouts._apply_layout_dbus(
+                dbus, lines.append, [{"id": "1"}]))
+        self.assertEqual(["RestoreLayout dbus: Timeout"], lines)
+
+    def test_screens_of_reads_each_screen_from_its_windows(self):
+        def win(x, y, rx, ry, connector, sw, sh):
+            return {"x": x, "y": y, "w": 10, "h": 10,
+                    "rect": {"x": rx, "y": ry, "w": 10, "h": 10},
+                    "screen": {"connector": connector, "index": 0,
+                               "w": sw, "h": sh}}
+
+        windows = [win(10, 40, 10, 40, "DP-1", 1920, 1080),
+                   win(2000, 50, 80, 50, "DP-2", 2560, 1440),
+                   win(30, 1100, 30, 20, "eDP-1", 1920, 1200),
+                   win(500, 500, 500, 500, "DP-1", 1920, 1080)]
+        self.assertEqual(
+            {"DP-1": (0, 0, 1920, 1080), "DP-2": (1920, 0, 2560, 1440),
+             "eDP-1": (0, 1080, 1920, 1200)},
+            layouts.screens_of(windows),
+        )
+        self.assertIsNone(layouts.screens_of(
+            windows + [{"x": 0, "y": 0, "w": 5, "h": 5}]))
+
+    def test_the_options_default_and_toggle_in_settings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            conf = Path(tmp)
+            with mock.patch.object(
+                paths, "SETTINGS_FILE", conf / "settings.json"
+            ):
+                ctx = types.SimpleNamespace(settings=settings)
+                settings.save({"resources_gauge": "ring",
+                               "layout_terminals": "yes"})
+                self.assertEqual({"workspaces": True, "terminals": False},
+                                 layouts._options(ctx))
+                layouts._toggle(ctx, layouts.WORKSPACES_SETTING)
+                layouts._toggle(ctx, layouts.TERMINALS_SETTING)
+                self.assertEqual({"workspaces": False, "terminals": True},
+                                 layouts._options(ctx))
+                self.assertEqual("ring", settings.load()["resources_gauge"])
 
 
 class TimersTest(unittest.TestCase):
@@ -472,15 +563,18 @@ class SlowKeyTest(unittest.TestCase):
         before = h.steps[-1]["files"]
         press, threads, loop = self.press_slow(h, 6)  # SAVE 1
         self.assertEqual(([], before), (press["effects"], press["files"]))
-        self.assertEqual(["gdbus ListWindows"], threads["effects"])
+        self.assertEqual(
+            ["gdbus CaptureLayout '{\"terminals\": false}'"],
+            threads["effects"],
+        )
         saved = threads["files"]["CONFIG/erplibre-home/layouts.json"]
-        self.assertEqual(P.WINDOWS, saved["slots"]["1"]["windows"])
+        self.assertEqual(P.CAPTURED, saved["slots"]["1"]["windows"])
         self.assertEqual("layout", loop["page"])
         self.assert_flash(h, 6, "OK!")
 
     def test_layout_save_without_windows_flashes_err(self):
         h = self.layout_page()
-        h.proc.answer("gdbus ListWindows", S.gvariant_string("[]"))
+        h.proc.answer("gdbus CaptureLayout", S.gvariant_string("[]"))
         self.press_slow(h, 7)  # SAVE 2
         self.assert_flash(h, 7, "ERR")
         self.assertIn("layout save slot 2 failed", h.journal.getvalue())
@@ -506,7 +600,7 @@ class SlowKeyTest(unittest.TestCase):
         press, threads, loop = self.press_slow(h, 11)  # LOAD 1
         self.assertEqual([], press["effects"])
         self.assertEqual(
-            "gdbus ApplyLayout", threads["effects"][0][:17]
+            "gdbus RestoreLayout", threads["effects"][0][:19]
         )
         self.assertEqual("layout", loop["page"])
         self.assert_flash(h, 11, "OK!")
@@ -522,14 +616,14 @@ class SlowKeyTest(unittest.TestCase):
         key = P.face_key(h, "*\n1")
         press, threads, loop = self.press_slow(h, key)
         self.assertEqual(
-            "gdbus ApplyLayout", threads["effects"][0][:17]
+            "gdbus RestoreLayout", threads["effects"][0][:19]
         )
         self.assertEqual("idle", loop["page"])
         self.assert_flash(h, key, "OK!")
 
     def test_layout_shortcut_failure_flashes_err(self):
         h = self.start(P.full_world, 8, 4)  # the shortcuts fit at 8x4
-        h.proc.answer("gdbus ApplyLayout", "(0,)\n")
+        h.proc.answer("gdbus RestoreLayout", "(0,)\n")
         key = P.face_key(h, "*\n1")
         self.press_slow(h, key)
         self.assert_flash(h, key, "ERR")

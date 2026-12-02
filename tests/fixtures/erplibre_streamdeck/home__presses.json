@@ -8805,13 +8805,13 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "0082aa",
+      "WKSP\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "3c3c3c",
+      "TERM\nOFF",
       null
      ],
      [
@@ -14511,13 +14511,13 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "0082aa",
+      "WKSP\nON",
       null
      ],
      [
-      "14141e",
-      "",
+      "3c3c3c",
+      "TERM\nOFF",
       null
      ],
      [
@@ -19867,7 +19867,7 @@
    {
     "do": "threads",
     "effects": [
-     "gdbus ApplyLayout '[{\"id\": \"103\", \"wm_class\": \"Demo-editor\", \"title\": \"Notes\", \"x\": 0, \"y\": 0, \"w\": 1920, \"h\": 1080, \"stacking\": 1}]'"
+     "gdbus RestoreLayout '{\"windows\": [{\"id\": \"103\", \"wm_class\": \"Demo-editor\", \"title\": \"Notes\", \"x\": 0, \"y\": 0, \"w\": 1920, \"h\": 1080, \"stacking\": 1}], \"workspaces\": true, \"terminals\": false}'"
     ],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
