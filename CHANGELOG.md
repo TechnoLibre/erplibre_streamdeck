@@ -8,6 +8,25 @@ version that matters to ERPLibre and the GNOME extension is the one of
 ## [Unreleased]
 
 ### Added
+- The Info page, plugin `info`, home button INFO (after SURV): BACK,
+  then one key per item, MORE paging the items a small deck has no
+  room for. DECK shows the deck's contract version, the short commit of
+  its clone read from `.git` without running git, and HOT while the hot
+  reload watcher runs (RESTART, orange, when the watcher is off and the
+  checkout moved since start). EXT shows the extension's GNOME state
+  (`gnome-extensions info`), its version and the version of the
+  `CONTRACT.md` it ships, coloured like a Surveillance group, with NEED
+  1.7 when that contract is older than the 1.7 the deck relies on,
+  `c<X.Y> ≠1.7` when it has a newer major, NO D-BUS when its object is
+  missing. ERPLIBRE shows the checkout's release and Odoo
+  version; GNOME, Shell version and session type; KERNEL, UPTIME and
+  LOAD (orange from one runnable task per CPU, red from two); PROBLEMS,
+  the number open in the alert book, opens the Surveillance page.
+  `gnome-extensions info` runs every 5 s, `gnome-shell --version` until
+  it answers once, only while the page shows, away from the lock. `Context.has_page()` is added to `PLUGIN_API` 1, and
+  `dbus.EXTENSION_CONTRACT` states the extension's contract the deck
+  relies on. The deck now relies on the checkout's version files,
+  `gnome-extensions info` and `gnome-shell --version`; contract 1.4.
 - Hot reload of the deck program, module `hot_reload`: when a `.py`
   file of the package, of the user plugin directory or an imported
   module of the repository root or of the ERPLibre checkout's

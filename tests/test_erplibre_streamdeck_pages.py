@@ -19,6 +19,7 @@ home press. The `home__*` scenarios pin the passage from the home screen
 to each page.
 """
 
+import importlib
 import json
 import os
 import sys
@@ -114,7 +115,7 @@ DASHBOARD = {
 }
 HOME_LABELS = (
     "TILE", "TIMER", "DEV\nRELOAD", "SOUND", "LAYOUT", "A11Y", "BT",
-    "TRANSL", "TODO", "WKSP", "SURV", "RSRC",
+    "TRANSL", "TODO", "WKSP", "SURV", "RSRC", "INFO",
 )
 # Home keys whose press runs as a job (kernel run_blocking).
 HOME_JOBS = {"DEV\nRELOAD", "TODO"}
@@ -147,6 +148,25 @@ DOCTOR_CMD = (
     "<REPO>/script/todo/erplibre_home_doctor.py"
 )
 TRACKER_UUID = "demo-tracker@example.org"
+INFO = (
+    "INFO: EMPTY, the extension ACTIVE (version 3, contract 1.7), "
+    "ERPLibre 0.42.0 on Odoo 17.0, GNOME Shell 47.3 on wayland, kernel "
+    "6.1.0-99-demo, up 2 d 7 h, load 0.52 on 4 CPU, deck commit "
+    "abc1234, hot reload on, then a failure of the timers plugin"
+)
+INFO_DEGRADED = (
+    "INFO_DEGRADED: NOEXT, gnome-extensions says the extension is "
+    "absent, no gnome-shell, no ERPLibre version file, no .git, hot "
+    "reload off, no session type, load 9.10 on 4 CPU"
+)
+EXT_INFO = (
+    "erplibre-home@technolibre.ca\n"
+    "  Name: ERPLibre Home\n"
+    "  Path: {path}\n"
+    "  Version: 3\n"
+    "  Enabled: Yes\n"
+    "  State: ACTIVE\n"
+)
 
 
 def workspaces_answer(names, colors, active, prefix=False):
@@ -409,6 +429,61 @@ def old_ext_world(h):
     empty_world(h)
     h.proc.answer("gdbus GetWorkspaces", returncode=1,
                   stderr=WORKSPACES_OLD)
+
+
+def _info_sources(h, environ, loadavg):
+    """The info plugin's system reads, from invented files and values."""
+    info = importlib.import_module("erplibre_streamdeck.plugins.info")
+    proc = S.SANDBOX / "tmp" / "proc"
+    proc.mkdir(parents=True, exist_ok=True)
+    (proc / "uptime").write_text("198000.25 700000.00\n", encoding="utf-8")
+    (proc / "loadavg").write_text(loadavg, encoding="utf-8")
+    h.patch(info, "PROC_DIR", proc)
+    h.patch(info, "ENVIRON", environ)
+    h.patch(info, "UNAME", lambda: os.uname_result(
+        ("Linux", "demo", "6.1.0-99-demo", "#1", "x86_64")
+    ))
+    h.patch(info, "CPU_COUNT", lambda: 4)
+
+
+def info_world(h):
+    """EMPTY, and every source of the info page answers."""
+    empty_world(h)
+    _info_sources(h, {"XDG_SESSION_TYPE": "wayland"},
+                  "0.52 0.48 0.40 1/234 5678\n")
+    ext = S.SANDBOX / "tmp" / "ext"
+    ext.mkdir(parents=True, exist_ok=True)
+    (ext / "CONTRACT.md").write_text(
+        "# Contract\n\n**Contract version: 1.7**\n", encoding="utf-8"
+    )
+    h.which |= {"gnome-extensions", "gnome-shell"}
+    h.proc.answer(
+        "gnome-extensions info erplibre-home@technolibre.ca",
+        EXT_INFO.format(path=ext),
+    )
+    h.proc.answer("gnome-shell --version", "GNOME Shell 47.3\n")
+    (S.FAKE_REPO / ".erplibre-semver-version").write_text(
+        "0.42.0", encoding="utf-8"
+    )
+    (S.FAKE_REPO / ".odoo-version").write_text("17.0\n", encoding="utf-8")
+    git = S.FAKE_DECK / ".git"
+    (git / "refs" / "heads").mkdir(parents=True, exist_ok=True)
+    (git / "HEAD").write_text("ref: refs/heads/main\n", encoding="utf-8")
+    (git / "refs" / "heads" / "main").write_text(
+        "abc1234" + "0" * 33 + "\n", encoding="utf-8"
+    )
+
+
+def info_degraded_world(h):
+    noext_world(h)
+    _info_sources(h, {"ERPLIBRE_STREAMDECK_HOT_RELOAD": "0"},
+                  "9.10 8.00 7.00 9/234 5678\n")
+    h.which.add("gnome-extensions")
+    h.proc.answer(
+        "gnome-extensions info erplibre-home@technolibre.ca",
+        "Extension \u201cerplibre-home@technolibre.ca\u201d doesn't "
+        "exist\n", returncode=2,
+    )
 
 
 def launch_world(h):
@@ -870,6 +945,35 @@ class Scenarios:
 
         self.run_all("doctor__repairs", DOCTOR, world, script,
                      pages=("doctor", "doctor_confirm"))
+
+    def test_info_page(self):
+        def script(h):
+            h.goto("info")
+            h.loop(1)  # the page poll reads every source
+            h.target.kernel.record_failure("timers", "Demo toggle failed")
+            h.wait(2.1)
+            h.loop(1)  # the tick sees the alert book change
+            more = face_key(h, "MORE\n1/2")
+            if more is not None:
+                tap(h, more)  # the second screen
+            tap(h, 1)  # an item key: nothing happens
+            tap(h, face_key(h, "PROBLEMS\n1"))  # the Surveillance page
+            tap(h, 0)  # home
+
+        self.run_all("info__page", INFO, info_world, script,
+                     pages=("info", "surveillance"))
+
+    def test_info_degraded(self):
+        def script(h):
+            h.goto("info")  # every item waits for the first read
+            h.loop(1)
+            more = face_key(h, "MORE\n1/2")
+            if more is not None:
+                tap(h, more)
+                tap(h, more)  # back to the first screen
+
+        self.run_all("info__degraded", INFO_DEGRADED, info_degraded_world,
+                     script, pages=("info",))
 
     def test_workspaces_page(self):
         def script(h):

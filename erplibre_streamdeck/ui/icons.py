@@ -305,6 +305,26 @@ def icon_doctor(draw, w, h):
                    fill=colors.ICON_WHITE)
 
 
+def icon_info(draw, w, h):
+    """A lower-case i in a ring: a dot above a bar."""
+    cx, cy = w / 2, h / 2
+    r = min(w, h) * 0.36
+    draw.ellipse(
+        (cx - r, cy - r, cx + r, cy + r),
+        outline=colors.ICON_WHITE, width=max(2, int(w * 0.05)),
+    )
+    dot = r * 0.14
+    draw.ellipse(
+        (cx - dot, cy - r * 0.55 - dot, cx + dot, cy - r * 0.55 + dot),
+        fill=colors.ICON_WHITE,
+    )
+    half = r * 0.11
+    draw.rectangle(
+        (cx - half, cy - r * 0.22, cx + half, cy + r * 0.6),
+        fill=colors.ICON_WHITE,
+    )
+
+
 ICONS = {
     "mic_on": icon_mic,
     "mic_off": icon_mic_off,
@@ -321,4 +341,5 @@ ICONS = {
     "gear": icon_gear,
     "surveillance": icon_surveillance,
     "doctor": icon_doctor,
+    "info": icon_info,
 }

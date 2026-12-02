@@ -99,6 +99,11 @@ class Context:
         last check."""
         return self._kernel.dbus_ok
 
+    def has_page(self, page_id):
+        """A loaded plugin declares page `page_id`, so goto() shows it;
+        "idle", the home screen, always is."""
+        return page_id == "idle" or page_id in self._kernel.pages
+
     def goto(self, page_id):
         self._kernel.goto(page_id)
 

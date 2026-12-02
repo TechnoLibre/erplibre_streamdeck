@@ -1062,6 +1062,31 @@ class ContextTest(KernelCase):
         self.assertEqual({}, self.deck.screen)
         self.assertEqual("err", k.flash_result)
 
+    def test_has_page_names_the_loaded_pages_and_idle(self):
+        k = self.kernel(self.page_plugin())
+        ctx = k.ctx("p")
+        self.assertTrue(ctx.has_page("pg"))
+        self.assertTrue(ctx.has_page("idle"))
+        self.assertFalse(ctx.has_page("surveillance"))
+
+    def test_info_problems_press_needs_a_surveillance_page(self):
+        """The Info page's PROBLEMS key opens Surveillance only when a
+        loaded plugin declares it; otherwise the press stays on Info."""
+        from erplibre_streamdeck.plugins import info
+
+        problems_key = 1 + info.ITEMS.index("problems")
+        alone = self.kernel(loaded("info", info.PLUGIN))
+        alone.goto("info")
+        alone.handle_key(problems_key, True)
+        self.assertEqual("info", alone.page_id)
+        both = self.kernel(
+            loaded("info", info.PLUGIN),
+            self.page_plugin("surv", "surveillance"),
+        )
+        both.goto("info")
+        both.handle_key(problems_key, True)
+        self.assertEqual("surveillance", both.page_id)
+
     def test_locked_is_the_kernel_lock(self):
         """A thread the plugin starts takes ctx.locked() before touching
         its state: any other lock lets it run beside a key press."""

@@ -51,7 +51,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/6",
+      "MORE\n1/7",
       null
      ],
      [
@@ -122,7 +122,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/6",
+      "MORE\n1/7",
       null
      ],
      [
@@ -256,7 +256,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/6",
+      "MORE\n1/7",
       null
      ],
      [
@@ -390,7 +390,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/6",
+      "MORE\n1/7",
       null
      ],
      [
@@ -466,7 +466,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/4",
+      "MORE\n1/5",
       null
      ],
      [
@@ -547,7 +547,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/4",
+      "MORE\n1/5",
       null
      ],
      [
@@ -701,7 +701,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/4",
+      "MORE\n1/5",
       null
      ],
      [
@@ -855,7 +855,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/4",
+      "MORE\n1/5",
       null
      ],
      [
@@ -1009,7 +1009,7 @@
      ],
      [
       "465a82",
-      "MORE\n1/4",
+      "MORE\n1/5",
       null
      ],
      [
@@ -2262,6 +2262,11 @@
       "surveillance"
      ],
      [
+      "64325a",
+      "INFO",
+      "info"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -2279,11 +2284,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -2482,6 +2482,11 @@
       "surveillance"
      ],
      [
+      "64325a",
+      "INFO",
+      "info"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -2499,11 +2504,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -2894,6 +2894,11 @@
       "surveillance"
      ],
      [
+      "64325a",
+      "INFO",
+      "info"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -2911,11 +2916,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -2996,7 +2996,7 @@
     ]
    },
    {
-    "do": "press 12",
+    "do": "press 13",
     "effects": [],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -3306,6 +3306,11 @@
       "surveillance"
      ],
      [
+      "64325a",
+      "INFO",
+      "info"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -3323,11 +3328,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -3408,7 +3408,7 @@
     ]
    },
    {
-    "do": "press 13",
+    "do": "press 14",
     "effects": [],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -3718,6 +3718,11 @@
       "surveillance"
      ],
      [
+      "64325a",
+      "INFO",
+      "info"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -3735,11 +3740,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -3820,7 +3820,7 @@
     ]
    },
    {
-    "do": "press 14",
+    "do": "press 15",
     "effects": [],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -4130,6 +4130,11 @@
       "surveillance"
      ],
      [
+      "64325a",
+      "INFO",
+      "info"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -4147,11 +4152,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [
@@ -4232,7 +4232,7 @@
     ]
    },
    {
-    "do": "press 15",
+    "do": "press 16",
     "effects": [],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
@@ -4542,6 +4542,11 @@
       "surveillance"
      ],
      [
+      "64325a",
+      "INFO",
+      "info"
+     ],
+     [
       "2864b4",
       "Demo\nstream",
       null
@@ -4559,11 +4564,6 @@
      [
       "8c5a32",
       "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
       null
      ],
      [

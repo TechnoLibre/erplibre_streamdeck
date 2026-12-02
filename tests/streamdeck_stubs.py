@@ -55,7 +55,7 @@ GOLDEN_UPDATE = "update-from-package"
 REPO_PLUGINS = frozenset(
     {
         "a11y", "bluetooth", "claude_sessions", "dev_reload", "doctor",
-        "layouts", "mpv_sessions", "resources", "sound", "surveillance",
+        "info", "layouts", "mpv_sessions", "resources", "sound", "surveillance",
         "timers", "tiling", "todo_terminals", "translate", "workspaces",
     }
 )
@@ -870,6 +870,10 @@ class Harness:
     def __exit__(self, *exc):
         self._stack.close()
         return False
+
+    def patch(self, target, name, value):
+        """Set `target.name` to `value` until the scenario ends."""
+        self._stack.enter_context(mock.patch.object(target, name, value))
 
     def _which(self, name, *args, **kw):
         return f"/usr/bin/{name}" if name in self.which else None

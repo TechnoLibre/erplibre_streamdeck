@@ -109,8 +109,8 @@ erplibre_streamdeck/
 ├── ui/           # rendering, colours, gauges, i18n / rendu,
 │                 # couleurs, jauges, i18n
 └── plugins/      # a11y, bluetooth, claude_sessions, dev_reload,
-                  # doctor, layouts, mpv_sessions, resources, sound,
-                  # surveillance, tiling, timers, todo_terminals,
+                  # doctor, info, layouts, mpv_sessions, resources,
+                  # sound, surveillance, tiling, timers, todo_terminals,
                   # translate, workspaces
 ```
 
@@ -159,6 +159,13 @@ Le deck tient un registre d'alertes : les problèmes ouverts et l'historique des
 SURV, une touche d'accueil permanente (aussi sur la dernière touche du deck sur chaque page d'accueil qui ne montre pas son bouton), est rouge tant qu'un problème cassé est ouvert, orange tant que seuls des problèmes dégradés le sont. Sa page a une touche par groupe de sondes (extension, tracker, service, réglages, outils, traducteur, hooks, puis chaque plugin qui a échoué) : éteinte quand rien n'est ouvert, rouge ou orange avec le nombre de problèmes ouverts sinon. Une touche de groupe ouvre, dans l'extension ERPLibre Home, le journal de ce groupe : ses problèmes ouverts avec les commandes qui les réparent, et ses alertes. HIST montre les alertes les plus récentes, leur âge et leur groupe, une par touche, et ouvre tout l'historique dans l'extension.
 
 La tuile DOCTEUR n'apparaît sur le tableau de bord de l'accueil que tant qu'un problème ouvert a une réparation que le deck sait lancer. Sa page liste les problèmes ouverts, en rouge ou en orange ; un problème ouvre une page de confirmation : ANNULER, le problème (son journal), et une touche par réparation, OK pour celles que le deck lance. Le tracker absent en propose deux : la fenêtre d'installation de GNOME pour le tracker seul (sans sudo), ou tout le lot d'extensions GNOME suggérées dans un terminal. Une réparation qui demande sudo passe toujours par un terminal (ptyxis, gnome-terminal, kgx, puis xterm) qui lance `--run-repair` du docteur : il montre la commande exacte et demande avant de la lancer ; le mot de passe se tape là, jamais par le deck, et rien ne passe par pkexec. Après une réparation, le docteur sonde de nouveau : un problème réglé disparaît, un qui demande une nouvelle session reste orange en RECONN.
+
+
+### Page Info
+
+Le bouton d'accueil INFO ouvre ce qui tourne : la touche 0 est RETOUR, puis une touche par élément, dans cet ordre. DECK : la version du contrat du deck, le commit court de son clone, et À CHAUD tant que la surveillance du rechargement à chaud tourne, si bien que le code de l'arbre de travail est celui du deck ; surveillance coupée, REDÉM en orange dès que le checkout a bougé depuis le démarrage du deck. EXT : l'état GNOME de l'extension ERPLibre Home (ACTIVE, INACTIVE, ERREUR, PÉRIMÉE, ABSENTE), sa version et celle de son contrat (`v1 c1.7`), vert éteint quand tout va bien, orange avec EXIGE 1.7 quand son contrat est plus ancien que celui dont le deck dépend, `c2.0 ≠1.7` quand sa version majeure est plus récente, ou D-BUS ABS quand son objet D-Bus ne répond pas, rouge quand elle ne tourne pas. ERPLIBRE : la version du checkout et celle d'Odoo. GNOME : la version de GNOME Shell et le type de session. NOYAU, raccourci pour tenir sur une touche, ALLUMÉ (`2j 7h`), et CHARGE, la charge sur 1 minute avec le nombre de processeurs, orange dès une tâche prête par processeur et rouge dès deux. ALERTES : le nombre de problèmes ouverts dans le registre d'alertes, coloré comme SURV ; un appui ouvre la page Surveillance. Quand les éléments dépassent les touches, la dernière est PLUS.
+
+La page lit `gnome-extensions info` et le `CONTRACT.md` de l'extension toutes les 5 s, et `gnome-shell --version` jusqu'à ce qu'il réponde une fois, seulement tant que la page est affichée et hors du verrou du deck ; le commit se lit dans le `.git` du clone sans lancer git, le reste dans `/proc` et les fichiers de version du checkout. Avant la première lecture, chaque élément montre « … » ; ce qui ne se lit pas montre N/D (`?` pour l'état de l'extension sans `gnome-extensions`), et le journal dit pourquoi une fois.
 
 
 ### Disposition des touches d'accueil (`keymap.json`)

@@ -110,8 +110,8 @@ erplibre_streamdeck/
 ├── ui/           # rendering, colours, gauges, i18n / rendu,
 │                 # couleurs, jauges, i18n
 └── plugins/      # a11y, bluetooth, claude_sessions, dev_reload,
-                  # doctor, layouts, mpv_sessions, resources, sound,
-                  # surveillance, tiling, timers, todo_terminals,
+                  # doctor, info, layouts, mpv_sessions, resources,
+                  # sound, surveillance, tiling, timers, todo_terminals,
                   # translate, workspaces
 ```
 
@@ -160,6 +160,13 @@ The deck keeps an alert book: the problems open now and the history of the alert
 SURV, a permanent home key (also on the last key of the deck on every home page that does not show its button), is red while a broken problem is open, orange while only degraded ones are. Its page has one key per probe group (extension, tracker, service, settings, tools, translator, hooks, then each plugin that failed): dim when nothing is open, red or orange with the number of open problems otherwise. A group key opens, in the ERPLibre Home extension, the log of that group: its open problems with the commands that repair them, and its alerts. HIST shows the newest alerts, their age and group, one per key, and opens the whole history in the extension.
 
 The DOCTOR tile appears on the home dashboard only while an open problem has a repair the deck can run. Its page lists the open problems, red or orange; a problem opens a confirmation page: CANCEL, the problem (its log), and one key per repair, OK for those the deck runs. The tracker absent offers two: GNOME's own install dialog for the tracker alone (no sudo), or the whole set of suggested GNOME extensions in a terminal. A repair that needs sudo always runs in a terminal (ptyxis, gnome-terminal, kgx, then xterm) through the doctor's `--run-repair`, which shows the exact command and asks before running it; the password is typed there, never through the deck, and nothing uses pkexec. After a repair the doctor probes again: a solved problem disappears, one that needs a new session stays orange as RELOGIN.
+
+
+### Info page
+
+The INFO home button opens what runs: key 0 is BACK, then one key per item, in this order. DECK: the deck's contract version, the short commit of its clone, and HOT while the hot reload watcher runs, so the code of the working tree is the code on the deck; with the watcher off, RESTART in orange once the checkout has moved since the deck started. EXT: the ERPLibre Home extension's GNOME state (ON, OFF, ERROR, OUTDATED, ABSENT), its version and the version of its contract (`v1 c1.7`), dim green when all is well, orange with NEED 1.7 when its contract is older than the one the deck relies on, `c2.0 ≠1.7` when it has a newer major, or NO D-BUS when its D-Bus object does not answer, red when it does not run. ERPLIBRE: the checkout's release and Odoo version. GNOME: GNOME Shell's version and the session type. KERNEL, cut to fit a key, UPTIME, and LOAD, the 1-minute load with the CPU count, orange from one runnable task per CPU and red from two. PROBLEMS: the number of problems open in the alert book, coloured like SURV; a press opens the Surveillance page. When the items outnumber the keys, the last key is MORE.
+
+The page reads `gnome-extensions info` and the extension's `CONTRACT.md` every 5 s, and `gnome-shell --version` until it answers once, only while the page shows and away from the deck's lock; the commit is read from the clone's `.git` without running git, the rest from `/proc` and the checkout's version files. Before the first read each item shows "…"; what cannot be read shows N/A (`?` for the extension's state without `gnome-extensions`), and the journal says why once.
 
 
 ### Home key layout (`keymap.json`)
