@@ -1,6 +1,6 @@
 # Contract between the deck program and ERPLibre
 
-**Contract version: 1.9**
+**Contract version: 1.10**
 
 The deck program runs on its own (see `README.md`). ERPLibre also clones
 this repository at `script/stream_deck/deck/`, by Google Repo or by
@@ -258,8 +258,12 @@ deck flashes ERR, and key 0 of the controller prints a line.
      runs are `dbus_install_extension`, `gnome_extension_enable`,
      `extension_hot_exit`, `extension_reload`, `systemctl_user` (verbs
      `start`, `restart`, `reset-failed`) and `terminal`; `manual` is
-     shown, never run. Without the file the Surveillance page shows
-     what the deck records itself, and the doctor tile never shows;
+     shown, never run. The deck runs a repair only from the doctor's
+     confirmation page, which a problem of a Surveillance group page
+     opens: with the surveillance plugin off, the doctor still probes
+     and no repair is reachable from the deck. Without the file the
+     Surveillance page shows what the deck records itself, and offers
+     no repair;
    - the first line of `.erplibre-semver-version` (the ERPLibre release),
      `.odoo-version` (the Odoo version) and `.erplibre-version` (the
      active version, `odoo<X.Y>_python<version>`, whose `<X.Y>` stands
@@ -271,7 +275,8 @@ deck flashes ERR, and key 0 of the controller prints a line.
    the methods of its contract's table. Without the extension a key that
    needs it flashes ERR; the rest of the deck works. The timers read
    `TrackerStatus` and add with `AddTrackerTimerWithReason`, and the
-   Surveillance and doctor pages open `ShowProbeLog` and
+   Surveillance pages and the doctor's confirmation page open
+   `ShowProbeLog` and
    `ShowAlertHistory` (the extension's contract 1.6); with an older
    extension the timers fall back to `ListTrackerTimers` and
    `AddTrackerTimer`, without a reason, and the log windows do not

@@ -184,6 +184,20 @@ version that matters to ERPLibre and the GNOME extension is the one of
   interpreter of the tests that run the real Stream Deck library.
 
 ### Changed
+- The doctor's repairs move to the Surveillance page, and the DOCTOR
+  dashboard tile and the `doctor` page go away: both showed the same
+  problems, only one repaired them. A group key of the Surveillance
+  page now opens `surveillance_group`, even with nothing open: BACK;
+  SHOW with the group's label (AFFICHER in French), which opens its log
+  in the extension (`ShowProbeLog`), what the group key did before;
+  then one key per open problem of the group, red or orange, RELOGIN in
+  orange after a repair that needs a new session, MORE paging them. A
+  group with nothing open reads ALL OK, or NOT PROBED before its first
+  probe. A problem the doctor's catalogue describes opens
+  `doctor_confirm`, unchanged, whose CANCEL and finished repairs return
+  to the group page; any other problem opens the group's log. The
+  probes, the catalogue and the repair jobs are unchanged; contract
+  1.10.
 - A terminal key takes its workspace's colour: its background is a
   shade of that workspace's colour (the theme's for one without), its
   band or focus frame keeps the terminal's own colour, else follows the

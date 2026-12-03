@@ -1,7 +1,7 @@
 # © 2026 TechnoLibre (http://www.technolibre.ca)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
 """The key labels and colours of the problems, probes and repairs the
-Surveillance and doctor pages show.
+Surveillance pages and the doctor's confirmation page show.
 
 The labels are English, two short lines at most, and go through
 i18n.t() when painted. An id without a label of its own gets one built

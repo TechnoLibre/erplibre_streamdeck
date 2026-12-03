@@ -155,9 +155,9 @@
       null
      ],
      [
-      "be1e1e",
-      "DOCTOR\n2",
-      "doctor"
+      "14141e",
+      "",
+      null
      ],
      [
       "be1e1e",
@@ -167,10 +167,10 @@
     ]
    },
    {
-    "do": "press 4",
+    "do": "goto surveillance",
     "effects": [],
     "files": {},
-    "page": "doctor",
+    "page": "surveillance",
     "screen": [
      [
       "3c3c3c",
@@ -178,13 +178,51 @@
       null
      ],
      [
+      "193728",
+      "EXT",
+      null
+     ],
+     [
       "be1e1e",
-      "NO\nTRACKER",
+      "TRACKER\n1",
       null
      ],
      [
       "d77800",
-      "OTHER\nCOPY",
+      "SERVICE\n1",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/3",
+      null
+     ],
+     [
+      "3c4682",
+      "HIST",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 2",
+    "effects": [],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nTRACKER",
+      null
+     ],
+     [
+      "be1e1e",
+      "NO\nTRACKER",
       null
      ],
      [
@@ -205,7 +243,7 @@
     ]
    },
    {
-    "do": "press 1",
+    "do": "press 2",
     "effects": [],
     "files": {},
     "page": "doctor_confirm",
@@ -325,7 +363,7 @@
     "do": "loop 1",
     "effects": [],
     "files": {},
-    "page": "doctor",
+    "page": "surveillance_group",
     "screen": [
      [
       "3c3c3c",
@@ -338,8 +376,8 @@
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "ALL\nOK",
       null
      ],
      [
@@ -363,11 +401,92 @@
     "do": "loop 1",
     "effects": [],
     "files": {},
-    "page": "doctor",
+    "page": "surveillance_group",
     "screen": [
      [
       "3c3c3c",
       "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nTRACKER",
+      null
+     ],
+     [
+      "193728",
+      "ALL\nOK",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 0",
+    "effects": [],
+    "files": {},
+    "page": "surveillance",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "193728",
+      "EXT",
+      null
+     ],
+     [
+      "193728",
+      "TRACKER",
+      null
+     ],
+     [
+      "d77800",
+      "SERVICE\n1",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/3",
+      null
+     ],
+     [
+      "3c4682",
+      "HIST",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 3",
+    "effects": [],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nSERVICE",
       null
      ],
      [
@@ -389,16 +508,11 @@
       "14141e",
       "",
       null
-     ],
-     [
-      "14141e",
-      "",
-      null
      ]
     ]
    },
    {
-    "do": "press 1",
+    "do": "press 2",
     "effects": [],
     "files": {},
     "page": "doctor_confirm",
@@ -518,26 +632,16 @@
     "do": "loop 1",
     "effects": [],
     "files": {},
-    "page": "idle",
+    "page": "surveillance_group",
     "screen": [
      [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "00c83c",
-      "OK!",
+      "3c3c3c",
+      "BACK",
       null
      ],
      [
-      "642828",
-      "MIC\nN/A",
+      "285f78",
+      "SHOW\nSERVICE",
       null
      ],
      [
@@ -546,8 +650,56 @@
       null
      ],
      [
+      "14141e",
+      "",
+      null
+     ],
+     [
       "00c83c",
       "OK!",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nSERVICE",
+      null
+     ],
+     [
+      "193728",
+      "ALL\nOK",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
       null
      ]
     ]
@@ -742,9 +894,9 @@
       null
      ],
      [
-      "be1e1e",
-      "DOCTOR\n2",
-      "doctor"
+      "14141e",
+      "",
+      null
      ],
      [
       "14141e",
@@ -759,10 +911,10 @@
     ]
    },
    {
-    "do": "press 5",
+    "do": "goto surveillance",
     "effects": [],
     "files": {},
-    "page": "doctor",
+    "page": "surveillance",
     "screen": [
      [
       "3c3c3c",
@@ -770,13 +922,61 @@
       null
      ],
      [
+      "193728",
+      "EXT",
+      null
+     ],
+     [
       "be1e1e",
-      "NO\nTRACKER",
+      "TRACKER\n1",
       null
      ],
      [
       "d77800",
-      "OTHER\nCOPY",
+      "SERVICE\n1",
+      null
+     ],
+     [
+      "26262e",
+      "CONFIG",
+      null
+     ],
+     [
+      "26262e",
+      "TOOLS",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/2",
+      null
+     ],
+     [
+      "3c4682",
+      "HIST",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 2",
+    "effects": [],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nTRACKER",
+      null
+     ],
+     [
+      "be1e1e",
+      "NO\nTRACKER",
       null
      ],
      [
@@ -807,7 +1007,7 @@
     ]
    },
    {
-    "do": "press 1",
+    "do": "press 2",
     "effects": [],
     "files": {},
     "page": "doctor_confirm",
@@ -957,7 +1157,7 @@
     "do": "loop 1",
     "effects": [],
     "files": {},
-    "page": "doctor",
+    "page": "surveillance_group",
     "screen": [
      [
       "3c3c3c",
@@ -965,8 +1165,8 @@
       null
      ],
      [
-      "d77800",
-      "OTHER\nCOPY",
+      "285f78",
+      "SHOW\nTRACKER",
       null
      ],
      [
@@ -1005,11 +1205,112 @@
     "do": "loop 1",
     "effects": [],
     "files": {},
-    "page": "doctor",
+    "page": "surveillance_group",
     "screen": [
      [
       "3c3c3c",
       "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nTRACKER",
+      null
+     ],
+     [
+      "193728",
+      "ALL\nOK",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 0",
+    "effects": [],
+    "files": {},
+    "page": "surveillance",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "193728",
+      "EXT",
+      null
+     ],
+     [
+      "193728",
+      "TRACKER",
+      null
+     ],
+     [
+      "d77800",
+      "SERVICE\n1",
+      null
+     ],
+     [
+      "26262e",
+      "CONFIG",
+      null
+     ],
+     [
+      "26262e",
+      "TOOLS",
+      null
+     ],
+     [
+      "465a82",
+      "MORE\n1/2",
+      null
+     ],
+     [
+      "3c4682",
+      "HIST",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 3",
+    "effects": [],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nSERVICE",
       null
      ],
      [
@@ -1041,16 +1342,11 @@
       "14141e",
       "",
       null
-     ],
-     [
-      "14141e",
-      "",
-      null
      ]
     ]
    },
    {
-    "do": "press 1",
+    "do": "press 2",
     "effects": [],
     "files": {},
     "page": "doctor_confirm",
@@ -1200,22 +1496,22 @@
     "do": "loop 1",
     "effects": [],
     "files": {},
-    "page": "idle",
+    "page": "surveillance_group",
     "screen": [
      [
-      "0050a0",
-      "TILE",
-      "tile"
+      "3c3c3c",
+      "BACK",
+      null
      ],
      [
-      "783c00",
-      "TIMER",
-      "timer"
+      "285f78",
+      "SHOW\nSERVICE",
+      null
      ],
      [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
+      "193728",
+      "ALL\nOK",
+      null
      ],
      [
       "00c83c",
@@ -1223,8 +1519,8 @@
       null
      ],
      [
-      "642828",
-      "MIC\nN/A",
+      "14141e",
+      "",
       null
      ],
      [
@@ -1240,6 +1536,54 @@
      [
       "00c83c",
       "OK!",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nSERVICE",
+      null
+     ],
+     [
+      "193728",
+      "ALL\nOK",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
       null
      ]
     ]
@@ -1569,9 +1913,9 @@
       null
      ],
      [
-      "be1e1e",
-      "DOCTOR\n2",
-      "doctor"
+      "14141e",
+      "",
+      null
      ],
      [
       "14141e",
@@ -1591,10 +1935,10 @@
     ]
    },
    {
-    "do": "press 11",
+    "do": "goto surveillance",
     "effects": [],
     "files": {},
-    "page": "doctor",
+    "page": "surveillance",
     "screen": [
      [
       "3c3c3c",
@@ -1602,13 +1946,96 @@
       null
      ],
      [
+      "193728",
+      "EXT",
+      null
+     ],
+     [
       "be1e1e",
-      "NO\nTRACKER",
+      "TRACKER\n1",
       null
      ],
      [
       "d77800",
-      "OTHER\nCOPY",
+      "SERVICE\n1",
+      null
+     ],
+     [
+      "26262e",
+      "CONFIG",
+      null
+     ],
+     [
+      "26262e",
+      "TOOLS",
+      null
+     ],
+     [
+      "26262e",
+      "TRANSL",
+      null
+     ],
+     [
+      "26262e",
+      "HOOKS",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "3c4682",
+      "HIST",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 2",
+    "effects": [],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nTRACKER",
+      null
+     ],
+     [
+      "be1e1e",
+      "NO\nTRACKER",
       null
      ],
      [
@@ -1674,7 +2101,7 @@
     ]
    },
    {
-    "do": "press 1",
+    "do": "press 2",
     "effects": [],
     "files": {},
     "page": "doctor_confirm",
@@ -1929,7 +2356,7 @@
     "do": "loop 1",
     "effects": [],
     "files": {},
-    "page": "doctor",
+    "page": "surveillance_group",
     "screen": [
      [
       "3c3c3c",
@@ -1937,13 +2364,13 @@
       null
      ],
      [
-      "d77800",
-      "OTHER\nCOPY",
+      "285f78",
+      "SHOW\nTRACKER",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "ALL\nOK",
       null
      ],
      [
@@ -2012,11 +2439,182 @@
     "do": "loop 1",
     "effects": [],
     "files": {},
-    "page": "doctor",
+    "page": "surveillance_group",
     "screen": [
      [
       "3c3c3c",
       "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nTRACKER",
+      null
+     ],
+     [
+      "193728",
+      "ALL\nOK",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 0",
+    "effects": [],
+    "files": {},
+    "page": "surveillance",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "193728",
+      "EXT",
+      null
+     ],
+     [
+      "193728",
+      "TRACKER",
+      null
+     ],
+     [
+      "d77800",
+      "SERVICE\n1",
+      null
+     ],
+     [
+      "26262e",
+      "CONFIG",
+      null
+     ],
+     [
+      "26262e",
+      "TOOLS",
+      null
+     ],
+     [
+      "26262e",
+      "TRANSL",
+      null
+     ],
+     [
+      "26262e",
+      "HOOKS",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "3c4682",
+      "HIST",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 3",
+    "effects": [],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nSERVICE",
       null
      ],
      [
@@ -2083,16 +2681,11 @@
       "14141e",
       "",
       null
-     ],
-     [
-      "14141e",
-      "",
-      null
      ]
     ]
    },
    {
-    "do": "press 1",
+    "do": "press 2",
     "effects": [],
     "files": {},
     "page": "doctor_confirm",
@@ -2347,61 +2940,41 @@
     "do": "loop 1",
     "effects": [],
     "files": {},
-    "page": "idle",
+    "page": "surveillance_group",
     "screen": [
      [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "783c00",
-      "TODO",
+      "3c3c3c",
+      "BACK",
       null
      ],
      [
-      "00c83c",
-      "OK!",
+      "285f78",
+      "SHOW\nSERVICE",
       null
      ],
      [
-      "642828",
-      "MIC\nN/A",
+      "193728",
+      "ALL\nOK",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
       null
      ],
      [
@@ -2420,8 +2993,111 @@
       null
      ],
      [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
       "00c83c",
       "OK!",
+      null
+     ],
+     [
+      "00c83c",
+      "OK!",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nSERVICE",
+      null
+     ],
+     [
+      "193728",
+      "ALL\nOK",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
       null
      ]
     ]
@@ -3079,9 +3755,9 @@
       "terminal"
      ],
      [
-      "be1e1e",
-      "DOCTOR\n2",
-      "doctor"
+      "14141e",
+      "",
+      null
      ],
      [
       "14141e",
@@ -3171,10 +3847,10 @@
     ]
    },
    {
-    "do": "press 14",
+    "do": "goto surveillance",
     "effects": [],
     "files": {},
-    "page": "doctor",
+    "page": "surveillance",
     "screen": [
      [
       "3c3c3c",
@@ -3182,13 +3858,181 @@
       null
      ],
      [
+      "193728",
+      "EXT",
+      null
+     ],
+     [
       "be1e1e",
-      "NO\nTRACKER",
+      "TRACKER\n1",
       null
      ],
      [
       "d77800",
-      "OTHER\nCOPY",
+      "SERVICE\n1",
+      null
+     ],
+     [
+      "26262e",
+      "CONFIG",
+      null
+     ],
+     [
+      "26262e",
+      "TOOLS",
+      null
+     ],
+     [
+      "26262e",
+      "TRANSL",
+      null
+     ],
+     [
+      "26262e",
+      "HOOKS",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "3c4682",
+      "HIST",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 2",
+    "effects": [],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nTRACKER",
+      null
+     ],
+     [
+      "be1e1e",
+      "NO\nTRACKER",
       null
      ],
      [
@@ -3339,7 +4183,7 @@
     ]
    },
    {
-    "do": "press 1",
+    "do": "press 2",
     "effects": [],
     "files": {},
     "page": "doctor_confirm",
@@ -3849,7 +4693,7 @@
     "do": "loop 1",
     "effects": [],
     "files": {},
-    "page": "doctor",
+    "page": "surveillance_group",
     "screen": [
      [
       "3c3c3c",
@@ -3857,13 +4701,13 @@
       null
      ],
      [
-      "d77800",
-      "OTHER\nCOPY",
+      "285f78",
+      "SHOW\nTRACKER",
       null
      ],
      [
-      "14141e",
-      "",
+      "193728",
+      "ALL\nOK",
       null
      ],
      [
@@ -4017,11 +4861,352 @@
     "do": "loop 1",
     "effects": [],
     "files": {},
-    "page": "doctor",
+    "page": "surveillance_group",
     "screen": [
      [
       "3c3c3c",
       "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nTRACKER",
+      null
+     ],
+     [
+      "193728",
+      "ALL\nOK",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 0",
+    "effects": [],
+    "files": {},
+    "page": "surveillance",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "193728",
+      "EXT",
+      null
+     ],
+     [
+      "193728",
+      "TRACKER",
+      null
+     ],
+     [
+      "d77800",
+      "SERVICE\n1",
+      null
+     ],
+     [
+      "26262e",
+      "CONFIG",
+      null
+     ],
+     [
+      "26262e",
+      "TOOLS",
+      null
+     ],
+     [
+      "26262e",
+      "TRANSL",
+      null
+     ],
+     [
+      "26262e",
+      "HOOKS",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "3c4682",
+      "HIST",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 3",
+    "effects": [],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nSERVICE",
       null
      ],
      [
@@ -4173,16 +5358,11 @@
       "14141e",
       "",
       null
-     ],
-     [
-      "14141e",
-      "",
-      null
      ]
     ]
    },
    {
-    "do": "press 1",
+    "do": "press 2",
     "effects": [],
     "files": {},
     "page": "doctor_confirm",
@@ -4692,95 +5872,77 @@
     "do": "loop 1",
     "effects": [],
     "files": {},
-    "page": "idle",
+    "page": "surveillance_group",
     "screen": [
      [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "783c00",
-      "TODO",
+      "3c3c3c",
+      "BACK",
       null
      ],
      [
-      "27405e",
-      "Workspace\n1",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         13
-        ],
-        {
-         "fill": [
-          98,
-          160,
-          234
-         ]
-        }
-       ]
-      ]
+      "285f78",
+      "SHOW\nSERVICE",
+      null
      ],
      [
-      "1e786e",
-      "RSRC",
-      "resources"
+      "193728",
+      "ALL\nOK",
+      null
      ],
      [
-      "32466e",
-      "SURV",
-      "surveillance"
+      "14141e",
+      "",
+      null
      ],
      [
-      "64325a",
-      "INFO",
-      "info"
+      "14141e",
+      "",
+      null
      ],
      [
-      "28463c",
-      "TERM\n0",
-      "terminal"
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
      ],
      [
       "14141e",
@@ -4833,8 +5995,8 @@
       null
      ],
      [
-      "642828",
-      "MIC\nN/A",
+      "14141e",
+      "",
       null
      ],
      [
@@ -4870,6 +6032,174 @@
      [
       "00c83c",
       "OK!",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "loop 1",
+    "effects": [],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nSERVICE",
+      null
+     ],
+     [
+      "193728",
+      "ALL\nOK",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
       null
      ]
     ]

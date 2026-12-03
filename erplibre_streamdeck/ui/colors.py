@@ -132,13 +132,14 @@ GAUGE_NA = (110, 110, 110)
 GAUGE_CHOSEN = (0, 70, 120)
 # Surveillance and doctor: the home button, and the faces of a probe or
 # a problem by its state. SURV_OK is a probe that found nothing, dim;
-# SURV_UNKNOWN one never probed.
+# SURV_UNKNOWN one never probed; SURV_SHOW the SHOW key of a group.
 SURV_TITLE = (50, 70, 110)
 SURV_BROKEN = (190, 30, 30)
 SURV_DEGRADED = (215, 120, 0)
 SURV_OK = (25, 55, 40)
 SURV_UNKNOWN = (38, 38, 46)
 SURV_HISTORY = (60, 70, 130)
+SURV_SHOW = (40, 95, 120)
 REPAIR_MANUAL = (70, 70, 85)
 # Workspaces: the home button before the first read, without an answer,
 # the RENAME key, and the colour that stands for the theme's (a

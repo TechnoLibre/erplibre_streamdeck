@@ -166,7 +166,7 @@
     "do": "press 2",
     "effects": [],
     "files": {},
-    "page": "surveillance",
+    "page": "surveillance_group",
     "screen": [
      [
       "3c3c3c",
@@ -174,8 +174,41 @@
       null
      ],
      [
-      "193728",
-      "EXT",
+      "285f78",
+      "SHOW\nTRACKER",
+      null
+     ],
+     [
+      "be1e1e",
+      "NO\nTRACKER",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 1",
+    "effects": [],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
       null
      ],
      [
@@ -184,18 +217,23 @@
       null
      ],
      [
-      "d77800",
-      "SERVICE\n1",
+      "be1e1e",
+      "NO\nTRACKER",
       null
      ],
      [
-      "465a82",
-      "MORE\n1/3",
+      "14141e",
+      "",
       null
      ],
      [
-      "3c4682",
-      "HIST",
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
       null
      ]
     ]
@@ -206,16 +244,11 @@
      "gdbus ShowProbeLog tracker '{\"title\": \"Surveillance: tracker\", \"state\": \"broken\", \"summary\": \"Open problems: Tracker absent\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent\", \"detail\": \"Tracker absent: demo detail\\n\\nRepairs:\\n- Install the tracker extension\\n  gdbus call InstallRemoteExtension demo-tracker@example.org\\n- Install the suggested extensions\\n  sudo -v && echo demo\"}, {\"time\": 1800000000.0, \"severity\": \"broken\", \"message\": \"TrackerStatus: tracker_absent\", \"detail\": \"\"}]}'"
     ],
     "files": {},
-    "page": "surveillance",
+    "page": "surveillance_group",
     "screen": [
      [
       "3c3c3c",
       "BACK",
-      null
-     ],
-     [
-      "193728",
-      "EXT",
       null
      ],
      [
@@ -224,18 +257,23 @@
       null
      ],
      [
-      "d77800",
-      "SERVICE\n1",
+      "be1e1e",
+      "NO\nTRACKER",
       null
      ],
      [
-      "465a82",
-      "MORE\n1/3",
+      "14141e",
+      "",
       null
      ],
      [
-      "3c4682",
-      "HIST",
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
       null
      ]
     ]
@@ -245,6 +283,44 @@
     "effects": [
      "gdbus introspect"
     ],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nTRACKER",
+      null
+     ],
+     [
+      "be1e1e",
+      "NO\nTRACKER",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 0",
+    "effects": [],
     "files": {},
     "page": "surveillance",
     "screen": [
@@ -578,9 +654,9 @@
       null
      ],
      [
-      "be1e1e",
-      "DOCTOR\n2",
-      "doctor"
+      "14141e",
+      "",
+      null
      ],
      [
       "be1e1e",
@@ -795,7 +871,7 @@
     "do": "press 2",
     "effects": [],
     "files": {},
-    "page": "surveillance",
+    "page": "surveillance_group",
     "screen": [
      [
       "3c3c3c",
@@ -803,8 +879,51 @@
       null
      ],
      [
-      "193728",
-      "EXT",
+      "285f78",
+      "SHOW\nTRACKER",
+      null
+     ],
+     [
+      "be1e1e",
+      "NO\nTRACKER",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 1",
+    "effects": [],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
       null
      ],
      [
@@ -813,28 +932,33 @@
       null
      ],
      [
-      "d77800",
-      "SERVICE\n1",
+      "be1e1e",
+      "NO\nTRACKER",
       null
      ],
      [
-      "26262e",
-      "CONFIG",
+      "14141e",
+      "",
       null
      ],
      [
-      "26262e",
-      "TOOLS",
+      "14141e",
+      "",
       null
      ],
      [
-      "465a82",
-      "MORE\n1/2",
+      "14141e",
+      "",
       null
      ],
      [
-      "3c4682",
-      "HIST",
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
       null
      ]
     ]
@@ -845,16 +969,11 @@
      "gdbus ShowProbeLog tracker '{\"title\": \"Surveillance: tracker\", \"state\": \"broken\", \"summary\": \"Open problems: Tracker absent\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent\", \"detail\": \"Tracker absent: demo detail\\n\\nRepairs:\\n- Install the tracker extension\\n  gdbus call InstallRemoteExtension demo-tracker@example.org\\n- Install the suggested extensions\\n  sudo -v && echo demo\"}, {\"time\": 1800000000.0, \"severity\": \"broken\", \"message\": \"TrackerStatus: tracker_absent\", \"detail\": \"\"}]}'"
     ],
     "files": {},
-    "page": "surveillance",
+    "page": "surveillance_group",
     "screen": [
      [
       "3c3c3c",
       "BACK",
-      null
-     ],
-     [
-      "193728",
-      "EXT",
       null
      ],
      [
@@ -863,28 +982,33 @@
       null
      ],
      [
-      "d77800",
-      "SERVICE\n1",
+      "be1e1e",
+      "NO\nTRACKER",
       null
      ],
      [
-      "26262e",
-      "CONFIG",
+      "14141e",
+      "",
       null
      ],
      [
-      "26262e",
-      "TOOLS",
+      "14141e",
+      "",
       null
      ],
      [
-      "465a82",
-      "MORE\n1/2",
+      "14141e",
+      "",
       null
      ],
      [
-      "3c4682",
-      "HIST",
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
       null
      ]
     ]
@@ -894,6 +1018,54 @@
     "effects": [
      "gdbus introspect"
     ],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nTRACKER",
+      null
+     ],
+     [
+      "be1e1e",
+      "NO\nTRACKER",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 0",
+    "effects": [],
     "files": {},
     "page": "surveillance",
     "screen": [
@@ -1312,9 +1484,9 @@
       null
      ],
      [
-      "be1e1e",
-      "DOCTOR\n2",
-      "doctor"
+      "14141e",
+      "",
+      null
      ],
      [
       "14141e",
@@ -1674,7 +1846,7 @@
     "do": "press 2",
     "effects": [],
     "files": {},
-    "page": "surveillance",
+    "page": "surveillance_group",
     "screen": [
      [
       "3c3c3c",
@@ -1682,8 +1854,86 @@
       null
      ],
      [
-      "193728",
-      "EXT",
+      "285f78",
+      "SHOW\nTRACKER",
+      null
+     ],
+     [
+      "be1e1e",
+      "NO\nTRACKER",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 1",
+    "effects": [],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
       null
      ],
      [
@@ -1692,33 +1942,8 @@
       null
      ],
      [
-      "d77800",
-      "SERVICE\n1",
-      null
-     ],
-     [
-      "26262e",
-      "CONFIG",
-      null
-     ],
-     [
-      "26262e",
-      "TOOLS",
-      null
-     ],
-     [
-      "26262e",
-      "TRANSL",
-      null
-     ],
-     [
-      "26262e",
-      "HOOKS",
-      null
-     ],
-     [
-      "d77800",
-      "TIMERS\n1",
+      "be1e1e",
+      "NO\nTRACKER",
       null
      ],
      [
@@ -1747,8 +1972,38 @@
       null
      ],
      [
-      "3c4682",
-      "HIST",
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
       null
      ]
     ]
@@ -1759,16 +2014,11 @@
      "gdbus ShowProbeLog tracker '{\"title\": \"Surveillance: tracker\", \"state\": \"broken\", \"summary\": \"Open problems: Tracker absent\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent\", \"detail\": \"Tracker absent: demo detail\\n\\nRepairs:\\n- Install the tracker extension\\n  gdbus call InstallRemoteExtension demo-tracker@example.org\\n- Install the suggested extensions\\n  sudo -v && echo demo\"}, {\"time\": 1800000000.0, \"severity\": \"broken\", \"message\": \"TrackerStatus: tracker_absent\", \"detail\": \"\"}]}'"
     ],
     "files": {},
-    "page": "surveillance",
+    "page": "surveillance_group",
     "screen": [
      [
       "3c3c3c",
       "BACK",
-      null
-     ],
-     [
-      "193728",
-      "EXT",
       null
      ],
      [
@@ -1777,33 +2027,8 @@
       null
      ],
      [
-      "d77800",
-      "SERVICE\n1",
-      null
-     ],
-     [
-      "26262e",
-      "CONFIG",
-      null
-     ],
-     [
-      "26262e",
-      "TOOLS",
-      null
-     ],
-     [
-      "26262e",
-      "TRANSL",
-      null
-     ],
-     [
-      "26262e",
-      "HOOKS",
-      null
-     ],
-     [
-      "d77800",
-      "TIMERS\n1",
+      "be1e1e",
+      "NO\nTRACKER",
       null
      ],
      [
@@ -1832,8 +2057,38 @@
       null
      ],
      [
-      "3c4682",
-      "HIST",
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
       null
      ]
     ]
@@ -1843,6 +2098,89 @@
     "effects": [
      "gdbus introspect"
     ],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nTRACKER",
+      null
+     ],
+     [
+      "be1e1e",
+      "NO\nTRACKER",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 0",
+    "effects": [],
     "files": {},
     "page": "surveillance",
     "screen": [
@@ -2571,9 +2909,9 @@
       null
      ],
      [
-      "be1e1e",
-      "DOCTOR\n2",
-      "doctor"
+      "14141e",
+      "",
+      null
      ],
      [
       "14141e",
@@ -3316,7 +3654,7 @@
     "do": "press 2",
     "effects": [],
     "files": {},
-    "page": "surveillance",
+    "page": "surveillance_group",
     "screen": [
      [
       "3c3c3c",
@@ -3324,8 +3662,171 @@
       null
      ],
      [
-      "193728",
-      "EXT",
+      "285f78",
+      "SHOW\nTRACKER",
+      null
+     ],
+     [
+      "be1e1e",
+      "NO\nTRACKER",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 1",
+    "effects": [],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
       null
      ],
      [
@@ -3334,33 +3835,8 @@
       null
      ],
      [
-      "d77800",
-      "SERVICE\n1",
-      null
-     ],
-     [
-      "26262e",
-      "CONFIG",
-      null
-     ],
-     [
-      "26262e",
-      "TOOLS",
-      null
-     ],
-     [
-      "26262e",
-      "TRANSL",
-      null
-     ],
-     [
-      "26262e",
-      "HOOKS",
-      null
-     ],
-     [
-      "d77800",
-      "TIMERS\n1",
+      "be1e1e",
+      "NO\nTRACKER",
       null
      ],
      [
@@ -3474,8 +3950,38 @@
       null
      ],
      [
-      "3c4682",
-      "HIST",
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
       null
      ]
     ]
@@ -3486,16 +3992,11 @@
      "gdbus ShowProbeLog tracker '{\"title\": \"Surveillance: tracker\", \"state\": \"broken\", \"summary\": \"Open problems: Tracker absent\", \"entries\": [{\"time\": 1800000000.3, \"severity\": \"broken\", \"message\": \"Tracker absent\", \"detail\": \"Tracker absent: demo detail\\n\\nRepairs:\\n- Install the tracker extension\\n  gdbus call InstallRemoteExtension demo-tracker@example.org\\n- Install the suggested extensions\\n  sudo -v && echo demo\"}, {\"time\": 1800000000.0, \"severity\": \"broken\", \"message\": \"TrackerStatus: tracker_absent\", \"detail\": \"\"}]}'"
     ],
     "files": {},
-    "page": "surveillance",
+    "page": "surveillance_group",
     "screen": [
      [
       "3c3c3c",
       "BACK",
-      null
-     ],
-     [
-      "193728",
-      "EXT",
       null
      ],
      [
@@ -3504,33 +4005,8 @@
       null
      ],
      [
-      "d77800",
-      "SERVICE\n1",
-      null
-     ],
-     [
-      "26262e",
-      "CONFIG",
-      null
-     ],
-     [
-      "26262e",
-      "TOOLS",
-      null
-     ],
-     [
-      "26262e",
-      "TRANSL",
-      null
-     ],
-     [
-      "26262e",
-      "HOOKS",
-      null
-     ],
-     [
-      "d77800",
-      "TIMERS\n1",
+      "be1e1e",
+      "NO\nTRACKER",
       null
      ],
      [
@@ -3644,8 +4120,38 @@
       null
      ],
      [
-      "3c4682",
-      "HIST",
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
       null
      ]
     ]
@@ -3655,6 +4161,174 @@
     "effects": [
      "gdbus introspect"
     ],
+    "files": {},
+    "page": "surveillance_group",
+    "screen": [
+     [
+      "3c3c3c",
+      "BACK",
+      null
+     ],
+     [
+      "285f78",
+      "SHOW\nTRACKER",
+      null
+     ],
+     [
+      "be1e1e",
+      "NO\nTRACKER",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ],
+     [
+      "14141e",
+      "",
+      null
+     ]
+    ]
+   },
+   {
+    "do": "press 0",
+    "effects": [],
     "files": {},
     "page": "surveillance",
     "screen": [
@@ -5096,9 +5770,9 @@
       "terminal"
      ],
      [
-      "be1e1e",
-      "DOCTOR\n2",
-      "doctor"
+      "14141e",
+      "",
+      null
      ],
      [
       "14141e",
