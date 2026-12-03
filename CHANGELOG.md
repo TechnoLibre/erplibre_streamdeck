@@ -184,6 +184,8 @@ version that matters to ERPLibre and the GNOME extension is the one of
   interpreter of the tests that run the real Stream Deck library.
 
 ### Changed
+- The TODO home key is a red grey (`colors.TODO_TITLE`), no longer the
+  brown of the TIMER key beside it.
 - The doctor's repairs move to the Surveillance page, and the DOCTOR
   dashboard tile and the `doctor` page go away: both showed the same
   problems, only one repaired them. A group key of the Surveillance

@@ -577,7 +577,7 @@ PLUGIN = Plugin(
     ],
     home_button=HomeButton(
         90,
-        face=lambda ctx: KeyFace(colors.TIMER_TITLE, ctx.t("TODO")),
+        face=lambda ctx: KeyFace(colors.TODO_TITLE, ctx.t("TODO")),
         press=_launch_todo_terminal,
     ),
     tiles=[

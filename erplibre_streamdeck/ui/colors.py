@@ -115,6 +115,8 @@ CLAUDE_AWAIT_STOP = (212, 160, 23)  # yellow
 CLAUDE_AWAIT_NOTIFY = (198, 40, 40)  # red
 MPV_ACTIVE = (40, 100, 180)  # blue
 TODO_TERMINAL = (140, 90, 50)  # warm tan, distinct from claude/mpv
+# The TODO home key: a red grey, apart from the TIMER key's brown.
+TODO_TITLE = (112, 72, 76)
 ICON_WHITE = (255, 255, 255)
 ICON_RED = (220, 30, 30)
 TEXT_SHADOW = (0, 0, 0)
