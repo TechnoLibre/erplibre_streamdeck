@@ -62,12 +62,16 @@ Enabled field, then PREFS when the extension has preferences (a
 `gnome-extensions enable|disable|prefs <uuid>` as a job, away from the
 lock, with the same timeout and locale as the reads, and flashes OK or
 ERR; enable and disable read the list again in the same job, so the
-page shows the new state at once. Disabling ERPLibre Home itself, or
-one of its hot reload copies (own_extension), takes away the deck's
-D-Bus features: its first press only arms the key, which reads
-DISABLE SURE?, and a second press within CONFIRM_SEC disables; any
-other key, or the delay running out, disarms it. Once a read lists
-the extension no more, the page leaves for the list. Under
+page shows the new state at once. GNOME's extension service shows one
+preferences window at a time and refuses a second one (PREFS_OPEN):
+the job then focuses the window already open (focus_prefs_window), the
+PREFS key reads PREFS OPEN in orange for PREFS_OPEN_SEC instead of ERR,
+and one journal line says to close that window first. Disabling
+ERPLibre Home itself, or one of its hot reload copies (own_extension),
+takes away the deck's D-Bus features: its first press only arms the
+key, which reads DISABLE SURE?, and a second press within CONFIRM_SEC
+disables; any other key, or the delay running out, disarms it. Once a
+read lists the extension no more, the page leaves for the list. Under
 EXTENSION_MIN_KEYS keys the page says the deck is too small.
 
 A poll reads every item but PROBLEMS each POLL_SEC while any of the
@@ -82,6 +86,7 @@ a page tick redraws when the alert book changes.
 PROC_DIR, ENVIRON (None: os.environ), UNAME and CPU_COUNT are the
 sources of the system reads, looked up at each read."""
 
+import json
 import os
 import re
 import shutil
@@ -114,6 +119,16 @@ LINE_CHARS = 9
 EXTENSION_MIN_KEYS = 4
 # How long an armed DISABLE of ERPLibre Home waits for its second press.
 CONFIRM_SEC = 5.0
+# How long the PREFS key reads PREFS OPEN after GNOME refused a second
+# preferences window.
+PREFS_OPEN_SEC = 4.0
+# The error of GNOME's extension service (extensionsService.js) while
+# it shows a preferences window: a literal it does not translate.
+PREFS_ALREADY_SHOWN = "Already showing a prefs dialog"
+# The wm_class of that window: the service's application id.
+PREFS_WM_CLASS = "org.gnome.Shell.Extensions"
+# The outcomes of run_extension_command.
+DONE, FAILED, PREFS_OPEN = "done", "failed", "prefs open"
 # The uuid prefix of the hot reload copies of ERPLibre Home, the
 # extension's RELOAD_UUID_PREFIX: each copy serves the same D-Bus
 # object.
@@ -516,21 +531,55 @@ def read_extensions(log):
 
 def run_extension_command(verb, uuid, log):
     """`gnome-extensions <verb> <uuid>` (enable, disable or prefs), with
-    COMMAND_TIMEOUT_SEC and LC_ALL=C.UTF-8; True when it exits 0. A
-    uuid that reads as an option is refused before anything runs."""
+    COMMAND_TIMEOUT_SEC and LC_ALL=C.UTF-8: DONE when it exits 0,
+    PREFS_OPEN when prefs fails with PREFS_ALREADY_SHOWN, which the
+    service writes in English under any locale, FAILED otherwise. A
+    failure is written through `log`, but PREFS_OPEN, which the caller
+    explains. A uuid that reads as an option is refused before anything
+    runs."""
     if verb not in ("enable", "disable", "prefs") or uuid.startswith("-"):
         log(f"gnome-extensions {verb} refused: {uuid!r}")
-        return False
+        return FAILED
     done = _command(["gnome-extensions", verb, uuid], log)
     if done is None:
-        return False
+        return FAILED
     if done.returncode != 0:
+        said = f"{done.stdout} {done.stderr}"
+        if verb == "prefs" and PREFS_ALREADY_SHOWN in said:
+            return PREFS_OPEN
         log(
             f"gnome-extensions {verb} {uuid} exit {done.returncode}: "
             f"{(done.stderr or done.stdout).strip()}"
         )
+        return FAILED
+    return DONE
+
+
+def focus_prefs_window(dbus):
+    """Focus the preferences window of GNOME's extension service, the
+    first of the extension's ListWindows whose wm_class is
+    PREFS_WM_CLASS; True once FocusWindowById answers true. False when
+    the answer is missing or unreadable, or lists no such window:
+    ListWindows keeps only normal windows outside the taskbar's skip
+    list, which leaves out one opened as a dialog of another window.
+    Runs as a job, outside the lock: only `dbus`."""
+    try:
+        r = dbus.call("ListWindows", timeout=2)
+        windows = json.loads(r.string or "null")
+    except ValueError:
         return False
-    return True
+    if not isinstance(windows, list):
+        return False
+    for w in windows:
+        if not isinstance(w, dict) or not w.get("id"):
+            continue
+        if str(w.get("wm_class") or "").casefold() == (
+            PREFS_WM_CLASS.casefold()
+        ):
+            return dbus.call(
+                "FocusWindowById", str(w["id"]), timeout=2
+            ).true
+    return False
 
 
 def read_shell_version(log):
@@ -1029,6 +1078,22 @@ def toggle_face(ctx, ext, armed=False):
     return _face(colors.INFO_EXT_DISABLE, t("DISABLE"))
 
 
+def _prefs_open(ctx):
+    """PREFS reads PREFS OPEN: GNOME refused a second preferences
+    window less than PREFS_OPEN_SEC ago."""
+    until = getattr(ctx.state(), "prefs_open_until", None)
+    return until is not None and time.monotonic() < until
+
+
+def prefs_face(ctx, already_open=False):
+    """PREFS; PREFS OPEN, orange, while another preferences window holds
+    GNOME's one place."""
+    t = ctx.t
+    if already_open:
+        return _face(colors.INFO_EXT_PREFS_OPEN, t("PREFS"), t("OPEN"))
+    return _face(colors.INFO_EXT_PREFS, t("PREFS"))
+
+
 def _render_extension(ctx):
     k = ctx.keys
     if not k:
@@ -1043,32 +1108,44 @@ def _render_extension(ctx):
         faces[k["face"]] = extension_face(ctx, ext)
         faces[k["toggle"]] = toggle_face(ctx, ext, _armed(ctx))
         if ext.get("prefs"):
-            faces[k["prefs"]] = _face(colors.INFO_EXT_PREFS, ctx.t("PREFS"))
+            faces[k["prefs"]] = prefs_face(ctx, _prefs_open(ctx))
     for key in range(ctx.geo.total_keys):
         ctx.set_key(key, faces.get(key, KeyFace(colors.EMPTY, "")))
 
 
-def _act(verb, uuid, log):
-    """The job of a toggle or PREFS press: (ok, the list read again
-    after enable or disable, None after prefs)."""
-    ok = run_extension_command(verb, uuid, log)
-    return ok, read_extensions(log) if verb != "prefs" else None
+def _act(verb, uuid, dbus, log):
+    """The job of a toggle or PREFS press: (outcome of
+    run_extension_command, the list read again after enable or disable,
+    None after prefs). On PREFS_OPEN it focuses the window already open
+    and writes one line saying so."""
+    outcome = run_extension_command(verb, uuid, log)
+    if outcome == PREFS_OPEN:
+        shown = ("brought forward" if focus_prefs_window(dbus)
+                 else "not brought forward: not listed, or no answer")
+        log(
+            f"gnome-extensions prefs {uuid}: a preferences window is "
+            f"already open, GNOME shows one at a time; close it first "
+            f"({shown})"
+        )
+    return outcome, read_extensions(log) if verb != "prefs" else None
 
 
 def _acted(what):
     """then() of an _act job: keep the list read again, flash OK or
-    ERR."""
+    ERR; after PREFS_OPEN no flash, the PREFS key reads PREFS OPEN."""
 
     def then(ctx, result, error):
+        st = ctx.state()
         if error is not None:
             ctx.flash(False, f"{what} failed: {error!r}", grace=False)
         else:
-            ok, extensions = result
-            st = ctx.state()
+            outcome, extensions = result
             if extensions is not None and st.data is not None:
                 st.data = dict(st.data, extensions=extensions)
-            if ok:
+            if outcome == DONE:
                 ctx.flash(True)
+            elif outcome == PREFS_OPEN:
+                st.prefs_open_until = time.monotonic() + PREFS_OPEN_SEC
             else:
                 ctx.flash(False, f"{what} failed", grace=False)
         ctx.render()
@@ -1104,22 +1181,26 @@ def _handle_extension(ctx, key):
         if armed:
             ctx.render()
         return
-    uuid, log = ext["uuid"], ctx.log
+    uuid, dbus, log = ext["uuid"], ctx.dbus, ctx.log
     if armed:
         ctx.render()
-    ctx.run_blocking(lambda: _act(verb, uuid, log),
+    ctx.run_blocking(lambda: _act(verb, uuid, dbus, log),
                      _acted(f"gnome-extensions {verb} {uuid}"))
 
 
 def _tick_extension(ctx, now):
     """Leave for the list once the extension is gone; disarm DISABLE
-    once CONFIRM_SEC ran out."""
+    once CONFIRM_SEC ran out, and PREFS OPEN once PREFS_OPEN_SEC did."""
     if _extension_gone(ctx):
         ctx.goto(EXTENSIONS_PAGE)
         return
     st = ctx.state()
     if st.armed_until is not None and now >= st.armed_until:
         st.armed_until = None
+        ctx.render()
+    until = getattr(st, "prefs_open_until", None)
+    if until is not None and now >= until:
+        st.prefs_open_until = None
         ctx.render()
 
 
@@ -1147,6 +1228,7 @@ def _setup(ctx):
     st.ext_offset = 0
     st.ext_uuid = None
     st.armed_until = None
+    st.prefs_open_until = None
     st.revision = None
     _RT.reset()
     _RT.started = short_commit(paths.DECK_DIR)

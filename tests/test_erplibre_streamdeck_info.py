@@ -13,6 +13,7 @@ the page of one extension: the gnome-extensions commands it runs, under
 a stubbed subprocess.run, and the confirmation before ERPLibre Home is
 disabled. Every value is invented."""
 
+import json
 import os
 import re
 import subprocess
@@ -1119,6 +1120,7 @@ class ExtensionCtx(FakeCtx):
         self.jobs = []
         self.flashes = []
         self.logged = []
+        self.dbus = FakeDbus([])
 
     def run_blocking(self, work, then=None):
         self.jobs.append((work, then))
@@ -1187,9 +1189,8 @@ class ExtensionCommandTest(unittest.TestCase):
 
             logged = []
             with mock.patch.object(I.subprocess, "run", run):
-                self.assertTrue(
-                    I.run_extension_command(verb, DEMO_UUID, logged.append)
-                )
+                self.assertEqual(I.DONE, I.run_extension_command(
+                    verb, DEMO_UUID, logged.append))
             self.assertEqual(["gnome-extensions", verb, DEMO_UUID],
                              seen["argv"])
             self.assertEqual("C.UTF-8", seen["env"]["LC_ALL"])
@@ -1202,9 +1203,8 @@ class ExtensionCommandTest(unittest.TestCase):
 
         logged = []
         with mock.patch.object(I.subprocess, "run", run):
-            self.assertFalse(
-                I.run_extension_command("prefs", DEMO_UUID, logged.append)
-            )
+            self.assertEqual(I.FAILED, I.run_extension_command(
+                "prefs", DEMO_UUID, logged.append))
         self.assertEqual(
             [f"gnome-extensions prefs {DEMO_UUID} exit 2: no prefs"], logged
         )
@@ -1214,20 +1214,85 @@ class ExtensionCommandTest(unittest.TestCase):
 
         logged = []
         with mock.patch.object(I.subprocess, "run", timeout):
-            self.assertFalse(
-                I.run_extension_command("enable", DEMO_UUID, logged.append)
-            )
+            self.assertEqual(I.FAILED, I.run_extension_command(
+                "enable", DEMO_UUID, logged.append))
         self.assertEqual(1, len(logged))
 
     def test_another_verb_or_an_option_uuid_runs_nothing(self):
         with mock.patch.object(I.subprocess, "run") as run:
             logged = []
-            self.assertFalse(I.run_extension_command(
+            self.assertEqual(I.FAILED, I.run_extension_command(
                 "uninstall", DEMO_UUID, logged.append))
-            self.assertFalse(I.run_extension_command(
+            self.assertEqual(I.FAILED, I.run_extension_command(
                 "disable", "--user", logged.append))
         run.assert_not_called()
         self.assertEqual(2, len(logged))
+
+    def test_a_prefs_window_already_open_is_its_own_outcome(self):
+        """GNOME's refusal of a second preferences window reads
+        PREFS_OPEN, written by the caller; the same words from another
+        verb, or another prefs failure, stay FAILED."""
+        said = (f"Failed to open prefs for extension \u201c{DEMO_UUID}"
+                f"\u201d: {I.PREFS_ALREADY_SHOWN}\n")
+
+        def run(argv, **kw):
+            return subprocess.CompletedProcess(argv, 2, "", said)
+
+        logged = []
+        with mock.patch.object(I.subprocess, "run", run):
+            self.assertEqual(I.PREFS_OPEN, I.run_extension_command(
+                "prefs", DEMO_UUID, logged.append))
+            self.assertEqual([], logged)
+            self.assertEqual(I.FAILED, I.run_extension_command(
+                "enable", DEMO_UUID, logged.append))
+        self.assertEqual(1, len(logged))
+
+
+class FakeDbus:
+    """dbus.call() answering ListWindows with `windows` (None: an
+    error) and FocusWindowById with `focused`; the calls in `calls`."""
+
+    def __init__(self, windows=None, focused=True):
+        self.windows, self.focused, self.calls = windows, focused, []
+
+    def call(self, method, *args, timeout=3):
+        self.calls.append((method, *args))
+        if method == "ListWindows":
+            if self.windows is None:
+                return dbus_mod.Reply(1, "", "no object")
+            return dbus_mod.Reply(0, S.gvariant_string(
+                json.dumps(self.windows)))
+        if method == "FocusWindowById":
+            return dbus_mod.Reply(0, f"({str(self.focused).lower()},)")
+        return dbus_mod.Reply(1, "", "unexpected")
+
+
+PREFS_WINDOW = {"id": 42, "wm_class": "org.gnome.Shell.Extensions",
+                "title": "Demo Ext"}
+OTHER_WINDOW = {"id": 7, "wm_class": "org.demo.Editor", "title": "x"}
+
+
+class FocusPrefsWindowTest(unittest.TestCase):
+    def test_focuses_the_window_of_the_extension_service(self):
+        dbus = FakeDbus([OTHER_WINDOW, PREFS_WINDOW])
+        self.assertTrue(I.focus_prefs_window(dbus))
+        self.assertEqual([("ListWindows",), ("FocusWindowById", "42")],
+                         dbus.calls)
+
+    def test_no_such_window_or_no_answer(self):
+        for windows in ([OTHER_WINDOW], None, {"id": 1}):
+            dbus = FakeDbus(windows)
+            self.assertFalse(I.focus_prefs_window(dbus))
+            self.assertEqual([("ListWindows",)], dbus.calls)
+
+    def test_an_unreadable_answer(self):
+        dbus = FakeDbus()
+        dbus.call = lambda *a, **k: dbus_mod.Reply(0, "('not json',)")
+        self.assertFalse(I.focus_prefs_window(dbus))
+
+    def test_focus_refused(self):
+        self.assertFalse(I.focus_prefs_window(
+            FakeDbus([PREFS_WINDOW], focused=False)))
 
 
 class ExtensionPageTest(unittest.TestCase):
@@ -1348,7 +1413,7 @@ class ExtensionPageTest(unittest.TestCase):
         ctx = self._ctx(_ext_with(DEMO_UUID, True))
         I._handle_extension(ctx, 2)
         (work, then), = ctx.jobs
-        then(ctx, (False, None), None)
+        then(ctx, (I.FAILED, None), None)
         then(ctx, None, RuntimeError("boom"))
         self.assertEqual(
             [(False, f"gnome-extensions disable {DEMO_UUID} failed"),
@@ -1356,6 +1421,64 @@ class ExtensionPageTest(unittest.TestCase):
                      "RuntimeError('boom')")],
             ctx.flashes,
         )
+
+    def _prefs_job(self, ctx, stderr, windows):
+        """Press PREFS, run its job with gnome-extensions prefs failing
+        with `stderr` and ListWindows answering `windows`."""
+        ctx.dbus = FakeDbus(windows)
+        I._handle_extension(ctx, 3)
+        (work, then), = ctx.jobs
+        ctx.jobs.clear()
+
+        def run(argv, **kw):
+            return subprocess.CompletedProcess(argv, 2, "", stderr)
+
+        with mock.patch.object(I.subprocess, "run", run), \
+                mock.patch.object(I.time, "monotonic", lambda: 100.0):
+            result = work()
+            then(ctx, result, None)
+
+    def test_prefs_already_open_focuses_it_and_says_so(self):
+        ctx = self._ctx(_ext_with(RELOAD_UUID, True, prefs=True),
+                        uuid=RELOAD_UUID)
+        self._prefs_job(ctx, f"{I.PREFS_ALREADY_SHOWN}\n",
+                        [OTHER_WINDOW, PREFS_WINDOW])
+        self.assertEqual([("ListWindows",), ("FocusWindowById", "42")],
+                         ctx.dbus.calls)
+        self.assertEqual([], ctx.flashes)
+        self.assertEqual(1, len(ctx.logged))
+        self.assertIn("close it first (brought forward)", ctx.logged[0])
+        with mock.patch.object(I.time, "monotonic", lambda: 101.0):
+            ctx.render()
+        self.assertEqual("PREFS\nOPEN", self._texts(ctx)[3])
+        self.assertEqual(colors.INFO_EXT_PREFS_OPEN, ctx.painted[3].color)
+        I._tick_extension(ctx, 100.0 + I.PREFS_OPEN_SEC - 0.1)
+        self.assertIsNotNone(ctx.state().prefs_open_until)
+        I._tick_extension(ctx, 100.0 + I.PREFS_OPEN_SEC)
+        self.assertIsNone(ctx.state().prefs_open_until)
+        self.assertEqual("PREFS", self._texts(ctx)[3])
+        self.assertEqual(colors.INFO_EXT_PREFS, ctx.painted[3].color)
+
+    def test_prefs_already_open_but_not_listed(self):
+        ctx = self._ctx(_ext_with(DEMO_UUID, True, prefs=True))
+        self._prefs_job(ctx, I.PREFS_ALREADY_SHOWN, [OTHER_WINDOW])
+        self.assertEqual([("ListWindows",)], ctx.dbus.calls)
+        self.assertEqual([], ctx.flashes)
+        self.assertIn("(not brought forward: not listed, or no answer)", ctx.logged[0])
+        with mock.patch.object(I.time, "monotonic", lambda: 101.0):
+            ctx.render()
+        self.assertEqual("PREFS\nOPEN", self._texts(ctx)[3])
+
+    def test_another_prefs_failure_flashes_err(self):
+        ctx = self._ctx(_ext_with(DEMO_UUID, True, prefs=True))
+        self._prefs_job(ctx, "no prefs\n", [PREFS_WINDOW])
+        self.assertEqual([], ctx.dbus.calls)
+        self.assertEqual(
+            [(False, f"gnome-extensions prefs {DEMO_UUID} failed")],
+            ctx.flashes,
+        )
+        self.assertIsNone(getattr(ctx.state(), "prefs_open_until", None))
+        self.assertEqual("PREFS", self._texts(ctx)[3])
 
     def test_the_job_acts_on_the_extension_of_the_press(self):
         """A read that lands while the job runs changes neither the
@@ -1453,7 +1576,7 @@ class HomeAndLabelsTest(unittest.TestCase):
                   "KERNEL", "UPTIME", "LOAD", "PROBLEMS", "HOT", "RESTART",
                   "NEED", "NO D-BUS", "CPU", "N/A", "MORE", "BACK",
                   "SHELL EXT", "NONE", "ENABLE", "DISABLE", "SURE?",
-                  "PREFS"}
+                  "PREFS", "OPEN"}
         labels |= {word for word, _ in I.EXT_STATES.values()}
         labels |= set(I.EXT_TRANSIENT.values())
         labels.add("ABSENT")

@@ -267,6 +267,14 @@ version that matters to ERPLibre and the GNOME extension is the one of
 - The speech-to-text guide is `TRANSLATOR.md` (formerly `gpt.md`).
 
 ### Fixed
+- PREFS on the page of one extension no longer flashes ERR while
+  another preferences window is open: GNOME's extension service shows
+  one at a time and refuses a second with "Already showing a prefs
+  dialog". The deck then focuses that window, found by its wm_class
+  `org.gnome.Shell.Extensions` in the extension's `ListWindows`, with
+  `FocusWindowById`, the key reads PREFS OPEN in orange for 4 s, and
+  one journal line says to close it first. Any other failure still
+  flashes ERR.
 - A press on a key past the deck's grid (the two touch points a Neo
   reports as keys 8 and 9) reaches no page and leaves the last pressed
   key as it was: on the tiling page it was a row below the grid, and

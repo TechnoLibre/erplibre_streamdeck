@@ -124,6 +124,8 @@ LABELS = {
         'DISABLE':    'DÉSACTIV.',
         'SURE?':      'CERTAIN?',
         'PREFS':      'RÉGLAGES',
+        # PREFS OPEN: another preferences window is open.
+        'OPEN':       'OUVERTS',
         # Counts of the SHELL EXT key: `{n}` is the number, at most two
         # digits within a key's nine characters.
         '{n} ON':     '{n} ACTIVE',
