@@ -95,7 +95,7 @@ import sys
 import time
 from pathlib import Path
 
-from erplibre_streamdeck import CONTRACT_VERSION, hot_reload, paths
+from erplibre_streamdeck import CONTRACT_VERSION, gitref, hot_reload, paths
 from erplibre_streamdeck import dbus as dbus_mod
 from erplibre_streamdeck.plugin import (
     PLUGIN_API, HomeButton, KeyFace, Page, Plugin, Poll, RepeatLog,
@@ -181,7 +181,6 @@ LIST_FIELDS = {
 CONTRACT_LINE = re.compile(
     r"^\*\*Contract version: (\d+\.\d+)\*\*$", re.MULTILINE
 )
-SHA = re.compile(r"[0-9a-f]{40}(?:[0-9a-f]{24})?")
 ERPLIBRE_ODOO = re.compile(r"odoo(\d+\.\d+)_")
 SHELL_VERSION = re.compile(r"(\d+(?:\.[0-9A-Za-z]+)*)\s*$")
 
@@ -218,80 +217,12 @@ def _environ():
 # ------------------------------------------------------------------ reads
 
 
-def _first_line(path):
-    """The first line of the text file `path`, stripped; None when it is
-    missing, unreadable or empty."""
-    try:
-        with open(path, encoding="utf-8", errors="replace") as f:
-            line = f.readline().strip()
-    except OSError:
-        return None
-    return line or None
-
-
-def git_dir(repo):
-    """The git directory of the clone `repo`: its .git directory, or the
-    one a .git file names (`gitdir: <path>`, relative to `repo`); None
-    otherwise."""
-    dot = Path(repo) / ".git"
-    if dot.is_dir():
-        return dot
-    line = _first_line(dot)
-    if line and line.startswith("gitdir:"):
-        target = Path(line[len("gitdir:"):].strip())
-        target = target if target.is_absolute() else Path(repo) / target
-        return target if target.is_dir() else None
-    return None
-
-
-def _packed_ref(path, ref):
-    try:
-        text = Path(path).read_text(encoding="utf-8", errors="replace")
-    except OSError:
-        return None
-    for line in text.splitlines():
-        if not line or line[0] in "#^":
-            continue
-        sha, _, name = line.partition(" ")
-        if name.strip() == ref:
-            return sha.strip()
-    return None
-
-
 def short_commit(repo, chars=SHORT_COMMIT):
     """The first `chars` hex digits of the commit HEAD names in the clone
-    `repo`, read from its files: HEAD itself when detached, else the ref
-    it points to, as a loose ref file or a line of packed-refs, looked
-    up in the git directory and then in its common directory (a
-    worktree's `commondir`). None when any of these is missing or not a
-    commit id."""
-    gd = git_dir(repo)
-    if gd is None:
-        return None
-    head = _first_line(gd / "HEAD")
-    if head is None:
-        return None
-    sha = head
-    if head.startswith("ref:"):
-        ref = head[len("ref:"):].strip()
-        bases = [gd]
-        common = _first_line(gd / "commondir")
-        if common:
-            path = Path(common)
-            bases.append(path if path.is_absolute() else gd / path)
-        sha = None
-        for base in bases:
-            sha = _first_line(base / ref)
-            if sha:
-                break
-        else:
-            for base in bases:
-                sha = _packed_ref(base / "packed-refs", ref)
-                if sha:
-                    break
-    if not sha or not SHA.fullmatch(sha):
-        return None
-    return sha[:chars]
+    `repo`, read from its files (gitref.head_commit); None when it cannot
+    be read."""
+    sha = gitref.head_commit(repo)
+    return None if sha is None else sha[:chars]
 
 
 def parse_contract_version(text):
@@ -607,14 +538,14 @@ def read_erplibre(root=None):
     if root is None:
         return {"erplibre": None, "odoo": None}
     root = Path(root)
-    odoo = _first_line(root / ".odoo-version")
+    odoo = gitref.first_line(root / ".odoo-version")
     if odoo is None:
         found = ERPLIBRE_ODOO.match(
-            _first_line(root / ".erplibre-version") or ""
+            gitref.first_line(root / ".erplibre-version") or ""
         )
         odoo = found.group(1) if found else None
     return {
-        "erplibre": _first_line(root / ".erplibre-semver-version"),
+        "erplibre": gitref.first_line(root / ".erplibre-semver-version"),
         "odoo": odoo,
     }
 

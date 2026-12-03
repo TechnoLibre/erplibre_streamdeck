@@ -8,6 +8,14 @@ version that matters to ERPLibre and the GNOME extension is the one of
 ## [Unreleased]
 
 ### Added
+- The running version record, module `running`:
+  `$XDG_STATE_HOME/erplibre-home/deck_running.json` holds the
+  `CONTRACT_VERSION` the deck program loaded, the full commit its
+  clone's HEAD named then (read without git, module `gitref`, which the
+  Info page now shares), its pid and start time. Written once the deck
+  lock is held and the code imports, at each start and after each
+  reload, replaced atomically, removed at a stop; the extension reads it to tell the
+  running code from the clone on disk; contract 1.11.
 - The page of one GNOME Shell extension, `info_extension`: a press on
   an extension of the `info_extensions` page opens it, for the
   extension the key showed at the press. BACK returns to the list; the

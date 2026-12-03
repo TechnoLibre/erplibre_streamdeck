@@ -1,6 +1,6 @@
 # Contract between the deck program and ERPLibre
 
-**Contract version: 1.10**
+**Contract version: 1.11**
 
 The deck program runs on its own (see `README.md`). ERPLibre also clones
 this repository at `script/stream_deck/deck/`, by Google Repo or by
@@ -194,8 +194,20 @@ deck flashes ERR, and key 0 of the controller prints a line.
      [<entry>]}`, the 200 newest, oldest first, an entry being `{"time",
      "severity", "probe_id", "problem_id", "message", "detail",
      "source", "plugin"}`), written by the deck only and replaced
-     atomically; `claude/` and `mpv/`, records the deck reads, as the
-     extension's contract states.
+     atomically; `deck_running.json`, the version of the deck program
+     running (format 1: `{"format": 1, "contract": "<X.Y>", "commit":
+     <sha or null>, "pid": <integer>, "started_at": <epoch seconds>}`,
+     `contract` the `CONTRACT_VERSION` the process loaded, `commit` the
+     full commit id the clone's HEAD named when it loaded, read without
+     git, null when unreadable), written by the deck program only, once
+     it holds the deck lock and its code imports, at each start and
+     again after each reload (a reload whose import fails leaves the
+     previous record), replaced atomically, and removed at a stop; a
+     process killed without a stop leaves it, so a reader trusts it only
+     while `pid` runs a program whose command line names
+     `erplibre_streamdeck`. The GNOME extension reads it to tell the code running from
+     the clone on disk; `claude/` and `mpv/`, records the deck reads, as
+     the extension's contract states.
 8. **Python modules** ERPLibre imports, with the repository root on
    `sys.path`: `erplibre_streamdeck.keymap` (`FORMAT`, `MAX_MODELS`,
    `LABEL_MAX`, `PLUGIN_ID`, `FIXED_ACTIONS`, `Entry`, `load`,
