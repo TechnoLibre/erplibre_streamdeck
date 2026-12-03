@@ -8,6 +8,17 @@ version that matters to ERPLibre and the GNOME extension is the one of
 ## [Unreleased]
 
 ### Added
+- The sound device pickers, pages `sound_sink` and `sound_source` of
+  plugin `sound`: SINK and SRC on the Sound page open the list of the
+  output or input devices of `wpctl status`, instead of switching
+  blindly to the next one. BACK (to the Sound page, with OUT or MIC
+  under it), then one key per device, named by the words no other
+  device of the list has, the default one in green, MORE when they do
+  not fit, N/A when wpctl lists none. The lists are read as a job when
+  a picker opens, then by a poll every 2 s while it shows. A press on a
+  device runs `wpctl set-default <id>` as a job, flashes OK and returns
+  to the Sound page with its levels read again; a failure flashes ERR
+  with its reason and stays on the picker, with the list read again.
 - The FD gauge of the Resources page, kind `fd` of
   `system_resources.py`: the current user's process nearest its
   open-files soft limit, its share in percent and its name, orange from

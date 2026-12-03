@@ -979,12 +979,30 @@ class Scenarios:
         def script(h):
             h.goto("sound")
             h.loop(1)  # the page poll reads the levels
+            # SINK and SRC open a picker, which reads the devices as a
+            # job; on a deck too small for the page, no key does.
+            pickers = (1, 2) if h.deck.cols >= 4 and h.deck.rows >= 3 \
+                else ()
             for key in shown_keys(h):
-                tap(h, key)
+                (tap_job if key in pickers else tap)(h, key)
                 h.goto("sound")
 
         self.run_all("sound__actions", FULL, full_world, script,
                      pages=("sound",))
+
+    def test_sound_pickers(self):
+        def script(h):
+            h.goto("sound_sink")
+            h.loop(1)  # the poll reads the devices
+            tap_job(h, 2)  # Headset: set-default 52, then the Sound page
+            h.goto("sound_source")
+            h.loop(1)
+            tap(h, 1)  # the default mic: back to the Sound page
+            h.goto("sound_source")
+            tap(h, 0)  # BACK: the Sound page
+
+        self.run_all("sound__pickers", FULL, full_world, script,
+                     pages=("sound", "sound_sink", "sound_source"))
 
     def test_layout_actions(self):
         def script(h):

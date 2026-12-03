@@ -48,6 +48,27 @@ Audio
 """
 
 
+# Three sinks, the second the default, and two sources.
+MANY_STATUS = """\
+Audio
+ ├─ Devices:
+ │      70. Demo Board                          [alsa]
+ │
+ ├─ Sinks:
+ │      71. Demo Board Analog Stereo            [vol: 0.40]
+ │  *   72. Demo Board HDMI Output              [vol: 0.70]
+ │      73. Example USB Speaker                 [vol: 1.00]
+ │
+ ├─ Sources:
+ │  *   81. Demo Board Analog Mic               [vol: 0.65 MUTED]
+ │      82. Example USB Mic                     [vol: 1.00]
+ │
+ ├─ Filters:
+ │
+ └─ Streams:
+"""
+
+
 def done(stdout="", code=0):
     return subprocess.CompletedProcess([], code, stdout, "")
 
@@ -107,6 +128,75 @@ class WpctlTest(unittest.TestCase):
     def test_default_short_empty_without_devices(self):
         with mock.patch("subprocess.run", return_value=done("", 1)):
             self.assertEqual("", sound._wpctl_default_short("Sinks"))
+
+    def test_read_devices_lists_both_kinds_from_one_status(self):
+        run = mock.Mock(return_value=done(MANY_STATUS))
+        with mock.patch("subprocess.run", run):
+            devices = sound._read_devices()
+        self.assertEqual(1, run.call_count)
+        self.assertEqual(
+            [(71, False, "Demo Board Analog Stereo"),
+             (72, True, "Demo Board HDMI Output"),
+             (73, False, "Example USB Speaker")],
+            [(d["id"], d["default"], d["name"])
+             for d in devices["Sinks"]],
+        )
+        self.assertEqual(
+            [(81, True), (82, False)],
+            [(d["id"], d["default"]) for d in devices["Sources"]],
+        )
+
+    def test_read_devices_failure_gives_empty_lists_and_logs(self):
+        lines = []
+        with mock.patch("subprocess.run", return_value=done("", 1)):
+            devices = sound._read_devices(lines.append)
+        self.assertEqual({"Sinks": [], "Sources": []}, devices)
+        self.assertEqual(["wpctl status exit 1"], lines)
+
+    def test_set_default_gives_the_reason_of_a_failure(self):
+        with mock.patch("subprocess.run", return_value=done()):
+            self.assertIsNone(sound._wpctl_set_default(7))
+        failed = subprocess.CompletedProcess(
+            [], 1, "", "Object not found\n"
+        )
+        with mock.patch("subprocess.run", return_value=failed):
+            self.assertEqual(
+                "wpctl set-default 7 exit 1: Object not found",
+                sound._wpctl_set_default(7),
+            )
+        with mock.patch("subprocess.run", side_effect=OSError("gone")):
+            self.assertIn("gone", sound._wpctl_set_default(7))
+
+    def test_short_names_drop_the_words_another_name_has(self):
+        self.assertEqual(
+            ["Analog\nStereo", "HDMI\nOutput", "Example\nSpeaker"],
+            sound.short_names(
+                ["Demo Board Analog Stereo", "demo board HDMI Output",
+                 "Example Speaker"]
+            ),
+        )
+        # Two cards with the same profile: the cards tell them apart.
+        self.assertEqual(
+            ["Demo\nBoard", "Example\nUSB"],
+            sound.short_names(
+                ["Demo Board Analog Stereo", "Example USB Analog Stereo"]
+            ),
+        )
+        # A name left without a word keeps all of its words.
+        self.assertEqual(
+            ["Demo Mic", "Array"],
+            sound.short_names(["Demo Mic", "Demo Mic Array"]),
+        )
+        self.assertEqual(
+            ["Demo Mic", "Demo Mic"],
+            sound.short_names(["Demo Mic", "Demo Mic"]),
+        )
+        # One device: its whole name, wrapped to the key.
+        self.assertEqual(
+            ["Example\nUSB\nSpeaker"],
+            sound.short_names(["Example USB Speaker"]),
+        )
+        self.assertEqual([], sound.short_names([]))
 
 
 class PollRepeatTest(unittest.TestCase):
@@ -1463,6 +1553,185 @@ class CachedRenderTest(unittest.TestCase):
         self.assertIn("wpctl set-volume --limit 1.5 @DEFAULT_AUDIO_SINK@ "
                       "5%+", h.steps[-1]["effects"])
         self.assertEqual("OUT\n45%", h.deck.screen[8][1])
+
+
+class SoundPickerTest(unittest.TestCase):
+    """The output and input device pickers of the Sound page, on a 5x3
+    deck: what they show, and what a press runs. No wpctl runs: the
+    harness answers every command."""
+
+    def start(self, world=P.full_world, status=None):
+        h = S.Harness(S.PackageTarget(), 5, 3)
+        h.__enter__()
+        self.addCleanup(h.__exit__, None, None, None)
+        world(h)
+        if status is not None:
+            h.proc.answer("wpctl status", status)
+        h.boot()
+        return h
+
+    def open(self, h, key):
+        """From the Sound page, press SINK (1) or SRC (2) and run the
+        job that reads the devices."""
+        h.goto("sound")
+        h.press(key)
+        self.assertEqual(1, len(S.FakeThread.queue))
+        h.run_threads()
+        self.assertEqual(["wpctl status"], h.steps[-1]["effects"])
+        h.target.kernel.drain_jobs()
+
+    def faces(self, h, keys):
+        return [tuple(h.deck.screen[k][:2]) for k in keys]
+
+    def test_sink_and_src_open_their_picker_with_the_devices(self):
+        h = self.start(status=MANY_STATUS)
+        self.open(h, 1)
+        self.assertEqual("sound_sink", h.target.page())
+        default = S._hex(colors.SOUND_DEFAULT)
+        other = S._hex(colors.SOUND_DEVICE)
+        self.assertEqual(
+            [(S._hex(colors.BACK), "BACK\nOUT"),
+             (other, "Analog\nStereo"), (default, "HDMI\nOutput"),
+             (other, "Example\nUSB\nSpeaker"), (S._hex(colors.EMPTY), "")],
+            self.faces(h, range(5)),
+        )
+        self.open(h, 2)
+        self.assertEqual("sound_source", h.target.page())
+        self.assertEqual(
+            ["BACK\nMIC", "Demo\nBoard\nAnalog", "Example\nUSB"],
+            [h.deck.screen[k][1] for k in range(3)],
+        )
+
+    def test_back_returns_to_the_sound_page(self):
+        h = self.start()
+        self.open(h, 1)
+        h.press(0)
+        self.assertEqual("sound", h.target.page())
+
+    def test_without_devices_one_key_reads_na(self):
+        h = self.start(status="")
+        h.proc.answer("wpctl status", returncode=1)
+        self.open(h, 1)
+        self.assertEqual("N/A", h.deck.screen[1][1])
+        self.assertEqual(
+            ["BACK\nOUT", "N/A"],
+            [f[1] for f in h.deck.rendering() if f[1]],
+        )
+        h.press(1)  # nothing to choose
+        self.assertEqual([], S.FakeThread.queue)
+        self.assertEqual("sound_sink", h.target.page())
+
+    def test_many_devices_page_with_more(self):
+        sinks = "".join(
+            f" │  {'*' if i == 15 else ' '}   {100 + i}. Example Sink {i}"
+            f"          [vol: 0.50]\n"
+            for i in range(20)
+        )
+        status = (
+            "Audio\n ├─ Sinks:\n" + sinks + " │\n ├─ Sources:\n │\n"
+            " └─ Streams:\n"
+        )
+        h = self.start(status=status)
+        self.open(h, 1)
+        # 14 slots: 13 devices and MORE.
+        self.assertEqual("MORE\n1/2", h.deck.screen[14][1])
+        self.assertEqual("0", h.deck.screen[1][1])
+        h.press(14)
+        self.assertEqual("MORE\n2/2", h.deck.screen[14][1])
+        self.assertEqual("13", h.deck.screen[1][1])
+        # Example Sink 15, the default, on the second page.
+        self.assertEqual(
+            S._hex(colors.SOUND_DEFAULT), h.deck.screen[3][0]
+        )
+        h.press(1)  # Example Sink 13
+        self.assertEqual(1, len(S.FakeThread.queue))
+        h.run_threads()
+        self.assertIn("wpctl set-default 113", h.steps[-1]["effects"])
+
+    def test_press_sets_the_default_as_a_job_and_returns(self):
+        h = self.start(status=MANY_STATUS)
+        self.open(h, 1)
+        h.press(1)  # Analog Stereo, id 71
+        self.assertEqual([], h.steps[-1]["effects"])  # nothing yet
+        self.assertEqual(1, len(S.FakeThread.queue))
+        h.run_threads()
+        self.assertIn("wpctl set-default 71", h.steps[-1]["effects"])
+        h.target.kernel.drain_jobs()
+        self.assertEqual("sound", h.target.page())
+        self.assertEqual("ok", h.target.kernel.flash_result)
+        # The levels and the mic key were read again by the job.
+        st = h.target.kernel.state("sound")
+        self.assertEqual((40, False, 65, True), st.audio[:4])
+        self.assertEqual((65, True), st.mic)
+
+    def test_press_acts_on_the_id_of_the_latest_list(self):
+        h = self.start(status=MANY_STATUS)
+        self.open(h, 1)
+        h.proc.answer(
+            "wpctl status", MANY_STATUS.replace("71. ", "91. ")
+        )
+        h.goto("sound")
+        self.open(h, 1)
+        h.press(1)
+        h.run_threads()
+        effects = h.steps[-1]["effects"]
+        self.assertIn("wpctl set-default 91", effects)
+        self.assertNotIn("wpctl set-default 71", effects)
+
+    def test_failure_flashes_err_and_stays_with_the_list_read(self):
+        h = self.start(status=MANY_STATUS)
+        self.open(h, 1)
+        h.proc.answer("wpctl set-default", returncode=1,
+                      stderr="Object not found")
+        # The device has gone by the time of the press.
+        h.proc.answer(
+            "wpctl status", MANY_STATUS.replace(
+                " │      71. Demo Board Analog Stereo            "
+                "[vol: 0.40]\n", ""
+            )
+        )
+        h.press(1)
+        h.run_threads()
+        h.target.kernel.drain_jobs()
+        self.assertEqual("sound_sink", h.target.page())
+        self.assertEqual("err", h.target.kernel.flash_result)
+        self.assertIn(
+            "wpctl set-default 71 exit 1: Object not found",
+            h.journal.getvalue(),
+        )
+        self.assertEqual(
+            [72, 73],
+            [d["id"] for d in
+             h.target.kernel.state("sound").devices["Sinks"]],
+        )
+
+    def test_press_on_the_default_only_returns(self):
+        h = self.start(status=MANY_STATUS)
+        self.open(h, 1)
+        h.press(2)  # HDMI Output, the default
+        self.assertEqual([], S.FakeThread.queue)
+        self.assertEqual("sound", h.target.page())
+        self.assertEqual([], h.steps[-1]["effects"])
+
+    def test_poll_reads_the_devices_while_a_picker_shows(self):
+        h = self.start(status=MANY_STATUS)
+        poll = sound.PLUGIN.polls[2]
+        ctx = h.target.kernel.ctx("sound")
+        self.assertFalse(poll.active(ctx))
+        h.goto("sound_source")
+        self.assertTrue(poll.active(ctx))
+        h.loop(1)
+        self.assertEqual(
+            [81, 82],
+            [d["id"] for d in
+             h.target.kernel.state("sound").devices["Sources"]],
+        )
+
+    def test_picker_labels_have_their_french(self):
+        from erplibre_streamdeck.ui import i18n
+        fr = i18n.LABELS["fr"]
+        for label in ("BACK", "OUT", "MIC", "N/A", "MORE"):
+            self.assertIn(label, fr)
 
 
 class SettingsKeepTest(unittest.TestCase):
