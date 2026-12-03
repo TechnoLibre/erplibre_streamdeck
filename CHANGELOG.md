@@ -276,6 +276,12 @@ version that matters to ERPLibre and the GNOME extension is the one of
 - The speech-to-text guide is `TRANSLATOR.md` (formerly `gpt.md`).
 
 ### Fixed
+- The Resources page loads `system_resources.py` again once it returns:
+  a deck started while the ERPLibre checkout lacked it (a branch without
+  it) showed N/A until a manual restart, since the hot reload watched
+  only modules already imported. A module a plugin expected and could
+  not load (`hot_reload.expect()`) is now watched as it was then,
+  missing or refused; its appearance or change reloads the deck.
 - PREFS on the page of one extension no longer flashes ERR while
   another preferences window is open: GNOME's extension service shows
   one at a time and refuses a second with "Already showing a prefs
