@@ -1,7 +1,8 @@
 # © 2026 TechnoLibre (http://www.technolibre.ca)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
-"""Surveillance: the SURV home button, the page of the probes and the
-page of the alert history.
+"""Surveillance: the SURV home button, the page of the probes, the page
+of one probe group, where a problem opens its repair, and the page of
+the alert history.
 
 Everything comes from the kernel's alert book (Context.alerts): the
 problems open now, from the doctor's probes and from the plugins'
@@ -25,9 +26,21 @@ open problem of it is broken, orange when one is degraded, with the
 number open on a second line; dim green when it was probed and nothing
 is open, or for a plugin with no open failure; dim grey when never
 probed. MORE pages through the groups a deck has no room for. A group
-key opens, in the extension, the log of that group (ShowProbeLog): its
-state, its open problems with the repairs the doctor names, and its
-history entries.
+key opens page "surveillance_group".
+
+Page "surveillance_group": BACK on key 0 (to the probes), SHOW on key
+1, which opens, in the extension, the log of the group (ShowProbeLog):
+its state, its open problems with the repairs the doctor names, and
+its history entries. Then one key per open problem of the group,
+oldest first, in its severity's colour (RELOGIN in orange when its
+repair needs a new session); MORE pages through them. With none open,
+the first of those keys reads ALL OK, or NOT PROBED for a group never
+probed. A problem the doctor's catalogue describes opens its
+confirmation, page "doctor_confirm", which nothing runs before OK;
+any other problem, and every problem without the doctor, opens the
+group's log. A press acts on the problem the key showed
+(`state().shown`), not on one a redraw would put there since; ERR when
+it is no longer open.
 
 HIST opens page "surveillance_history" and, in the extension, the
 whole history (ShowAlertHistory). The page shows the newest alerts, one
@@ -47,10 +60,12 @@ from erplibre_streamdeck.plugin import (
 from erplibre_streamdeck.ui import colors, pager, problems, render
 
 PAGE = "surveillance"
+GROUP = "surveillance_group"
 HISTORY = "surveillance_history"
 TICK_SEC = 2.0
 AGE_REFRESH_SEC = 60.0
 DOCTOR = "doctor"
+DOCTOR_CONFIRM = "doctor_confirm"
 
 
 # ------------------------------------------------------------------ model
@@ -105,6 +120,12 @@ def age(seconds):
 def _catalogue(ctx):
     """The doctor's last report by problem id, {} without it."""
     return dict(getattr(ctx.state(DOCTOR), "catalogue", None) or {})
+
+
+def _relogin(ctx):
+    """The problem ids whose repair needs a new session, empty without
+    the doctor."""
+    return set(getattr(ctx.state(DOCTOR), "relogin", None) or ())
 
 
 def _title(ctx, group):
@@ -269,7 +290,100 @@ def _handle(ctx, key):
         return
     if key not in keys or first + keys.index(key) >= len(names):
         return
-    group = names[first + keys.index(key)]
+    st.group = names[first + keys.index(key)]
+    st.group_offset = 0
+    ctx.goto(GROUP)
+
+
+# ----------------------------------------------------------- group page
+
+
+def _group_keys(geo):
+    if geo.total_keys < 3:
+        return None
+    return {"back": 0, "show": 1, "slots": list(range(2, geo.total_keys))}
+
+
+def _problem_face(ctx, problem, relogin):
+    if problem["id"] in relogin:
+        return KeyFace(colors.SURV_DEGRADED, ctx.t("RELOGIN"))
+    return KeyFace(
+        problems.state_color(problem["severity"]),
+        ctx.t(problems.problem_label(problem["id"])),
+    )
+
+
+def _render_group(ctx):
+    k = ctx.keys
+    if not k:
+        render.too_small(ctx)
+        return
+    st = ctx.state()
+    snapshot = ctx.alerts()
+    st.revision = snapshot["revision"]
+    found = group_open(snapshot, st.group)
+    keys, more, first, index, pages = pager.paging(
+        len(found), k["slots"], st.group_offset
+    )
+    st.group_offset = first
+    label = ctx.t(problems.group_label(st.group))
+    faces = {
+        k["back"]: KeyFace(colors.BACK, ctx.t("BACK")),
+        k["show"]: KeyFace(colors.SURV_SHOW, f"{ctx.t('SHOW')}\n{label}"),
+    }
+    if more is not None:
+        faces[more] = KeyFace(
+            colors.MORE, f"{ctx.t('MORE')}\n{index + 1}/{pages}"
+        )
+    relogin = _relogin(ctx)
+    st.shown = {}
+    for key, p in zip(keys, found[first:]):
+        faces[key] = _problem_face(ctx, p, relogin)
+        st.shown[key] = p["id"]
+    if not found:
+        state = group_state(snapshot, st.group)
+        text = "NOT\nPROBED" if state == "unknown" else "ALL\nOK"
+        faces[k["slots"][0]] = KeyFace(
+            problems.state_color(state), ctx.t(text)
+        )
+    for key in range(ctx.geo.total_keys):
+        ctx.set_key(key, faces.get(key, KeyFace(colors.EMPTY, "")))
+
+
+def _handle_group(ctx, key):
+    k = ctx.keys
+    if not k or key == k["back"]:
+        ctx.goto(PAGE)
+        return
+    st = ctx.state()
+    snapshot = ctx.alerts()
+    group = st.group
+    if key == k["show"]:
+        probe_log.open_probe_log(
+            ctx, group, group_payload(ctx, snapshot, group)
+        )
+        return
+    pid = st.shown.get(key)
+    if pid is None:
+        found = group_open(snapshot, group)
+        _, more, _, _, _ = pager.paging(
+            len(found), k["slots"], st.group_offset
+        )
+        if key == more:
+            st.group_offset = pager.next_offset(
+                len(found), k["slots"], st.group_offset
+            )
+            ctx.render()
+        return
+    if pid not in snapshot["open"]:
+        ctx.log(f"problem {pid} closed since the key showed it")
+        ctx.flash(False)
+        ctx.render()
+        return
+    if ctx.has_page(DOCTOR_CONFIRM) and pid in _catalogue(ctx):
+        ctx.state(DOCTOR).selected = pid
+        ctx.goto(DOCTOR_CONFIRM)
+        return
     probe_log.open_probe_log(ctx, group, group_payload(ctx, snapshot, group))
 
 
@@ -345,6 +459,9 @@ def _handle_history(ctx, key):
 def _setup(ctx):
     st = ctx.state()
     st.offset = 0
+    st.group = problems.GROUPS[0]
+    st.group_offset = 0
+    st.shown = {}
     st.hist_offset = 0
     st.revision = None
     st.aged_at = float("-inf")
@@ -354,6 +471,8 @@ PLUGIN = Plugin(
     api=PLUGIN_API,
     pages=[
         Page(PAGE, _keys, _render, _handle, tick=_tick, period=TICK_SEC),
+        Page(GROUP, _group_keys, _render_group, _handle_group,
+             tick=_tick, period=TICK_SEC),
         Page(HISTORY, _history_keys, _render_history, _handle_history,
              tick=_tick, period=TICK_SEC),
     ],

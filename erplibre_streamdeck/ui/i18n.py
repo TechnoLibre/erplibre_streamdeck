@@ -74,11 +74,12 @@ LABELS = {
         'BAR':        'BARRE',
         'RING':       'ANNEAU',
         'LINE':       'LIGNE',
-        # Surveillance and doctor: home button, tile, pages
+        # Surveillance and doctor: home button, pages
         'SURV':       'SURV',
         'HIST':       'HIST',
-        'DOCTOR':     'DOCTEUR',
+        'SHOW':       'AFFICHER',
         'ALL\nOK':    'TOUT\nOK',
+        'NOT\nPROBED': 'NON\nSONDÉ',
         'NO\nALERTS': 'AUCUNE\nALERTE',
         'SOLVED':     'RÉGLÉ',
         'RELOGIN':    'RECONN',

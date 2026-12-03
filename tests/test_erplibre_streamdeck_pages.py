@@ -165,6 +165,16 @@ DOCTOR = (
     "from another checkout (degraded, 1 repair); TrackerStatus answers "
     "tracker_absent"
 )
+DOCTOR_EXT = (
+    "DOCTOR, and --json also finds the ERPLibre Home extension disabled "
+    "(broken, its repair GNOME Shell's EnableExtension, which succeeds); "
+    "ShowProbeLog answers true"
+)
+PLAIN = (
+    "EMPTY, then a failure of the timers plugin (group plugin.timers, "
+    "no catalogue entry) and a degraded problem demo_plain of group "
+    "tools reported by a plugin; no doctor"
+)
 # The fake doctor's command line, as FakeProcesses records it.
 DOCTOR_CMD = (
     "<REPO>/.venv.erplibre/bin/python "
@@ -351,15 +361,16 @@ def doctor_problem(pid, group, severity, probe_ok, repairs, source="probe"):
     }
 
 
-def doctor_report(tracker=False, service=False):
-    """The doctor's --json: `tracker` and `service` are the probe_ok of
-    tracker_absent and service_other_checkout."""
+def doctor_report(tracker=False, service=False, extension=True):
+    """The doctor's --json: `tracker`, `service` and `extension` are the
+    probe_ok of tracker_absent, service_other_checkout and
+    extension_disabled."""
     return {
         "version": 1,
         "root": "<REPO>",
         "problems": [
             doctor_problem("extension_disabled", "extension", "broken",
-                           True, [{
+                           extension, [{
                                "id": "extension_enable",
                                "kind": "gnome_extension_enable",
                                "label": "Enable the extension",
@@ -578,6 +589,14 @@ def doctor_world(h):
     install_fake_doctor()
     h.proc.answer(f"{DOCTOR_CMD} --json", json.dumps(doctor_report()))
     h.proc.answer("gdbus TrackerStatus", tracker_status([], "tracker_absent"))
+
+
+def doctor_ext_world(h):
+    """DOCTOR, with the extension disabled until EnableExtension."""
+    doctor_world(h)
+    h.proc.answer(f"{DOCTOR_CMD} --json",
+                  json.dumps(doctor_report(extension=False)))
+    h.proc.answer("gdbus-shell EnableExtension", TRUE)
 
 
 def resources_world(h):
@@ -1154,14 +1173,17 @@ class Scenarios:
             h.target.kernel.record_failure("timers", "Demo toggle failed")
             h.wait(120)
             h.goto("surveillance")
-            tap_job(h, face_key(h, "TRACKER\n1"))  # ShowProbeLog
+            tap(h, face_key(h, "TRACKER\n1"))  # the group page
+            tap_job(h, 1)  # SHOW: ShowProbeLog
+            tap(h, 0)  # BACK to the probes
             tap_job(h, h.deck.key_count() - 1)  # HIST: ShowAlertHistory
             tap_job(h, 1)  # the newest alert: its group's log
             tap(h, 0)  # BACK to the probes
             tap(h, 0)  # home
 
         self.run_all("surveillance__page", DOCTOR, doctor_world, script,
-                     pages=("surveillance", "surveillance_history"))
+                     pages=("surveillance", "surveillance_group",
+                            "surveillance_history"))
 
     def test_surveillance_without_doctor(self):
         def script(h):
@@ -1171,26 +1193,70 @@ class Scenarios:
         self.run_all("surveillance__empty", EMPTY, empty_world, script,
                      pages=("surveillance", "surveillance_history"))
 
+    def test_surveillance_group_repair(self):
+        def script(h):
+            h.loop(1)
+            h.run_threads()  # --json: the extension disabled
+            h.goto("surveillance")
+            tap(h, face_key(h, "EXT\n1"))  # the group page
+            tap_job(h, 1)  # SHOW: the group's log
+            tap(h, face_key(h, "EXT\nOFF"))  # its confirmation
+            tap_job(h, 1)  # the problem: its log with the command
+            tap(h, 0)  # CANCEL: back to the group page
+            tap(h, face_key(h, "EXT\nOFF"))
+            # OK ENABLE: EnableExtension, then --json finds it enabled.
+            h.proc.answer(f"{DOCTOR_CMD} --json",
+                          json.dumps(doctor_report()))
+            tap_job(h, face_key(h, "OK\nENABLE"))  # the group: ALL OK
+            h.loop(1)
+            tap(h, 0)  # BACK to the probes
+
+        self.run_all("surveillance_group__repair", DOCTOR_EXT,
+                     doctor_ext_world, script,
+                     pages=("surveillance", "surveillance_group",
+                            "doctor_confirm"))
+
+    def test_surveillance_group_plain(self):
+        def script(h):
+            h.target.kernel.record_failure("timers", "Demo toggle failed")
+            h.target.kernel.ctx("timers").report(
+                "demo_plain", "degraded", "Demo message", group="tools"
+            )
+            h.goto("surveillance")
+            tap(h, more_until(h, "TOOLS\n1"))
+            tap_job(h, face_key(h, "DEMO\nPLAIN"))  # no repair: its log
+            tap(h, 0)  # BACK
+            tap(h, more_until(h, "EXT"))  # never probed: NOT PROBED
+            tap(h, 0)
+            tap(h, more_until(h, "TIMERS\n1"))
+            tap_job(h, face_key(h, "PLUGIN\nTIMERS"))  # its log
+
+        self.run_all("surveillance_group__plain", PLAIN, empty_world,
+                     script, pages=("surveillance", "surveillance_group"))
+
     def test_doctor_repairs(self):
         def script(h):
             h.loop(1)
             h.run_threads()
             h.wait(2.1)
-            h.loop(1)  # the home render shows the DOCTOR tile
-            tap(h, face_key(h, "DOCTOR\n2"))
+            h.loop(1)  # the home render: no doctor tile
+            h.goto("surveillance")
+            tap(h, face_key(h, "TRACKER\n1"))
             tap(h, face_key(h, "NO\nTRACKER"))
             # OK TRACKER: GNOME's install, then --json finds it.
             h.proc.answer(f"{DOCTOR_CMD} --json",
                           json.dumps(doctor_report(tracker=True)))
             h.proc.answer("gdbus TrackerStatus", tracker_status([]))
-            tap_job(h, face_key(h, "OK\nTRACKER"))
-            # One pass redraws the page once the OK flash expired: on a
-            # 3x2 the flash still covers OTHER COPY until then.
+            tap_job(h, face_key(h, "OK\nTRACKER"))  # the group: ALL OK
+            # One pass redraws the page once the OK flash expired.
             h.loop(1)
+            tap(h, 0)  # BACK to the probes
+            tap(h, face_key(h, "SERVICE\n1"))
             tap(h, face_key(h, "OTHER\nCOPY"))
             h.proc.answer(f"{DOCTOR_CMD} --json", json.dumps(
                 doctor_report(tracker=True, service=True)))
-            tap_job(h, face_key(h, "OK\nRESTART"))  # then home
+            tap_job(h, face_key(h, "OK\nRESTART"))  # the group: ALL OK
+            h.loop(1)
 
         def world(h):
             doctor_world(h)
@@ -1199,7 +1265,7 @@ class Scenarios:
             h.proc.answer("systemctl --user restart demo-deck.service")
 
         self.run_all("doctor__repairs", DOCTOR, world, script,
-                     pages=("doctor", "doctor_confirm"))
+                     pages=("surveillance_group", "doctor_confirm"))
 
     def test_info_page(self):
         def script(h):

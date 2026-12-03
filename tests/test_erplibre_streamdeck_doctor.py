@@ -33,7 +33,7 @@ from erplibre_streamdeck.plugin import (  # noqa: E402
     PLUGIN_API, LoadedPlugin, Page, Plugin,
 )
 from erplibre_streamdeck.plugins import doctor, surveillance  # noqa: E402
-from erplibre_streamdeck.ui import render  # noqa: E402
+from erplibre_streamdeck.ui import i18n, render  # noqa: E402
 
 
 class Clock:
@@ -579,23 +579,15 @@ class DoctorPluginTest(unittest.TestCase):
         h.loop(1)
         h.run_threads()
 
-    def test_the_tile_shows_only_with_a_runnable_repair_open(self):
+    def test_home_shows_no_doctor_tile(self):
         h = self.start()
-        self.assertIsNone(P.face_key(h, "DOCTOR\n2"))
         self.probe(h)
-        h.target.render()
-        self.assertIsNotNone(P.face_key(h, "DOCTOR\n2"))
-        # Only a problem whose repair is manual: no tile.
-        h.proc.answer("gdbus TrackerStatus", P.tracker_status([]))
-        h.wait(doctor.PROBE_SEC)
-        self.probe(h, P.doctor_report(tracker=True, service=True))
-        h.target.kernel.ctx("timers").report(
-            "tracker_api_changed", "broken", "demo", group="tracker"
-        )
         h.target.render()
         self.assertFalse(
             [t for t in problems_shown(h) if t.startswith("DOCTOR")]
         )
+        self.assertFalse(h.target.has_page("doctor"))
+        self.assertEqual([], h.target.kernel.ctx("doctor").fixture_keys)
 
     def dbus_report(self, missing):
         report = P.doctor_report()
@@ -656,9 +648,11 @@ class DoctorPluginTest(unittest.TestCase):
         self.assertEqual([], S.FakeThread.queue)
         self.assertIn("no ERPLibre doctor", h.journal.getvalue())
 
-    def confirm(self, h, label):
+    def confirm(self, h, label, group="TRACKER\n1"):
         self.probe(h)
-        h.target.goto("doctor")
+        h.target.goto("surveillance")
+        h.press(P.face_key(h, group))
+        self.assertEqual("surveillance_group", h.target.page())
         h.press(P.face_key(h, label))
         self.assertEqual("doctor_confirm", h.target.page())
 
@@ -668,7 +662,7 @@ class DoctorPluginTest(unittest.TestCase):
                       S.gvariant_string("successful"))
         self.confirm(h, "NO\nTRACKER")
         P.tap_job(h, P.face_key(h, "OK\nTRACKER"))
-        self.assertEqual("doctor", h.target.page())
+        self.assertEqual("surveillance_group", h.target.page())
         key = P.face_key(h, "RELOGIN")
         self.assertEqual("d77800", h.deck.screen[key][0])
         self.assertEqual({"tracker_absent"},
@@ -723,6 +717,164 @@ class DoctorPluginTest(unittest.TestCase):
                       payload["entries"][0]["detail"])
 
 
+class SurveillanceGroupTest(unittest.TestCase):
+    """The page of one probe group: SHOW, its open problems, and the
+    doctor's confirmation page they open."""
+
+    def start(self, world=P.doctor_world, cols=5, rows=3):
+        h = S.Harness(S.PackageTarget(), cols, rows)
+        h.__enter__()
+        self.addCleanup(h.__exit__, None, None, None)
+        world(h)
+        h.boot()
+        return h
+
+    def group(self, h, label):
+        h.target.goto("surveillance")
+        h.press(P.more_until(h, label))
+        self.assertEqual("surveillance_group", h.target.page())
+
+    def probe(self, h):
+        h.loop(1)
+        h.run_threads()
+
+    def test_the_group_lists_its_open_problems(self):
+        h = self.start()
+        self.probe(h)
+        h.target.kernel.ctx("timers").report(
+            "tracker_api_changed", "broken", "demo", group="tracker"
+        )
+        self.group(h, "TRACKER\n2")
+        self.assertEqual("SHOW\nTRACKER", h.deck.screen[1][1])
+        self.assertEqual(
+            ["BACK", "SHOW\nTRACKER", "NO\nTRACKER", "TRACKER\nAPI?"],
+            problems_shown(h),
+        )
+
+    def test_more_pages_through_the_problems(self):
+        h = self.start(P.empty_world, cols=3, rows=2)
+        ctx = h.target.kernel.ctx("timers")
+        for i in range(5):
+            ctx.report(f"demo_{i}", "degraded", "m", group="tools")
+        self.group(h, "TOOLS\n5")
+        self.assertEqual("MORE\n1/2", h.deck.screen[5][1])
+        self.assertEqual(["DEMO\n0", "DEMO\n1", "DEMO\n2"],
+                         [h.deck.screen[k][1] for k in (2, 3, 4)])
+        h.press(5)
+        self.assertEqual(["DEMO\n3", "DEMO\n4", "MORE\n2/2"],
+                         [h.deck.screen[k][1] for k in (2, 3, 5)])
+        h.press(5)
+        self.assertEqual("DEMO\n0", h.deck.screen[2][1])
+
+    def test_a_press_acts_on_the_problem_the_key_showed(self):
+        h = self.start()
+        self.probe(h)
+        ctx = h.target.kernel.ctx("timers")
+        ctx.report("tracker_api_changed", "broken", "demo", group="tracker")
+        self.group(h, "TRACKER\n2")
+        self.assertEqual("NO\nTRACKER", h.deck.screen[2][1])
+        # The book changes before the page redraws: the problem key 2
+        # showed closes, the next one would take its place.
+        ctx.report("tracker_absent", "ok", source="probe")
+        h.press(2)
+        self.assertEqual("surveillance_group", h.target.page())
+        self.assertEqual("ERR", h.deck.screen[2][1])
+        self.assertFalse([c for c in h.proc.calls
+                          if c.startswith("gdbus ShowProbeLog")])
+        self.assertIn("tracker_absent closed", h.journal.getvalue())
+        # Once redrawn, the key shows and opens the remaining problem.
+        h.wait(5)
+        h.loop(1)
+        self.assertEqual("TRACKER\nAPI?", h.deck.screen[2][1])
+        h.press(2)
+        self.assertEqual("doctor_confirm", h.target.page())
+        self.assertEqual("tracker_api_changed",
+                         h.target.kernel.state("doctor").selected)
+
+    def test_a_probe_redraws_the_group_page(self):
+        h = self.start()
+        self.probe(h)
+        self.group(h, "TRACKER\n1")
+        self.assertEqual("NO\nTRACKER", h.deck.screen[2][1])
+        h.proc.answer(f"{P.DOCTOR_CMD} --json",
+                      json.dumps(P.doctor_report(tracker=True)))
+        doctor.probe_thread(h.target.kernel.ctx("doctor"),
+                            h.target.kernel.state("doctor").doctor,
+                            h.target.kernel.state("doctor").token)
+        self.assertEqual("ALL\nOK", h.deck.screen[2][1])
+
+    def test_show_opens_the_group_log(self):
+        h = self.start()
+        self.probe(h)
+        self.group(h, "TRACKER\n1")
+        P.tap_job(h, 1)
+        (call,) = [c for c in h.steps[-2]["effects"]
+                   if c.startswith("gdbus ShowProbeLog")]
+        self.assertTrue(call.startswith("gdbus ShowProbeLog tracker "),
+                        call)
+        payload = json.loads(call.split(" ", 3)[3][1:-1])
+        self.assertEqual("broken", payload["state"])
+        self.assertIn("sudo -v && echo demo",
+                      payload["entries"][0]["detail"])
+        self.assertEqual("surveillance_group", h.target.page())
+
+    def test_a_problem_opens_its_confirmation_and_cancel_returns(self):
+        h = self.start()
+        self.probe(h)
+        self.group(h, "TRACKER\n1")
+        h.press(P.face_key(h, "NO\nTRACKER"))
+        self.assertEqual("doctor_confirm", h.target.page())
+        self.assertEqual("tracker_absent",
+                         h.target.kernel.state("doctor").selected)
+        self.assertEqual("OK\nTRACKER", h.deck.screen[13][1])
+        self.assertEqual("OK\nALL EXT", h.deck.screen[14][1])
+        h.press(0)  # CANCEL
+        self.assertEqual("surveillance_group", h.target.page())
+        self.assertEqual("NO\nTRACKER", h.deck.screen[2][1])
+        self.assertFalse([c for c in h.proc.calls
+                          if "InstallRemoteExtension" in c])
+
+    def test_ok_runs_the_repair_and_returns_to_the_group(self):
+        h = self.start()
+        h.proc.answer("gdbus-shell InstallRemoteExtension",
+                      S.gvariant_string("successful"))
+        self.probe(h)
+        self.group(h, "TRACKER\n1")
+        h.press(P.face_key(h, "NO\nTRACKER"))
+        h.proc.answer(f"{P.DOCTOR_CMD} --json",
+                      json.dumps(P.doctor_report(tracker=True)))
+        P.tap_job(h, P.face_key(h, "OK\nTRACKER"))
+        self.assertEqual(
+            1, len([c for c in h.steps[-2]["effects"]
+                    if c.startswith("gdbus-shell InstallRemoteExtension")]),
+        )
+        self.assertEqual("surveillance_group", h.target.page())
+        h.loop(1)
+        self.assertEqual("ALL\nOK", h.deck.screen[2][1])
+
+    def test_a_problem_outside_the_catalogue_opens_the_log(self):
+        h = self.start(P.empty_world)
+        h.target.kernel.record_failure("timers", "Demo toggle failed")
+        self.group(h, "TIMERS\n1")
+        P.tap_job(h, P.face_key(h, "PLUGIN\nTIMERS"))
+        self.assertEqual("surveillance_group", h.target.page())
+        self.assertTrue([c for c in h.steps[-2]["effects"]
+                         if c.startswith("gdbus ShowProbeLog")])
+
+    def test_a_group_never_probed_reads_not_probed(self):
+        h = self.start(P.empty_world)
+        self.group(h, "EXT")
+        self.assertEqual("NOT\nPROBED", h.deck.screen[2][1])
+
+    def test_every_label_has_its_french(self):
+        fr = i18n.LABELS["fr"]
+        for label in ("SHOW", "ALL\nOK", "NOT\nPROBED", "RELOGIN",
+                      "SOLVED", "CANCEL", "BACK", "MORE"):
+            self.assertIn(label, fr, label)
+            for line in fr[label].split("\n"):
+                self.assertLessEqual(len(line), 9, label)
+
+
 class SurveillancePluginTest(unittest.TestCase):
     def test_groups_list_the_catalogue_then_the_others(self):
         snap = {
@@ -758,7 +910,8 @@ class SurveillancePluginTest(unittest.TestCase):
             h.proc.answer("gdbus ShowProbeLog", returncode=1)
             h.boot()
             h.goto("surveillance")
-            h.press(1)
+            h.press(1)  # the group page
+            h.press(1)  # SHOW
             h.run_threads()
             h.loop(1)
             self.assertEqual("ERR", h.deck.screen[1][1])

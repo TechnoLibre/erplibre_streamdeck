@@ -1,7 +1,9 @@
 # © 2026 TechnoLibre (http://www.technolibre.ca)
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl)
-"""The doctor: a dashboard tile while a problem it can repair is open,
-the page of the open problems, and their repairs.
+"""The doctor: the engine behind the Surveillance page, which probes
+the known problems, keeps their catalogue and runs their repairs; the
+page "doctor_confirm" a problem key of the Surveillance group page
+opens. The doctor has no tile and no page of its own.
 
 The catalogue is ERPLibre's erplibre_home_doctor.py (doctor_client):
 setup() locates it in paths.REPO_ROOT, and a poll starts, every
@@ -14,20 +16,16 @@ its plugin turned off, an earlier check failing). A problem of the
 extension's D-Bus interface (DBUS_PROBE_IDS) opens only once two
 probes DBUS_GRACE_SEC apart find it: the interface vanishes for a few
 seconds while the extension hot reloads; the second probe is brought
-forward to that delay. Without the doctor nothing is probed and the
-tile never shows.
+forward to that delay. Without the doctor nothing is probed and no
+problem offers a repair.
 
-A problem is open when the alert book has it open, whoever reported it
-(a probe, or a plugin such as timers); the doctor shows those the
-catalogue describes. The tile shows while at least one of them has a
-repair the deck runs (doctor_client.RUNNABLE_KINDS): red when one is
-broken, orange otherwise.
-
-Page "doctor": BACK, then one key per open problem, red (broken) or
-orange (degraded), MORE when they do not fit. A problem whose repair
-ran without closing it, when that repair needs a new session (the
-extension installs and enables of GNOME Shell, or a problem the
-catalogue repairs by `relogin`), shows RELOGIN in orange.
+The Surveillance plugin reads state().catalogue, to name the repairs
+of a problem, and state().relogin: a problem whose repair ran without
+closing it, when that repair needs a new session (the extension
+installs and enables of GNOME Shell, or a problem the catalogue
+repairs by `relogin`), shows RELOGIN in orange. A press on a problem
+the catalogue describes sets state().selected to its id and opens
+"doctor_confirm".
 
 Page "doctor_confirm": CANCEL on key 0, the problem on key 1 (pressing
 it opens its log in the extension, ShowProbeLog, with the exact
@@ -53,7 +51,8 @@ The job then runs `--json` again, SETTLE_SEC later, DBUS_GRACE_SEC
 after a repair that reloads the extension; its result goes into the
 alert book, so a repaired problem disappears. A terminal repair
 finishes after the job: the probes then run every FAST_PROBE_SEC for
-FAST_WINDOW_SEC."""
+FAST_WINDOW_SEC. CANCEL, and the end of a repair job, go back to the
+Surveillance group page (GROUP_PAGE), home when it is not loaded."""
 
 import re
 import subprocess
@@ -62,13 +61,13 @@ import time
 
 from erplibre_streamdeck import dbus as dbus_mod
 from erplibre_streamdeck import doctor_client, paths, probe_log
-from erplibre_streamdeck.plugin import (
-    PLUGIN_API, KeyFace, Page, Plugin, Poll, TileProvider,
-)
-from erplibre_streamdeck.ui import colors, pager, problems, render
+from erplibre_streamdeck.plugin import PLUGIN_API, KeyFace, Page, Plugin, Poll
+from erplibre_streamdeck.ui import colors, problems, render
 
-PAGE = "doctor"
 CONFIRM = "doctor_confirm"
+# The Surveillance page of one probe group, where a problem key opens
+# CONFIRM: its CANCEL and a finished repair return there.
+GROUP_PAGE = "surveillance_group"
 PROBE_SEC = 60.0
 FAST_PROBE_SEC = 10.0
 FAST_WINDOW_SEC = 300.0
@@ -158,7 +157,7 @@ def probe_thread(ctx, doctor, token):
         _note_error(ctx, error)
         if report is not None:
             publish(ctx, report)
-        if ctx.page in (PAGE, CONFIRM):
+        if ctx.page in (GROUP_PAGE, CONFIRM):
             ctx.render()
 
 
@@ -194,23 +193,6 @@ def _start_probe(ctx, _data):
 # ------------------------------------------------------------------ state
 
 
-def runnable(problem):
-    return any(
-        r["kind"] in doctor_client.RUNNABLE_KINDS for r in problem["repairs"]
-    )
-
-
-def open_problems(ctx):
-    """The open problems the catalogue describes, in its order."""
-    st = ctx.state()
-    opened = ctx.alerts()["open"]
-    return [
-        st.catalogue[pid]
-        for pid in st.order
-        if pid in opened and pid in st.catalogue
-    ]
-
-
 def _color(ctx, problem):
     if problem["id"] in ctx.state().relogin:
         return colors.SURV_DEGRADED
@@ -223,81 +205,12 @@ def _label(ctx, problem):
     return ctx.t(problems.problem_label(problem["id"]))
 
 
-# ------------------------------------------------------------------- tile
-
-
-def _items(ctx):
-    """One tile while an open problem has a repair the deck runs."""
-    found = open_problems(ctx)
-    if not any(runnable(p) for p in found):
-        return []
-    return [len(found)]
-
-
-def _tile_face(ctx, count):
-    found = open_problems(ctx)
-    relogin = ctx.state().relogin
-    severities = [
-        "degraded" if p["id"] in relogin else p["severity"] for p in found
-    ]
-    color = problems.state_color(problems.worst(severities) or "degraded")
-    return KeyFace(color, f"{ctx.t('DOCTOR')}\n{count}", icon="doctor")
-
-
-def _tile_press(ctx, _item):
-    ctx.state().offset = 0
-    ctx.goto(PAGE)
-
-
-# ------------------------------------------------------------ page doctor
-
-
-def _keys(geo):
-    if geo.total_keys < 3:
-        return None
-    return {"back": 0, "slots": list(range(1, geo.total_keys))}
-
-
-def _render(ctx):
-    k = ctx.keys
-    if not k:
-        render.too_small(ctx)
-        return
-    st = ctx.state()
-    found = open_problems(ctx)
-    keys, more, first, index, pages = pager.paging(
-        len(found), k["slots"], st.offset
-    )
-    st.offset = first
-    faces = {k["back"]: KeyFace(colors.BACK, ctx.t("BACK"))}
-    if more is not None:
-        faces[more] = KeyFace(
-            colors.MORE, f"{ctx.t('MORE')}\n{index + 1}/{pages}"
-        )
-    for key, p in zip(keys, found[first:]):
-        faces[key] = KeyFace(_color(ctx, p), _label(ctx, p))
-    if not found:
-        faces[k["slots"][0]] = KeyFace(colors.SURV_OK, ctx.t("ALL\nOK"))
-    for key in range(ctx.geo.total_keys):
-        ctx.set_key(key, faces.get(key, KeyFace(colors.EMPTY, "")))
-
-
-def _handle(ctx, key):
-    k = ctx.keys
-    if not k or key == k["back"]:
+def _back(ctx):
+    """The Surveillance group page, or home without it."""
+    if ctx.has_page(GROUP_PAGE):
+        ctx.goto(GROUP_PAGE)
+    else:
         ctx.home()
-        return
-    st = ctx.state()
-    found = open_problems(ctx)
-    keys, more, first, _, _ = pager.paging(len(found), k["slots"], st.offset)
-    if key == more:
-        st.offset = pager.next_offset(len(found), k["slots"], st.offset)
-        ctx.render()
-        return
-    if key not in keys or first + keys.index(key) >= len(found):
-        return
-    st.selected = found[first + keys.index(key)]["id"]
-    ctx.goto(CONFIRM)
 
 
 # ----------------------------------------------------------- page confirm
@@ -375,7 +288,7 @@ def problem_log(ctx, problem):
 def _handle_confirm(ctx, key):
     k = ctx.keys
     if not k or key == k["cancel"]:
-        ctx.goto(PAGE)
+        _back(ctx)
         return
     problem = _selected(ctx)
     if problem is None:
@@ -506,8 +419,8 @@ def _repaired(problem, repair):
     """then() of a repair job: the new report goes into the alert book;
     OK when the problem closed, or when a terminal opened (the probes
     then run often); RELOGIN when it stayed open after a repair that
-    needs a new session; ERR otherwise. Back to the doctor page, or
-    home once nothing is open."""
+    needs a new session; ERR otherwise. Back to the Surveillance group
+    page, which shows what stays open."""
     pid, rid = problem["id"], repair["id"]
 
     # A failure of GNOME Shell's own extension service is no blip of
@@ -541,10 +454,7 @@ def _repaired(problem, repair):
             ctx.flash(True)
         else:
             ctx.flash(False, f"repair {rid} left {pid} open")
-        if open_problems(ctx):
-            ctx.goto(PAGE)
-        else:
-            ctx.home()
+        _back(ctx)
 
     return then
 
@@ -563,7 +473,6 @@ def _setup(ctx):
     st.dbus_seen = {}
     st.error = None
     st.selected = None
-    st.offset = 0
     st.in_flight = False
     st.stopped = False
     st.token = 0
@@ -581,11 +490,7 @@ def _shutdown(ctx):
 
 PLUGIN = Plugin(
     api=PLUGIN_API,
-    pages=[
-        Page(PAGE, _keys, _render, _handle),
-        Page(CONFIRM, _confirm_keys, _render_confirm, _handle_confirm),
-    ],
-    tiles=[TileProvider(5, items=_items, face=_tile_face, press=_tile_press)],
+    pages=[Page(CONFIRM, _confirm_keys, _render_confirm, _handle_confirm)],
     polls=[Poll(1.0, _probe_due, _nothing, _start_probe)],
     setup=_setup,
     shutdown=_shutdown,
