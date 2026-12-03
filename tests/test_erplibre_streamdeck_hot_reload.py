@@ -78,12 +78,20 @@ class Tree:
         return p
 
     def watcher(self, settle_sec=1.0, clock=None):
+        self.expected = {}
         return H.SourceWatcher(
             package_dir=self.pkg, user_dir=self.user, root_dir=self.root,
             modules=lambda: self.modules,
             clock=clock or (lambda: self.now),
             settle_sec=settle_sec, extra_dirs=[self.script],
+            expected=lambda: self.expected,
         )
+
+    def expect(self, path):
+        """hot_reload.expect(path), into this tree's registry."""
+        with mock.patch.dict(H._EXPECTED, clear=True):
+            H.expect(path)
+            self.expected.update(H._EXPECTED)
 
     def settle(self, watcher, check=None):
         """Two polls 1 s apart: what poll() gives once the files have
@@ -191,6 +199,33 @@ class WatcherTest(unittest.TestCase):
         w = self.tree.watcher()
         self.tree.write(str(other), "VALUE = 2\n", age=5)
         self.assertEqual((None, None), self.tree.settle(w))
+
+    def test_an_expected_module_that_appears_is_a_change(self):
+        """The Resources plugin found no system_resources at its start
+        (a branch without it): its arrival reloads, so that it loads."""
+        wanted = self.tree.script / "todo" / "system_resources.py"
+        w = self.tree.watcher()
+        self.tree.expect(wanted)
+        self.assertEqual({str(wanted): None}, self.tree.expected)
+        self.assertEqual((None, None), self.tree.settle(w))
+        self.tree.write(str(wanted), GOOD, age=5)
+        self.assertEqual(
+            (None, ["script/todo/system_resources.py"]), self.tree.settle(w)
+        )
+
+    def test_an_expected_file_refused_as_it_is_waits_for_its_change(self):
+        """A module present but refused is no change as it stands: only
+        its next write reloads, never a loop on the same file."""
+        wanted = self.tree.write(
+            str(self.tree.script / "todo" / "system_resources.py"), BAD
+        )
+        w = self.tree.watcher()
+        self.tree.expect(wanted)
+        self.assertEqual((None, None), self.tree.settle(w))
+        self.tree.write(str(wanted), GOOD, age=5)
+        self.assertEqual(
+            (None, ["script/todo/system_resources.py"]), self.tree.settle(w)
+        )
 
     def test_a_fresh_write_waits_until_it_settles(self):
         """An editor writes in several steps: each new step starts the

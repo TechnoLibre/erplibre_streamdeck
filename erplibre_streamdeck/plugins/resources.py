@@ -11,7 +11,9 @@ reads them while the page shows and keeps their last answer in
 state().slow, under the kernel lock; the poll's store merges them.
 Without the module (no ERPLibre checkout, or one that lacks a name of
 REQUIRED) the page shows the gauges of PLACEHOLDERS as N/A and the poll
-writes the reason once while it lasts (RepeatLog).
+writes the reason once while it lasts (RepeatLog); the module's path is
+then given to hot_reload.expect(), so that its return or its fix
+reloads the deck, which loads it again.
 
 Page "resources": key 0 BACK, the last key GEAR, the keys between them
 one metric each, in system_resources.ORDER. When the metrics outnumber
@@ -35,7 +37,7 @@ import threading
 import time
 from pathlib import Path
 
-from erplibre_streamdeck import paths
+from erplibre_streamdeck import hot_reload, paths
 from erplibre_streamdeck.plugin import (
     PLUGIN_API, HomeButton, KeyFace, Page, Plugin, Poll, RepeatLog,
 )
@@ -456,6 +458,8 @@ def _setup(ctx):
     _RT.reset()
     module, error = load_module(paths.REPO_ROOT)
     if module is None:
+        if paths.REPO_ROOT is not None:
+            hot_reload.expect(Path(paths.REPO_ROOT).joinpath(*MODULE_REL))
         _RT.error = error
         ctx.log(f"system_resources unavailable: {error}")
         return

@@ -464,6 +464,23 @@ class PluginInKernelTest(unittest.TestCase):
             # poll repeats it silently.
             self.assertEqual(2, len(lines))
 
+    def test_a_missing_module_is_expected_by_the_hot_reload(self):
+        """Its return reloads the deck: setup() gives its path, missing,
+        to hot_reload.expect()."""
+        expected = R.hot_reload._EXPECTED
+        with mock.patch.dict(expected, clear=True):
+            with S.Harness(S.PackageTarget(), 5, 3) as h:
+                h.boot()
+                path = Path(paths.REPO_ROOT).joinpath(*R.MODULE_REL)
+                self.assertEqual({os.path.abspath(path): None}, expected)
+
+    def test_a_loaded_module_is_not_expected(self):
+        expected = R.hot_reload._EXPECTED
+        with mock.patch.dict(expected, clear=True):
+            with S.Harness(S.PackageTarget(), 5, 3) as h:
+                self.boot(h)
+                self.assertEqual({}, expected)
+
 
 class FrenchLabelsTest(unittest.TestCase):
     def test_every_resources_label_has_its_french(self):

@@ -19,7 +19,10 @@ What is watched, as (mtime_ns, size), every POLL_SEC:
   (deck_lock, the translator), adopted as they appear in sys.modules;
 - the modules it has imported from the ERPLibre checkout's script/
   directory (the Resources plugin's script/todo/system_resources.py),
-  adopted the same way.
+  adopted the same way;
+- the files a plugin expected and could not load (expect()): missing,
+  or present and refused, as they were then. Their appearance or change
+  is a change, so a module that returns with a branch is loaded again.
 __pycache__, names starting with "." (editor locks, swap files) and any
 other suffix are ignored. Data files are not watched: settings.json and
 layouts.json are written by the deck itself, so watching them would
@@ -81,6 +84,8 @@ PACKAGE_DIR = Path(__file__).resolve().parent
 RELOADED_ENV = "ERPLIBRE_STREAMDECK_RELOADED"
 # How often wait_for_fix() asks due().
 FIX_POLL_SEC = 0.5
+# expect()'s files: {absolute path: (mtime_ns, size) or None if missing}.
+_EXPECTED = {}
 
 
 def _journal(msg):
@@ -92,6 +97,15 @@ def watcher_enabled(environ=None):
     unset or anything else."""
     environ = os.environ if environ is None else environ
     return environ.get(ENV_VAR, "").strip().lower() not in OFF_VALUES
+
+
+def expect(path):
+    """Watch `path`, a module a plugin could not load, from its state
+    now: its appearance, removal or change is a change. A file never
+    imported is not watched otherwise, so without this a module missing
+    at the start, or refused, stays unloaded after it is fixed."""
+    path = os.path.abspath(str(path))
+    _EXPECTED[path] = SourceWatcher._stat(path)
 
 
 def _watched(name):
@@ -128,11 +142,12 @@ class SourceWatcher:
     listed in the module docstring, `extra_dirs` the directories whose
     imported modules are watched too (the checkout's script/ by default);
     `modules` returns the loaded modules (sys.modules by default);
+    `expected` returns expect()'s {path: state} (_EXPECTED by default);
     `clock` times the settling. poll() is called from one thread only."""
 
     def __init__(self, package_dir=PACKAGE_DIR, user_dir=None,
                  root_dir=None, modules=None, clock=time.monotonic,
-                 settle_sec=SETTLE_SEC, extra_dirs=None):
+                 settle_sec=SETTLE_SEC, extra_dirs=None, expected=None):
         self.package_dir = Path(package_dir)
         self.user_dir = (
             paths.user_plugin_dir() if user_dir is None else Path(user_dir)
@@ -147,6 +162,9 @@ class SourceWatcher:
             )
         self.extra_dirs = [Path(d) for d in extra_dirs]
         self._modules = (lambda: sys.modules) if modules is None else modules
+        self._expected = (
+            (lambda: _EXPECTED) if expected is None else expected
+        )
         self._clock = clock
         self.settle_sec = settle_sec
         self.baseline = self.snapshot()
@@ -205,7 +223,9 @@ class SourceWatcher:
     def snapshot(self):
         """{path: (mtime_ns, size)} of every watched file now."""
         snap = {}
-        for path in self._discovered() + self._imported():
+        for path in (
+            self._discovered() + self._imported() + list(self._expected())
+        ):
             stat = self._stat(path)
             if stat is not None:
                 snap[path] = stat
@@ -227,7 +247,11 @@ class SourceWatcher:
     def changes(self, snap):
         """The paths that differ between the baseline and `snap`, sorted:
         changed, added or removed. A module file imported since the
-        baseline (a lazy import) joins the baseline instead."""
+        baseline (a lazy import) joins the baseline instead; an expected
+        file joins it as expect() saw it, None when missing, so that its
+        appearance differs."""
+        for path, state in dict(self._expected()).items():
+            self.baseline.setdefault(path, state)
         discovered = set(self._discovered())
         for path, stat in snap.items():
             if path not in self.baseline and path not in discovered:
