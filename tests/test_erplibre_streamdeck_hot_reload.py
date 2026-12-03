@@ -7,6 +7,7 @@ always a fake, and the package's own files are never watched."""
 
 import ast
 import contextlib
+import json
 import importlib.util
 import io
 import os
@@ -691,6 +692,58 @@ class MainEntryTest(unittest.TestCase):
         fake.install_sighup.assert_called_once_with()
         [call] = fake.wait_for_fix.call_args_list
         self.assertIn("NameError: x", call.args[0])
+
+    def test_a_start_records_its_version_and_a_stop_removes_it(self):
+        """app.main() runs with the record of this process in place;
+        main() removes it once app.main() returns."""
+        from erplibre_streamdeck import running
+
+        seen = []
+
+        def app_main(reloader):
+            seen.append(json.loads(running.running_file().read_text()))
+
+        self.stack.enter_context(mock.patch.object(
+            H.Reloader, "from_environ", return_value=mock.Mock()
+        ))
+        self.stack.enter_context(mock.patch.object(app, "main", app_main))
+        self.main.main()
+        [data] = seen
+        self.assertEqual(os.getpid(), data["pid"])
+        self.assertFalse(running.running_file().exists())
+
+    def test_a_reload_whose_import_fails_keeps_the_previous_record(self):
+        """The record the code before the reload wrote, under the same
+        pid, stays as it was while the process waits for a fix: the new
+        code never ran."""
+        import erplibre_streamdeck
+        from erplibre_streamdeck import running
+
+        previous = {"format": 1, "contract": "0.1", "commit": None,
+                    "pid": os.getpid(), "started_at": 1.0}
+        path = running.running_file()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(previous))
+        seen = []
+        fake = mock.Mock(reloaded=True, running=False)
+        fake.wait_for_fix.side_effect = lambda _tb: seen.append(
+            json.loads(path.read_text())
+        )
+        self.stack.enter_context(mock.patch.object(
+            H.Reloader, "from_environ", return_value=fake
+        ))
+        # `from erplibre_streamdeck import app` imports it again.
+        self.stack.enter_context(mock.patch.dict(
+            sys.modules, {"erplibre_streamdeck.app": None}
+        ))
+        self.stack.enter_context(mock.patch.object(
+            erplibre_streamdeck, "app", None
+        ))
+        delattr(erplibre_streamdeck, "app")
+        self.main.main()
+        [call] = fake.wait_for_fix.call_args_list
+        self.assertIn("ModuleNotFoundError", call.args[0])
+        self.assertEqual([previous], seen)
 
     def test_a_failed_start_without_a_reload_exits_as_before(self):
         with self.assertRaises(NameError):

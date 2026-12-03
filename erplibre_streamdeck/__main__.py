@@ -112,16 +112,26 @@ def parser():
 # A process started by a reload whose start fails, app's import
 # included, waits for a fixed source instead of exiting
 # (Reloader.wait_for_fix); any other failure exits 1 as before.
+# Each start, a reload's included, records the version it loaded
+# (running.record) for the extension, once app's import succeeds: a
+# reload whose import fails leaves the previous record as it was while
+# it waits for a fix. A stop removes the record, an exec leaves it to
+# the next start, which rewrites it.
 def main():
     deck_lock.acquire_or_exit("tiler")
     deck_lock.exit_on_sigterm()
-    from erplibre_streamdeck import hot_reload
+    from erplibre_streamdeck import hot_reload, running
 
     reloader = hot_reload.Reloader.from_environ()
     reloader.install_sighup()
     try:
         from erplibre_streamdeck import app
 
+        try:
+            running.record()
+        except OSError as exc:
+            print(f"[erplibre-home] running version not recorded: {exc}",
+                  file=sys.stderr, flush=True)
         app.main(reloader)
     except Exception:
         if not reloader.reloaded or reloader.running:
@@ -129,6 +139,8 @@ def main():
         import traceback
 
         reloader.wait_for_fix(traceback.format_exc())
+    finally:
+        running.forget()
 
 
 def preflight():

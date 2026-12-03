@@ -8,6 +8,14 @@ version that matters to ERPLibre and the GNOME extension is the one of
 ## [Unreleased]
 
 ### Added
+- The running version record, module `running`:
+  `$XDG_STATE_HOME/erplibre-home/deck_running.json` holds the
+  `CONTRACT_VERSION` the deck program loaded, the full commit its
+  clone's HEAD named then (read without git, module `gitref`, which the
+  Info page now shares), its pid and start time. Written once the deck
+  lock is held and the code imports, at each start and after each
+  reload, replaced atomically, removed at a stop; the extension reads it to tell the
+  running code from the clone on disk; contract 1.11.
 - The page of one GNOME Shell extension, `info_extension`: a press on
   an extension of the `info_extensions` page opens it, for the
   extension the key showed at the press. BACK returns to the list; the
@@ -143,10 +151,12 @@ version that matters to ERPLibre and the GNOME extension is the one of
   nothing is open, red or orange otherwise, opening its log in the
   extension (`ShowProbeLog`); HIST lists the recent alerts and opens
   them in the extension (`ShowAlertHistory`).
-- The doctor, plugin `doctor`: a dashboard tile while a problem it can
-  repair is open, a page of the open problems and a confirmation page
-  per problem. It runs ERPLibre's `erplibre_home_doctor.py --json`
-  every minute, and its repairs: GNOME's `InstallRemoteExtension` and
+- The doctor, plugin `doctor`, the engine behind the Surveillance page,
+  with no home tile and no page of its own: it runs ERPLibre's
+  `erplibre_home_doctor.py --json` every minute, opens and resolves its
+  problems in the alert book, and runs their repairs from a
+  confirmation page, `doctor_confirm`, which a problem of a Surveillance
+  group page opens: GNOME's `InstallRemoteExtension` and
   `EnableExtension`, the extension's `HotExit` and `HotReload`,
   `systemctl --user`, and a terminal running `--run-repair`, which
   shows the command and asks before any sudo. The deck relies on
@@ -186,9 +196,8 @@ version that matters to ERPLibre and the GNOME extension is the one of
 ### Changed
 - The TODO home key is a red grey (`colors.TODO_TITLE`), no longer the
   brown of the TIMER key beside it.
-- The doctor's repairs move to the Surveillance page, and the DOCTOR
-  dashboard tile and the `doctor` page go away: both showed the same
-  problems, only one repaired them. A group key of the Surveillance
+- The doctor's repairs are reached from the Surveillance page, the one
+  place that lists the problems. A group key of the Surveillance
   page now opens `surveillance_group`, even with nothing open: BACK;
   SHOW with the group's label (AFFICHER in French), which opens its log
   in the extension (`ShowProbeLog`), what the group key did before;
@@ -196,10 +205,8 @@ version that matters to ERPLibre and the GNOME extension is the one of
   orange after a repair that needs a new session, MORE paging them. A
   group with nothing open reads ALL OK, or NOT PROBED before its first
   probe. A problem the doctor's catalogue describes opens
-  `doctor_confirm`, unchanged, whose CANCEL and finished repairs return
-  to the group page; any other problem opens the group's log. The
-  probes, the catalogue and the repair jobs are unchanged; contract
-  1.10.
+  `doctor_confirm`, whose CANCEL and finished repairs return to the
+  group page; any other problem opens the group's log; contract 1.10.
 - A terminal key takes its workspace's colour: its background is a
   shade of that workspace's colour (the theme's for one without), its
   band or focus frame keeps the terminal's own colour, else follows the
