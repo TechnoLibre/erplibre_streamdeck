@@ -42,6 +42,9 @@ LABELS = {
         'MIC\nMUTE':  'MIC\nMUET',
         'OUT\nMUTE':  'SORT\nMUET',
         'BT\nN/A':    'BT\nN/D',
+        # Under BACK on the sound device pickers
+        'OUT':        'SORT',
+        'MIC':        'MIC',
         # Layout slot prompts
         'SAVE':       'ENREG',
         'EMPTY':      'VIDE',
