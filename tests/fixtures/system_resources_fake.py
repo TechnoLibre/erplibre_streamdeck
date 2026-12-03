@@ -5,14 +5,16 @@ the Resources plugin calls (plugins/resources.REQUIRED), with fixed,
 invented answers.
 
 A test copies this file to <fake checkout>/script/todo/
-system_resources.py. METRICS holds fourteen metrics, enough to page on
-every deck geometry but the XL; one is N/A, one is a GPU frequency.
-fraction() and level() follow the shared module's rules: the share of
-[low, high], ok below 0.60, warn below 0.85, crit above."""
+system_resources.py. METRICS holds fifteen metrics, enough to page on
+every deck geometry but the XL; one is N/A, one is a GPU frequency, one
+the open file descriptors (FD) of a process, with its pid. fraction()
+and level() follow the shared module's rules: the share of [low, high],
+ok below the metric's "warn" (WARN by default), warn below its "crit"
+(CRIT by default), crit above."""
 
 ORDER = (
     "cpu", "ram", "disk", "net", "io", "cpu_temp", "gpu", "gpu_mem",
-    "gpu_temp", "internet", "swap", "gpu_power",
+    "gpu_temp", "internet", "fd", "swap", "gpu_power",
 )
 WARN = 0.60
 CRIT = 0.85
@@ -42,9 +44,9 @@ def level(m):
     part = fraction(m)
     if part is None:
         return "na"
-    if part >= CRIT:
+    if part >= m.get("crit", CRIT):
         return "crit"
-    if part >= WARN:
+    if part >= m.get("warn", WARN):
         return "warn"
     return "ok"
 
@@ -72,6 +74,8 @@ METRICS = [
     metric("gpu", "gpu", "GPU MHz", 450, 0, 1300, "MHz", "450"),
     metric("gpu_mem", "gpu_mem", "VRAM", 3 * GIB, 0, 4 * GIB, "B", "75%"),
     metric("gpu_temp", "gpu_temp", "GPU °C", 88, 0, 100, "°C", "88°"),
+    metric("fd", "fd", "FD", 82, text="82%", device="worker", pid=4242,
+           opened=840, soft=1024, warn=0.60, crit=0.80),
     metric("swap", "swap", "SWAP", 0.5 * GIB, 0, 8 * GIB, "B", "6%"),
     metric("gpu_power", "gpu_power", "GPU W", 30, 0, 150, "W", "30W"),
 ]

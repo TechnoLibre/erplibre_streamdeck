@@ -26,6 +26,12 @@ Page "resources_gauge" (GEAR): BACK, then one key per style of
 ui/gauge.py, the chosen one highlighted. The choice is the
 `resources_gauge` key of settings.json, read at setup.
 
+A press on the FD gauge (kind "fd": the current user's process
+nearest its open-files limit, with its "pid") opens TODO on that
+process's limit, `script/todo/source_todo.sh fd-limit <pid>` in a
+terminal of doctor_client, from the checkout, as a job; prlimit's sudo
+is asked in that terminal. The other gauges take no press.
+
 The home button shows the CPU share as a gauge in the same chosen
 style, read by a second poll while the home screen shows that button;
 before the first read it shows its icon."""
@@ -37,7 +43,7 @@ import threading
 import time
 from pathlib import Path
 
-from erplibre_streamdeck import hot_reload, paths
+from erplibre_streamdeck import doctor_client, hot_reload, paths
 from erplibre_streamdeck.plugin import (
     PLUGIN_API, HomeButton, KeyFace, Page, Plugin, Poll, RepeatLog,
 )
@@ -73,6 +79,9 @@ PLACEHOLDERS = tuple(
         ("cpu", "CPU"), ("ram", "RAM"), ("disk", "DISK"), ("net", "NET"),
     )
 )
+# What a press on the FD gauge runs, from the checkout, with the pid.
+FD_LIMIT_REL = ("script", "todo", "source_todo.sh")
+FD_LIMIT_COMMAND = "fd-limit"
 # The preview share of the style keys of the gauge page.
 PREVIEW_PART = 0.62
 # The longest device name a gauge label shows.
@@ -368,10 +377,55 @@ def _handle(ctx, key):
         return
     metrics = st.metrics or list(PLACEHOLDERS)
     keys, more, first, _, _ = paging(len(metrics), k["slots"], st.offset)
-    if more is None or key != more:
+    if more is not None and key == more:
+        st.offset = first + len(keys)
+        ctx.render()
         return
-    st.offset = first + len(keys)
+    if key in keys and first + keys.index(key) < len(metrics):
+        m = metrics[first + keys.index(key)]
+        if m.get("kind") == "fd":
+            _open_fd_limit(ctx, m)
+
+
+def fd_limit_argv(root, pid):
+    """The argv that opens TODO on the open-files limit of `pid`, run
+    from the checkout `root`; None without a checkout or a positive int
+    pid (a bool is not one)."""
+    if root is None or type(pid) is not int or pid <= 0:
+        return None
+    return ["./" + "/".join(FD_LIMIT_REL), FD_LIMIT_COMMAND, str(pid)]
+
+
+def _fd_opened(ctx, opened, error):
+    """then() of the FD terminal job: OK once a terminal started."""
+    if error is not None:
+        ctx.flash(False, f"FD terminal failed: {error!r}")
+    elif opened is None:
+        ctx.flash(
+            False, "No terminal found (ptyxis / gnome-terminal / kgx / xterm)"
+        )
+    else:
+        ctx.flash(True)
     ctx.render()
+
+
+def _open_fd_limit(ctx, m):
+    """Open, as a job, a terminal running fd_limit_argv for the pid of
+    the FD metric `m`, from paths.REPO_ROOT. Nothing without a pid (the
+    gauge is N/A) or a checkout; ERR when the checkout lacks
+    source_todo.sh."""
+    root = paths.REPO_ROOT
+    argv = fd_limit_argv(root, m.get("pid"))
+    if argv is None:
+        return
+    if not Path(root).joinpath(*FD_LIMIT_REL).is_file():
+        ctx.flash(False, f"{Path(root).joinpath(*FD_LIMIT_REL)} missing")
+        ctx.render()
+        return
+    candidates = doctor_client.terminal_candidates(root, argv)
+    ctx.run_blocking(
+        lambda: doctor_client.open_terminal(candidates, root), _fd_opened
+    )
 
 
 def _render_gauge(ctx):

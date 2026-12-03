@@ -280,7 +280,16 @@ class MetricsTest(unittest.TestCase):
         web = self.module.internet_metric()
         merged = R.merge(self.module, fast, {"internet": [web]})
         kinds = [m["kind"] for m in merged]
-        self.assertEqual(kinds.index("internet"), kinds.index("swap") - 1)
+        self.assertEqual(
+            kinds.index("internet"), kinds.index("fd") - 1
+        )
+        self.assertEqual(kinds.index("fd"), kinds.index("swap") - 1)
+
+    def test_a_metric_s_own_thresholds_set_its_level(self):
+        fd = [m for m in self.module.METRICS if m["kind"] == "fd"][0]
+        self.assertEqual("crit", R.decorate(self.module, fd)["level"])
+        plain = self.module.metric("ram", "ram", "RAM", 82)
+        self.assertEqual("warn", R.decorate(self.module, plain)["level"])
 
     def test_merge_without_a_sample_gives_the_placeholders(self):
         self.assertEqual(
@@ -482,10 +491,99 @@ class PluginInKernelTest(unittest.TestCase):
                 self.assertEqual({}, expected)
 
 
+class FdPressTest(unittest.TestCase):
+    """A press on the FD gauge opens TODO on that process's limit."""
+
+    def setUp(self):
+        self.h = S.Harness(S.PackageTarget(), 8, 4).__enter__()
+        self.addCleanup(self.h.__exit__, None, None, None)
+        S.install_fake_resources()
+        self.launcher = S.FAKE_REPO.joinpath(*R.FD_LIMIT_REL)
+        self.launcher.write_text("", encoding="utf-8")
+        self.popens = []
+        self.h.patch(
+            R.doctor_client.subprocess, "Popen",
+            lambda argv, **kw: self.popens.append((argv, kw)),
+        )
+        self.kernel = self.h.boot().target.kernel
+        self.h.goto("resources")
+        self.h.loop(1)
+
+    def fd_key(self):
+        """The key whose gauge reads FD, and its metric."""
+        st = self.kernel.state("resources")
+        keys, _, first, _, _ = R.paging(
+            len(st.metrics), list(range(1, 31)), st.offset
+        )
+        for key, m in zip(keys, st.metrics[first:]):
+            if m["kind"] == "fd":
+                return key, m
+        self.fail("no FD gauge")
+
+    def labels(self, key):
+        face = self.h.deck.rendering()[key]
+        return [op[2] for op in face[3] if op[0] == "text"]
+
+    def test_the_fd_gauge_renders_red_with_its_process(self):
+        key, m = self.fd_key()
+        self.assertEqual(("crit", 0.82), (m["level"], m["part"]))
+        self.assertIn("FD\nworker", self.labels(key))
+        self.assertIn("82%", self.labels(key))
+
+    def test_its_press_opens_todo_on_the_pid_from_the_checkout(self):
+        key, _ = self.fd_key()
+        self.h.press(key)
+        self.assertEqual([], self.popens)  # a job: not under the lock
+        self.h.run_threads()
+        self.h.loop(1)
+        root = str(paths.REPO_ROOT)
+        self.assertEqual(
+            [(
+                ["gnome-terminal", "--working-directory", root, "--",
+                 "./script/todo/source_todo.sh", "fd-limit", "4242"],
+                root,
+            )],
+            [(argv, kw["cwd"]) for argv, kw in self.popens],
+        )
+
+    def test_without_a_pid_nothing_starts(self):
+        key, m = self.fd_key()
+        del m["pid"]
+        self.h.press(key)
+        self.h.run_threads()
+        self.assertEqual([], self.popens)
+        self.assertEqual({}, self.kernel.busy)
+
+    def test_another_gauge_takes_no_press(self):
+        self.h.press(1)  # CPU
+        self.h.run_threads()
+        self.assertEqual([], self.popens)
+
+    def test_without_the_launcher_it_flashes_err(self):
+        self.launcher.unlink()
+        key, _ = self.fd_key()
+        self.h.press(key)
+        self.h.run_threads()
+        self.assertEqual([], self.popens)
+        self.assertIn("source_todo.sh missing", self.h.journal.getvalue())
+
+    def test_the_argv_needs_a_checkout_and_an_int_pid(self):
+        self.assertEqual(
+            ["./script/todo/source_todo.sh", "fd-limit", "7"],
+            R.fd_limit_argv("/x", 7),
+        )
+        for root, pid in (
+            (None, 7), ("/x", None), ("/x", "7"), ("/x", True),
+            ("/x", 0), ("/x", -3),
+        ):
+            self.assertIsNone(R.fd_limit_argv(root, pid), (root, pid))
+
+
 class FrenchLabelsTest(unittest.TestCase):
     def test_every_resources_label_has_its_french(self):
         fr = i18n.LABELS["fr"]
-        for label in ("RSRC", "DISK", "NET", "N/A", "MORE", "GAUGE"):
+        for label in ("RSRC", "DISK", "NET", "FD", "N/A", "MORE",
+                      "GAUGE"):
             self.assertIn(label, fr)
         for label in gauge.STYLE_LABELS.values():
             self.assertIn(label, fr)

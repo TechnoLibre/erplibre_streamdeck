@@ -68,6 +68,7 @@ LABELS = {
         'RSRC':       'RESS',
         'DISK':       'DISQ',
         'NET':        'RÉS',
+        'FD':         'FD',
         'N/A':        'N/D',
         'MORE':       'PLUS',
         'GAUGE':      'JAUGE',
