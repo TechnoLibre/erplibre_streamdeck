@@ -13,6 +13,7 @@ against the names the plugin calls."""
 import json
 import os
 import sys
+import tempfile
 import threading
 import types
 import unittest
@@ -587,6 +588,32 @@ class FdPressTest(unittest.TestCase):
         self.h.run_threads()
         self.assertEqual([], self.popens)
         self.assertIn("source_todo.sh missing", self.h.journal.getvalue())
+
+    def test_with_the_venv_it_runs_todo_by_its_python(self):
+        """No source_todo.sh, so no pip or npm on every press."""
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = Path(tmp.name) / "checkout"
+        python = root / ".venv.erplibre" / "bin" / "python"
+        python.parent.mkdir(parents=True)
+        python.write_text("", encoding="utf-8")
+        python.chmod(0o755)
+        conf = root.joinpath(*R.FD_VENV_CONF)
+        conf.parent.mkdir(parents=True)
+        conf.write_text(".venv.erplibre\n", encoding="utf-8")
+        self.assertEqual(
+            [str(python), "script/todo/todo.py", "fd-limit", "7"],
+            R.fd_limit_argv(str(root), 7),
+        )
+        for name in ("../elsewhere", "a/b", "", ".."):
+            conf.write_text(name, encoding="utf-8")
+            self.assertEqual(
+                "./script/todo/source_todo.sh",
+                R.fd_limit_argv(str(root), 7)[0], name,
+            )
+        conf.write_text(".venv.erplibre", encoding="utf-8")
+        python.chmod(0o644)
+        self.assertIsNone(R.todo_python(str(root)))
 
     def test_the_argv_needs_a_checkout_and_an_int_pid(self):
         self.assertEqual(
