@@ -386,6 +386,8 @@ Les tests remplacent la bibliothèque Stream Deck, Pillow et toute commande
 extérieure, et ne demandent aucun deck. Les pages se comparent aux golden
 de `tests/fixtures/erplibre_streamdeck/` ;
 `STREAMDECK_GOLDEN=update-from-package` les écrit plutôt depuis la passe.
+Un golden est du JSON aux clés triées, une ligne par touche d'un écran :
+un diff montre quelle touche a changé à quelle étape.
 Quelques tests lancent le vrai programme, sous l'interpréteur de
 `STREAMDECK_PYTHON` ou celui des tests, et sont sautés quand il n'a pas la
 bibliothèque Stream Deck. Hors d'ERPLibre, la bibliothèque de réglages est

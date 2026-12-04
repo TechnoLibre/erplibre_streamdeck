@@ -4,42 +4,16 @@
   "3x2": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {},
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "465a82",
-      "MORE\n1/7",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["465a82", "MORE\n1/7", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -48,88 +22,30 @@
     "files": {},
     "page": "translator",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "c80000",
-      "DECK\nTOO\nSMALL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["c80000", "DECK\nTOO\nSMALL", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    }
   ],
   "4x2": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {},
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "465a82",
-      "MORE\n1/5",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["465a82", "MORE\n1/5", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -138,333 +54,103 @@
     "files": {},
     "page": "translator",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "STR",
-      null
-     ],
-     [
-      "3c3c3c",
-      "REC",
-      "mic_off"
-     ],
-     [
-      "5a8250",
-      "STT\nwhispe",
-      null
-     ],
-     [
-      "326e96",
-      "OUT\nTYPE",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "STR", null],
+     ["3c3c3c", "REC", "mic_off"],
+     ["5a8250", "STT\nwhispe", null],
+     ["326e96", "OUT\nTYPE", null]
     ]
    },
    {
     "do": "press 5",
-    "effects": [
-     "start_recording_vad <SANDBOX>/tmp/sttrec_<X>.wav"
-    ],
+    "effects": ["start_recording_vad <SANDBOX>/tmp/sttrec_<X>.wav"],
     "files": {},
     "page": "translator",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "STR",
-      null
-     ],
-     [
-      "c81e1e",
-      "STOP",
-      "mic_on"
-     ],
-     [
-      "5a8250",
-      "STT\nwhispe",
-      null
-     ],
-     [
-      "326e96",
-      "OUT\nTYPE",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "STR", null],
+     ["c81e1e", "STOP", "mic_on"],
+     ["5a8250", "STT\nwhispe", null],
+     ["326e96", "OUT\nTYPE", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "stop_recording"
-    ],
+    "effects": ["stop_recording"],
     "files": {},
     "page": "translator",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "STR",
-      null
-     ],
-     [
-      "3c3c3c",
-      "REC",
-      "mic_off"
-     ],
-     [
-      "5a8250",
-      "STT\nwhispe",
-      null
-     ],
-     [
-      "326e96",
-      "OUT\nTYPE",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "STR", null],
+     ["3c3c3c", "REC", "mic_off"],
+     ["5a8250", "STT\nwhispe", null],
+     ["326e96", "OUT\nTYPE", null]
     ]
    },
    {
     "do": "press 5",
-    "effects": [
-     "start_recording <SANDBOX>/tmp/sttrec_<X>.wav"
-    ],
+    "effects": ["start_recording <SANDBOX>/tmp/sttrec_<X>.wav"],
     "files": {},
     "page": "translator",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "STR",
-      null
-     ],
-     [
-      "c81e1e",
-      "STOP",
-      "mic_on"
-     ],
-     [
-      "5a8250",
-      "STT\nwhispe",
-      null
-     ],
-     [
-      "326e96",
-      "OUT\nTYPE",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "STR", null],
+     ["c81e1e", "STOP", "mic_on"],
+     ["5a8250", "STT\nwhispe", null],
+     ["326e96", "OUT\nTYPE", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "stop_recording"
-    ],
+    "effects": ["stop_recording"],
     "files": {},
     "page": "translator",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "STR",
-      null
-     ],
-     [
-      "3c3c3c",
-      "REC",
-      "mic_off"
-     ],
-     [
-      "5a8250",
-      "STT\nwhispe",
-      null
-     ],
-     [
-      "326e96",
-      "OUT\nTYPE",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "STR", null],
+     ["3c3c3c", "REC", "mic_off"],
+     ["5a8250", "STT\nwhispe", null],
+     ["326e96", "OUT\nTYPE", null]
     ]
    }
   ],
   "5x3": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {},
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["465a82", "MORE\n1/2", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -473,593 +159,155 @@
     "files": {},
     "page": "translator",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "STR",
-      null
-     ],
-     [
-      "3c3c3c",
-      "REC",
-      "mic_off"
-     ],
-     [
-      "5a8250",
-      "STT\nwhispe",
-      null
-     ],
-     [
-      "326e96",
-      "OUT\nTYPE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "STR", null],
+     ["3c3c3c", "REC", "mic_off"],
+     ["5a8250", "STT\nwhispe", null],
+     ["326e96", "OUT\nTYPE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "press 6",
-    "effects": [
-     "start_recording_vad <SANDBOX>/tmp/sttrec_<X>.wav"
-    ],
+    "effects": ["start_recording_vad <SANDBOX>/tmp/sttrec_<X>.wav"],
     "files": {},
     "page": "translator",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "STR",
-      null
-     ],
-     [
-      "c81e1e",
-      "STOP",
-      "mic_on"
-     ],
-     [
-      "5a8250",
-      "STT\nwhispe",
-      null
-     ],
-     [
-      "326e96",
-      "OUT\nTYPE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "STR", null],
+     ["c81e1e", "STOP", "mic_on"],
+     ["5a8250", "STT\nwhispe", null],
+     ["326e96", "OUT\nTYPE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "stop_recording"
-    ],
+    "effects": ["stop_recording"],
     "files": {},
     "page": "translator",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "STR",
-      null
-     ],
-     [
-      "3c3c3c",
-      "REC",
-      "mic_off"
-     ],
-     [
-      "5a8250",
-      "STT\nwhispe",
-      null
-     ],
-     [
-      "326e96",
-      "OUT\nTYPE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "STR", null],
+     ["3c3c3c", "REC", "mic_off"],
+     ["5a8250", "STT\nwhispe", null],
+     ["326e96", "OUT\nTYPE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "press 6",
-    "effects": [
-     "start_recording <SANDBOX>/tmp/sttrec_<X>.wav"
-    ],
+    "effects": ["start_recording <SANDBOX>/tmp/sttrec_<X>.wav"],
     "files": {},
     "page": "translator",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "STR",
-      null
-     ],
-     [
-      "c81e1e",
-      "STOP",
-      "mic_on"
-     ],
-     [
-      "5a8250",
-      "STT\nwhispe",
-      null
-     ],
-     [
-      "326e96",
-      "OUT\nTYPE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "STR", null],
+     ["c81e1e", "STOP", "mic_on"],
+     ["5a8250", "STT\nwhispe", null],
+     ["326e96", "OUT\nTYPE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "stop_recording"
-    ],
+    "effects": ["stop_recording"],
     "files": {},
     "page": "translator",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "STR",
-      null
-     ],
-     [
-      "3c3c3c",
-      "REC",
-      "mic_off"
-     ],
-     [
-      "5a8250",
-      "STT\nwhispe",
-      null
-     ],
-     [
-      "326e96",
-      "OUT\nTYPE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "STR", null],
+     ["3c3c3c", "REC", "mic_off"],
+     ["5a8250", "STT\nwhispe", null],
+     ["326e96", "OUT\nTYPE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    }
   ],
   "8x4": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {},
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "3c5a78",
-      "WKSP",
-      null
-     ],
-     [
-      "1e786e",
-      "RSRC",
-      "resources"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ],
-     [
-      "64325a",
-      "INFO",
-      "info"
-     ],
-     [
-      "28463c",
-      "TERM",
-      "terminal"
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["3c5a78", "WKSP", null],
+     ["1e786e", "RSRC", "resources"],
+     ["32466e", "SURV", "surveillance"],
+     ["64325a", "INFO", "info"],
+     ["28463c", "TERM", "terminal"],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1068,846 +316,198 @@
     "files": {},
     "page": "translator",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "STR",
-      null
-     ],
-     [
-      "3c3c3c",
-      "REC",
-      "mic_off"
-     ],
-     [
-      "5a8250",
-      "STT\nwhispe",
-      null
-     ],
-     [
-      "326e96",
-      "OUT\nTYPE",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LLM\nOFF",
-      null
-     ],
-     [
-      "5a8250",
-      "LLM\nollama",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "STR", null],
+     ["3c3c3c", "REC", "mic_off"],
+     ["5a8250", "STT\nwhispe", null],
+     ["326e96", "OUT\nTYPE", null],
+     ["3c3c3c", "LLM\nOFF", null],
+     ["5a8250", "LLM\nollama", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "press 9",
-    "effects": [
-     "start_recording_vad <SANDBOX>/tmp/sttrec_<X>.wav"
-    ],
+    "effects": ["start_recording_vad <SANDBOX>/tmp/sttrec_<X>.wav"],
     "files": {},
     "page": "translator",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "STR",
-      null
-     ],
-     [
-      "c81e1e",
-      "STOP",
-      "mic_on"
-     ],
-     [
-      "5a8250",
-      "STT\nwhispe",
-      null
-     ],
-     [
-      "326e96",
-      "OUT\nTYPE",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LLM\nOFF",
-      null
-     ],
-     [
-      "5a8250",
-      "LLM\nollama",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "STR", null],
+     ["c81e1e", "STOP", "mic_on"],
+     ["5a8250", "STT\nwhispe", null],
+     ["326e96", "OUT\nTYPE", null],
+     ["3c3c3c", "LLM\nOFF", null],
+     ["5a8250", "LLM\nollama", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "stop_recording"
-    ],
+    "effects": ["stop_recording"],
     "files": {},
     "page": "translator",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "STR",
-      null
-     ],
-     [
-      "3c3c3c",
-      "REC",
-      "mic_off"
-     ],
-     [
-      "5a8250",
-      "STT\nwhispe",
-      null
-     ],
-     [
-      "326e96",
-      "OUT\nTYPE",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LLM\nOFF",
-      null
-     ],
-     [
-      "5a8250",
-      "LLM\nollama",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "STR", null],
+     ["3c3c3c", "REC", "mic_off"],
+     ["5a8250", "STT\nwhispe", null],
+     ["326e96", "OUT\nTYPE", null],
+     ["3c3c3c", "LLM\nOFF", null],
+     ["5a8250", "LLM\nollama", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "press 9",
-    "effects": [
-     "start_recording <SANDBOX>/tmp/sttrec_<X>.wav"
-    ],
+    "effects": ["start_recording <SANDBOX>/tmp/sttrec_<X>.wav"],
     "files": {},
     "page": "translator",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "STR",
-      null
-     ],
-     [
-      "c81e1e",
-      "STOP",
-      "mic_on"
-     ],
-     [
-      "5a8250",
-      "STT\nwhispe",
-      null
-     ],
-     [
-      "326e96",
-      "OUT\nTYPE",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LLM\nOFF",
-      null
-     ],
-     [
-      "5a8250",
-      "LLM\nollama",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "STR", null],
+     ["c81e1e", "STOP", "mic_on"],
+     ["5a8250", "STT\nwhispe", null],
+     ["326e96", "OUT\nTYPE", null],
+     ["3c3c3c", "LLM\nOFF", null],
+     ["5a8250", "LLM\nollama", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "stop_recording"
-    ],
+    "effects": ["stop_recording"],
     "files": {},
     "page": "translator",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "STR",
-      null
-     ],
-     [
-      "3c3c3c",
-      "REC",
-      "mic_off"
-     ],
-     [
-      "5a8250",
-      "STT\nwhispe",
-      null
-     ],
-     [
-      "326e96",
-      "OUT\nTYPE",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LLM\nOFF",
-      null
-     ],
-     [
-      "5a8250",
-      "LLM\nollama",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "STR", null],
+     ["3c3c3c", "REC", "mic_off"],
+     ["5a8250", "STT\nwhispe", null],
+     ["326e96", "OUT\nTYPE", null],
+     ["3c3c3c", "LLM\nOFF", null],
+     ["5a8250", "LLM\nollama", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    }
   ]

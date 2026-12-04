@@ -976,6 +976,56 @@ def golden_path(name):
     return GOLDEN_DIR / f"{name}.json"
 
 
+# A list whose one-line form is at most this long stays on one line.
+GOLDEN_LINE = 100
+
+
+def golden_dumps(value):
+    """Return the text of a golden: JSON with sorted keys, non-ASCII
+    kept, indented by one space per level, ending with a newline.
+
+    A non-empty dict puts each key on its own line. A list stays on one
+    line when that line holds at most GOLDEN_LINE characters, else puts
+    each element on its own line; an element that is not a dict is then
+    written whole on that line, so a key snapshot of "screen", drawing
+    ops included, and an effect each take one line. Scalars and empty
+    containers are json.dumps of the value."""
+    return _golden_value(value, 0) + "\n"
+
+
+def _golden_one_line(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True)
+
+
+def _golden_value(value, depth):
+    pad = " " * (depth + 1)
+    if isinstance(value, dict) and value:
+        rows = [
+            f"{pad}{_golden_one_line(key)}: "
+            f"{_golden_value(item, depth + 1)}"
+            for key, item in sorted(value.items())
+        ]
+    elif isinstance(value, list) and value:
+        line = _golden_one_line(value)
+        if len(line) <= GOLDEN_LINE:
+            return line
+        rows = [
+            pad + (
+                _golden_value(item, depth + 1)
+                if isinstance(item, dict)
+                else _golden_one_line(item)
+            )
+            for item in value
+        ]
+    else:
+        return _golden_one_line(value)
+    close = " " * depth
+    brackets = "{}" if isinstance(value, dict) else "[]"
+    return (
+        brackets[0] + "\n" + ",\n".join(rows) + "\n" + close + brackets[1]
+    )
+
+
 def check_golden(test, name, inputs, runs):
     """Compare `runs` ({"5x3": steps, ...}) to the golden `name`, or
     write it from the run when STREAMDECK_GOLDEN=update-from-package:
@@ -990,11 +1040,7 @@ def check_golden(test, name, inputs, runs):
     if os.environ.get(GOLDEN_ENV) == GOLDEN_UPDATE:
         path.parent.mkdir(parents=True, exist_ok=True)
         body = {"format": 1, "inputs": inputs, "geometries": runs}
-        path.write_text(
-            json.dumps(body, indent=1, ensure_ascii=False, sort_keys=True)
-            + "\n",
-            encoding="utf-8",
-        )
+        path.write_text(golden_dumps(body), encoding="utf-8")
         return
     if not path.exists():
         test.fail(f"{path.name} missing")

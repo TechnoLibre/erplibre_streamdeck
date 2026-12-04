@@ -4,9 +4,7 @@
   "3x2": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -39,36 +37,12 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "465a82",
-      "MORE\n1/7",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["465a82", "MORE\n1/7", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -106,36 +80,12 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "c80000",
-      "DECK\nTOO\nSMALL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["c80000", "DECK\nTOO\nSMALL", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -173,36 +123,12 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "c80000",
-      "DECK\nTOO\nSMALL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["c80000", "DECK\nTOO\nSMALL", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -240,36 +166,12 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "465a82",
-      "MORE\n1/7",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["465a82", "MORE\n1/7", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -307,36 +209,12 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "c80000",
-      "DECK\nTOO\nSMALL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["c80000", "DECK\nTOO\nSMALL", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -374,36 +252,12 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "465a82",
-      "MORE\n1/7",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["465a82", "MORE\n1/7", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -441,45 +295,19 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "c80000",
-      "DECK\nTOO\nSMALL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["c80000", "DECK\nTOO\nSMALL", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    }
   ],
   "4x2": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -512,46 +340,14 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "465a82",
-      "MORE\n1/5",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["465a82", "MORE\n1/5", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -589,46 +385,14 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "c80000",
-      "DECK\nTOO\nSMALL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["c80000", "DECK\nTOO\nSMALL", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -666,46 +430,14 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "c80000",
-      "DECK\nTOO\nSMALL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["c80000", "DECK\nTOO\nSMALL", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -743,46 +475,14 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "465a82",
-      "MORE\n1/5",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["465a82", "MORE\n1/5", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -820,46 +520,14 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "c80000",
-      "DECK\nTOO\nSMALL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["c80000", "DECK\nTOO\nSMALL", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -897,46 +565,14 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "465a82",
-      "MORE\n1/5",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["465a82", "MORE\n1/5", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -974,55 +610,21 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "c80000",
-      "DECK\nTOO\nSMALL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["c80000", "DECK\nTOO\nSMALL", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    }
   ],
   "5x3": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1055,81 +657,21 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "00838f",
-      "Write the demo",
-      "robot"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["465a82", "MORE\n1/2", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["00838f", "Write the demo", "robot"],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -1167,81 +709,21 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\n?",
-      null
-     ],
-     [
-      "966432",
-      "SRC\n?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "MIC",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\n?", null],
+     ["966432", "SRC\n?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["00b428", "MIC", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1284,81 +766,21 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1396,81 +818,21 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "00838f",
-      "Write the demo",
-      "robot"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["465a82", "MORE\n1/2", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["00838f", "Write the demo", "robot"],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -1508,81 +870,21 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1620,88 +922,26 @@
     },
     "page": "sound_sink",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK\nOUT",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK\nOUT", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "wpctl status"
-    ],
+    "effects": ["wpctl status"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1734,88 +974,26 @@
     },
     "page": "sound_sink",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK\nOUT",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK\nOUT", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "wpctl status"
-    ],
+    "effects": ["wpctl status"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1848,81 +1026,21 @@
     },
     "page": "sound_sink",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK\nOUT",
-      null
-     ],
-     [
-      "009650",
-      "Analog\nStereo",
-      null
-     ],
-     [
-      "323c55",
-      "Headset",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK\nOUT", null],
+     ["009650", "Analog\nStereo", null],
+     ["323c55", "Headset", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1960,81 +1078,21 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2072,88 +1130,26 @@
     },
     "page": "sound_source",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK\nMIC",
-      null
-     ],
-     [
-      "009650",
-      "Demo\nAnalog\nMic",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK\nMIC", null],
+     ["009650", "Demo\nAnalog\nMic", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "wpctl status"
-    ],
+    "effects": ["wpctl status"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -2186,88 +1182,26 @@
     },
     "page": "sound_source",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK\nMIC",
-      null
-     ],
-     [
-      "009650",
-      "Demo\nAnalog\nMic",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK\nMIC", null],
+     ["009650", "Demo\nAnalog\nMic", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "wpctl status"
-    ],
+    "effects": ["wpctl status"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -2300,81 +1234,21 @@
     },
     "page": "sound_source",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK\nMIC",
-      null
-     ],
-     [
-      "009650",
-      "Demo\nAnalog\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK\nMIC", null],
+     ["009650", "Demo\nAnalog\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2412,81 +1286,21 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2530,81 +1344,21 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2642,81 +1396,21 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2760,81 +1454,21 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2872,81 +1506,21 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2990,81 +1564,21 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3102,81 +1616,21 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3220,81 +1674,21 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3332,81 +1726,21 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3450,81 +1784,21 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3562,81 +1836,21 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3680,81 +1894,21 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3792,90 +1946,28 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null]
     ]
    }
   ],
   "8x4": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -3908,166 +2000,38 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "3c5a78",
-      "WKSP",
-      null
-     ],
-     [
-      "1e786e",
-      "RSRC",
-      "resources"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ],
-     [
-      "64325a",
-      "INFO",
-      "info"
-     ],
-     [
-      "28463c",
-      "TERM",
-      "terminal"
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "00838f",
-      "Write the demo",
-      "robot"
-     ],
-     [
-      "8c5a32",
-      "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "*\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["3c5a78", "WKSP", null],
+     ["1e786e", "RSRC", "resources"],
+     ["32466e", "SURV", "surveillance"],
+     ["64325a", "INFO", "info"],
+     ["28463c", "TERM", "terminal"],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["00838f", "Write the demo", "robot"],
+     ["8c5a32", "TODO 1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "*\n1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -4105,166 +2069,38 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\n?",
-      null
-     ],
-     [
-      "966432",
-      "SRC\n?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "MIC",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\n?", null],
+     ["966432", "SRC\n?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["00b428", "MIC", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -4307,166 +2143,38 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -4504,166 +2212,38 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "3c5a78",
-      "WKSP",
-      null
-     ],
-     [
-      "1e786e",
-      "RSRC",
-      "resources"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ],
-     [
-      "64325a",
-      "INFO",
-      "info"
-     ],
-     [
-      "28463c",
-      "TERM",
-      "terminal"
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "00838f",
-      "Write the demo",
-      "robot"
-     ],
-     [
-      "8c5a32",
-      "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "*\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["3c5a78", "WKSP", null],
+     ["1e786e", "RSRC", "resources"],
+     ["32466e", "SURV", "surveillance"],
+     ["64325a", "INFO", "info"],
+     ["28463c", "TERM", "terminal"],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["00838f", "Write the demo", "robot"],
+     ["8c5a32", "TODO 1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "*\n1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -4701,166 +2281,38 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -4898,173 +2350,43 @@
     },
     "page": "sound_sink",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK\nOUT",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK\nOUT", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "wpctl status"
-    ],
+    "effects": ["wpctl status"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -5097,173 +2419,43 @@
     },
     "page": "sound_sink",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK\nOUT",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK\nOUT", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "wpctl status"
-    ],
+    "effects": ["wpctl status"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -5296,166 +2488,38 @@
     },
     "page": "sound_sink",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK\nOUT",
-      null
-     ],
-     [
-      "009650",
-      "Analog\nStereo",
-      null
-     ],
-     [
-      "323c55",
-      "Headset",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK\nOUT", null],
+     ["009650", "Analog\nStereo", null],
+     ["323c55", "Headset", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -5493,166 +2557,38 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -5690,173 +2626,43 @@
     },
     "page": "sound_source",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK\nMIC",
-      null
-     ],
-     [
-      "009650",
-      "Demo\nAnalog\nMic",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK\nMIC", null],
+     ["009650", "Demo\nAnalog\nMic", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "wpctl status"
-    ],
+    "effects": ["wpctl status"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -5889,173 +2695,43 @@
     },
     "page": "sound_source",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK\nMIC",
-      null
-     ],
-     [
-      "009650",
-      "Demo\nAnalog\nMic",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK\nMIC", null],
+     ["009650", "Demo\nAnalog\nMic", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "wpctl status"
-    ],
+    "effects": ["wpctl status"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -6088,166 +2764,38 @@
     },
     "page": "sound_source",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK\nMIC",
-      null
-     ],
-     [
-      "009650",
-      "Demo\nAnalog\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK\nMIC", null],
+     ["009650", "Demo\nAnalog\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -6285,166 +2833,38 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -6488,166 +2908,38 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -6685,166 +2977,38 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -6888,166 +3052,38 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -7085,166 +3121,38 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -7288,166 +3196,38 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -7485,166 +3265,38 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -7688,166 +3340,38 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -7885,166 +3409,38 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -8088,166 +3484,38 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -8285,166 +3553,38 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -8488,166 +3628,38 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -8685,166 +3697,38 @@
     },
     "page": "sound",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "643cb4",
-      "SINK\nStereo",
-      null
-     ],
-     [
-      "966432",
-      "SRC\nMic",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n-5%",
-      null
-     ],
-     [
-      "2878c8",
-      "VOL\n+5%",
-      null
-     ],
-     [
-      "00b428",
-      "OUT\n40%",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n-5%",
-      null
-     ],
-     [
-      "966432",
-      "MIC\n+5%",
-      null
-     ],
-     [
-      "c80000",
-      "MIC\nMUTE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["643cb4", "SINK\nStereo", null],
+     ["966432", "SRC\nMic", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2878c8", "VOL\n-5%", null],
+     ["2878c8", "VOL\n+5%", null],
+     ["00b428", "OUT\n40%", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["966432", "MIC\n-5%", null],
+     ["966432", "MIC\n+5%", null],
+     ["c80000", "MIC\nMUTE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    }
   ]

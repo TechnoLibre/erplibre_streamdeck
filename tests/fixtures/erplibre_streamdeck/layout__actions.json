@@ -4,9 +4,7 @@
   "3x2": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -39,36 +37,12 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "465a82",
-      "MORE\n1/7",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["465a82", "MORE\n1/7", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -106,45 +80,19 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "c80000",
-      "DECK\nTOO\nSMALL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["c80000", "DECK\nTOO\nSMALL", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    }
   ],
   "4x2": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -177,46 +125,14 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "465a82",
-      "MORE\n1/5",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["465a82", "MORE\n1/5", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -254,55 +170,21 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "c80000",
-      "DECK\nTOO\nSMALL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["c80000", "DECK\nTOO\nSMALL", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    }
   ],
   "5x3": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -335,81 +217,21 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "00838f",
-      "Write the demo",
-      "robot"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["465a82", "MORE\n1/2", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["00838f", "Write the demo", "robot"],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -447,121 +269,21 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "0082aa",
-      "WKSP\nON",
-      null
-     ],
-     [
-      "3c3c3c",
-      "TERM\nOFF",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n1",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n2",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         2.0,
-         16.88,
-         70.0,
-         55.12
-        ],
-        {
-         "fill": [
-          60,
-          90,
-          130
-         ],
-         "outline": [
-          220,
-          220,
-          220
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "text",
-        [
-         3,
-         1
-        ],
-        "1",
-        {
-         "fill": [
-          255,
-          220,
-          0
-         ],
-         "font": 14
-        }
-       ]
-      ]
-     ],
-     [
-      "3c3c3c",
-      "LOAD 2\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["0082aa", "WKSP\nON", null],
+     ["3c3c3c", "TERM\nOFF", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b48c00", "SAVE\n1", null],
+     ["b48c00", "SAVE\n2", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "", null, [["rectangle", [2.0, 16.88, 70.0, 55.12], {"fill": [60, 90, 130], "outline": [220, 220, 220], "width": 1}], ["text", [3, 1], "1", {"fill": [255, 220, 0], "font": 14}]]],
+     ["3c3c3c", "LOAD 2\nEMPTY", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -602,121 +324,21 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "3c3c3c",
-      "WKSP\nOFF",
-      null
-     ],
-     [
-      "3c3c3c",
-      "TERM\nOFF",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n1",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n2",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         2.0,
-         16.88,
-         70.0,
-         55.12
-        ],
-        {
-         "fill": [
-          60,
-          90,
-          130
-         ],
-         "outline": [
-          220,
-          220,
-          220
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "text",
-        [
-         3,
-         1
-        ],
-        "1",
-        {
-         "fill": [
-          255,
-          220,
-          0
-         ],
-         "font": 14
-        }
-       ]
-      ]
-     ],
-     [
-      "3c3c3c",
-      "LOAD 2\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["3c3c3c", "WKSP\nOFF", null],
+     ["3c3c3c", "TERM\nOFF", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b48c00", "SAVE\n1", null],
+     ["b48c00", "SAVE\n2", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "", null, [["rectangle", [2.0, 16.88, 70.0, 55.12], {"fill": [60, 90, 130], "outline": [220, 220, 220], "width": 1}], ["text", [3, 1], "1", {"fill": [255, 220, 0], "font": 14}]]],
+     ["3c3c3c", "LOAD 2\nEMPTY", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -758,121 +380,21 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "3c3c3c",
-      "WKSP\nOFF",
-      null
-     ],
-     [
-      "0082aa",
-      "TERM\nON",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n1",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n2",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         2.0,
-         16.88,
-         70.0,
-         55.12
-        ],
-        {
-         "fill": [
-          60,
-          90,
-          130
-         ],
-         "outline": [
-          220,
-          220,
-          220
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "text",
-        [
-         3,
-         1
-        ],
-        "1",
-        {
-         "fill": [
-          255,
-          220,
-          0
-         ],
-         "font": 14
-        }
-       ]
-      ]
-     ],
-     [
-      "3c3c3c",
-      "LOAD 2\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["3c3c3c", "WKSP\nOFF", null],
+     ["0082aa", "TERM\nON", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b48c00", "SAVE\n1", null],
+     ["b48c00", "SAVE\n2", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "", null, [["rectangle", [2.0, 16.88, 70.0, 55.12], {"fill": [60, 90, 130], "outline": [220, 220, 220], "width": 1}], ["text", [3, 1], "1", {"fill": [255, 220, 0], "font": 14}]]],
+     ["3c3c3c", "LOAD 2\nEMPTY", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -914,128 +436,26 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "3c3c3c",
-      "WKSP\nOFF",
-      null
-     ],
-     [
-      "0082aa",
-      "TERM\nON",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n2",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         2.0,
-         16.88,
-         70.0,
-         55.12
-        ],
-        {
-         "fill": [
-          60,
-          90,
-          130
-         ],
-         "outline": [
-          220,
-          220,
-          220
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "text",
-        [
-         3,
-         1
-        ],
-        "1",
-        {
-         "fill": [
-          255,
-          220,
-          0
-         ],
-         "font": 14
-        }
-       ]
-      ]
-     ],
-     [
-      "3c3c3c",
-      "LOAD 2\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["3c3c3c", "WKSP\nOFF", null],
+     ["0082aa", "TERM\nON", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null],
+     ["b48c00", "SAVE\n2", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "", null, [["rectangle", [2.0, 16.88, 70.0, 55.12], {"fill": [60, 90, 130], "outline": [220, 220, 220], "width": 1}], ["text", [3, 1], "1", {"fill": [255, 220, 0], "font": 14}]]],
+     ["3c3c3c", "LOAD 2\nEMPTY", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus CaptureLayout '{\"terminals\": true}'"
-    ],
+    "effects": ["gdbus CaptureLayout '{\"terminals\": true}'"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1045,9 +465,7 @@
         "windows": [
          {
           "all_workspaces": false,
-          "cwds": [
-           "/srv/demo"
-          ],
+          "cwds": ["/srv/demo"],
           "fullscreen": false,
           "h": 1080,
           "id": "101",
@@ -1157,121 +575,21 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "3c3c3c",
-      "WKSP\nOFF",
-      null
-     ],
-     [
-      "0082aa",
-      "TERM\nON",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n2",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         2.0,
-         16.88,
-         70.0,
-         55.12
-        ],
-        {
-         "fill": [
-          60,
-          90,
-          130
-         ],
-         "outline": [
-          220,
-          220,
-          220
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "text",
-        [
-         3,
-         1
-        ],
-        "1",
-        {
-         "fill": [
-          255,
-          220,
-          0
-         ],
-         "font": 14
-        }
-       ]
-      ]
-     ],
-     [
-      "3c3c3c",
-      "LOAD 2\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["3c3c3c", "WKSP\nOFF", null],
+     ["0082aa", "TERM\nON", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null],
+     ["b48c00", "SAVE\n2", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "", null, [["rectangle", [2.0, 16.88, 70.0, 55.12], {"fill": [60, 90, 130], "outline": [220, 220, 220], "width": 1}], ["text", [3, 1], "1", {"fill": [255, 220, 0], "font": 14}]]],
+     ["3c3c3c", "LOAD 2\nEMPTY", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1286,9 +604,7 @@
         "windows": [
          {
           "all_workspaces": false,
-          "cwds": [
-           "/srv/demo"
-          ],
+          "cwds": ["/srv/demo"],
           "fullscreen": false,
           "h": 1080,
           "id": "101",
@@ -1398,81 +714,21 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "0082aa",
-      "TERM\nON",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 2\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00c83c", "OK!", null],
+     ["0082aa", "TERM\nON", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["3c3c3c", "LOAD 2\nEMPTY", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1487,9 +743,7 @@
         "windows": [
          {
           "all_workspaces": false,
-          "cwds": [
-           "/srv/demo"
-          ],
+          "cwds": ["/srv/demo"],
           "fullscreen": false,
           "h": 1080,
           "id": "101",
@@ -1599,209 +853,21 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "3c3c3c",
-      "WKSP\nOFF",
-      null
-     ],
-     [
-      "0082aa",
-      "TERM\nON",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n1",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n2",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         2.0,
-         25.07,
-         31.14,
-         41.46
-        ],
-        {
-         "fill": [
-          25,
-          25,
-          35
-         ],
-         "outline": [
-          150,
-          150,
-          150
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "rectangle",
-        [
-         31.14,
-         25.07,
-         70.0,
-         46.93
-        ],
-        {
-         "fill": [
-          25,
-          25,
-          35
-         ],
-         "outline": [
-          150,
-          150,
-          150
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "rectangle",
-        [
-         2.0,
-         25.07,
-         16.57,
-         41.46
-        ],
-        {
-         "fill": [
-          60,
-          90,
-          130
-         ],
-         "outline": [
-          220,
-          220,
-          220
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "rectangle",
-        [
-         16.57,
-         25.07,
-         31.14,
-         33.27
-        ],
-        {
-         "fill": [
-          60,
-          90,
-          130
-         ],
-         "outline": [
-          220,
-          220,
-          220
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "rectangle",
-        [
-         31.14,
-         25.07,
-         50.57,
-         46.93
-        ],
-        {
-         "fill": [
-          60,
-          90,
-          130
-         ],
-         "outline": [
-          220,
-          220,
-          220
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "text",
-        [
-         3,
-         1
-        ],
-        "1",
-        {
-         "fill": [
-          255,
-          220,
-          0
-         ],
-         "font": 14
-        }
-       ]
-      ]
-     ],
-     [
-      "3c3c3c",
-      "LOAD 2\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["3c3c3c", "WKSP\nOFF", null],
+     ["0082aa", "TERM\nON", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b48c00", "SAVE\n1", null],
+     ["b48c00", "SAVE\n2", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "", null, [["rectangle", [2.0, 25.07, 31.14, 41.46], {"fill": [25, 25, 35], "outline": [150, 150, 150], "width": 1}], ["rectangle", [31.14, 25.07, 70.0, 46.93], {"fill": [25, 25, 35], "outline": [150, 150, 150], "width": 1}], ["rectangle", [2.0, 25.07, 16.57, 41.46], {"fill": [60, 90, 130], "outline": [220, 220, 220], "width": 1}], ["rectangle", [16.57, 25.07, 31.14, 33.27], {"fill": [60, 90, 130], "outline": [220, 220, 220], "width": 1}], ["rectangle", [31.14, 25.07, 50.57, 46.93], {"fill": [60, 90, 130], "outline": [220, 220, 220], "width": 1}], ["text", [3, 1], "1", {"fill": [255, 220, 0], "font": 14}]]],
+     ["3c3c3c", "LOAD 2\nEMPTY", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1816,9 +882,7 @@
         "windows": [
          {
           "all_workspaces": false,
-          "cwds": [
-           "/srv/demo"
-          ],
+          "cwds": ["/srv/demo"],
           "fullscreen": false,
           "h": 1080,
           "id": "101",
@@ -1928,81 +992,21 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "3c3c3c",
-      "WKSP\nOFF",
-      null
-     ],
-     [
-      "0082aa",
-      "TERM\nON",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n1",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n2",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 2\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["3c3c3c", "WKSP\nOFF", null],
+     ["0082aa", "TERM\nON", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b48c00", "SAVE\n1", null],
+     ["b48c00", "SAVE\n2", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null],
+     ["3c3c3c", "LOAD 2\nEMPTY", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2019,9 +1023,7 @@
         "windows": [
          {
           "all_workspaces": false,
-          "cwds": [
-           "/srv/demo"
-          ],
+          "cwds": ["/srv/demo"],
           "fullscreen": false,
           "h": 1080,
           "id": "101",
@@ -2131,81 +1133,21 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "3c3c3c",
-      "WKSP\nOFF",
-      null
-     ],
-     [
-      "0082aa",
-      "TERM\nON",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n1",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n2",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 2\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["3c3c3c", "WKSP\nOFF", null],
+     ["0082aa", "TERM\nON", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b48c00", "SAVE\n1", null],
+     ["b48c00", "SAVE\n2", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null],
+     ["3c3c3c", "LOAD 2\nEMPTY", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2220,9 +1162,7 @@
         "windows": [
          {
           "all_workspaces": false,
-          "cwds": [
-           "/srv/demo"
-          ],
+          "cwds": ["/srv/demo"],
           "fullscreen": false,
           "h": 1080,
           "id": "101",
@@ -2332,81 +1272,21 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "3c3c3c",
-      "WKSP\nOFF",
-      null
-     ],
-     [
-      "0082aa",
-      "TERM\nON",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n2",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["3c3c3c", "WKSP\nOFF", null],
+     ["0082aa", "TERM\nON", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["b48c00", "SAVE\n2", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2421,9 +1301,7 @@
         "windows": [
          {
           "all_workspaces": false,
-          "cwds": [
-           "/srv/demo"
-          ],
+          "cwds": ["/srv/demo"],
           "fullscreen": false,
           "h": 1080,
           "id": "101",
@@ -2533,90 +1411,28 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "3c3c3c",
-      "WKSP\nOFF",
-      null
-     ],
-     [
-      "0082aa",
-      "TERM\nON",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n1",
-      null
-     ],
-     [
-      "c80000",
-      "ERR",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "c80000",
-      "ERR",
-      null
-     ],
-     [
-      "c80000",
-      "ERR",
-      null
-     ],
-     [
-      "c80000",
-      "ERR",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["3c3c3c", "WKSP\nOFF", null],
+     ["0082aa", "TERM\nON", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b48c00", "SAVE\n1", null],
+     ["c80000", "ERR", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["c80000", "ERR", null],
+     ["c80000", "ERR", null],
+     ["c80000", "ERR", null],
+     ["14141e", "", null]
     ]
    }
   ],
   "8x4": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -2649,166 +1465,38 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "3c5a78",
-      "WKSP",
-      null
-     ],
-     [
-      "1e786e",
-      "RSRC",
-      "resources"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ],
-     [
-      "64325a",
-      "INFO",
-      "info"
-     ],
-     [
-      "28463c",
-      "TERM",
-      "terminal"
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "00838f",
-      "Write the demo",
-      "robot"
-     ],
-     [
-      "8c5a32",
-      "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "*\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["3c5a78", "WKSP", null],
+     ["1e786e", "RSRC", "resources"],
+     ["32466e", "SURV", "surveillance"],
+     ["64325a", "INFO", "info"],
+     ["28463c", "TERM", "terminal"],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["00838f", "Write the demo", "robot"],
+     ["8c5a32", "TODO 1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "*\n1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2846,206 +1534,38 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "0082aa",
-      "WKSP\nON",
-      null
-     ],
-     [
-      "3c3c3c",
-      "TERM\nOFF",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n1",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n2",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         2.0,
-         22.12,
-         94.0,
-         73.88
-        ],
-        {
-         "fill": [
-          60,
-          90,
-          130
-         ],
-         "outline": [
-          220,
-          220,
-          220
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "text",
-        [
-         3,
-         1
-        ],
-        "1",
-        {
-         "fill": [
-          255,
-          220,
-          0
-         ],
-         "font": 14
-        }
-       ]
-      ]
-     ],
-     [
-      "3c3c3c",
-      "LOAD 2\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b40000",
-      "DEL 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["0082aa", "WKSP\nON", null],
+     ["3c3c3c", "TERM\nOFF", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b48c00", "SAVE\n1", null],
+     ["b48c00", "SAVE\n2", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "", null, [["rectangle", [2.0, 22.12, 94.0, 73.88], {"fill": [60, 90, 130], "outline": [220, 220, 220], "width": 1}], ["text", [3, 1], "1", {"fill": [255, 220, 0], "font": 14}]]],
+     ["3c3c3c", "LOAD 2\nEMPTY", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b40000", "DEL 1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3086,206 +1606,38 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "3c3c3c",
-      "WKSP\nOFF",
-      null
-     ],
-     [
-      "3c3c3c",
-      "TERM\nOFF",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n1",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n2",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         2.0,
-         22.12,
-         94.0,
-         73.88
-        ],
-        {
-         "fill": [
-          60,
-          90,
-          130
-         ],
-         "outline": [
-          220,
-          220,
-          220
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "text",
-        [
-         3,
-         1
-        ],
-        "1",
-        {
-         "fill": [
-          255,
-          220,
-          0
-         ],
-         "font": 14
-        }
-       ]
-      ]
-     ],
-     [
-      "3c3c3c",
-      "LOAD 2\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b40000",
-      "DEL 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["3c3c3c", "WKSP\nOFF", null],
+     ["3c3c3c", "TERM\nOFF", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b48c00", "SAVE\n1", null],
+     ["b48c00", "SAVE\n2", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "", null, [["rectangle", [2.0, 22.12, 94.0, 73.88], {"fill": [60, 90, 130], "outline": [220, 220, 220], "width": 1}], ["text", [3, 1], "1", {"fill": [255, 220, 0], "font": 14}]]],
+     ["3c3c3c", "LOAD 2\nEMPTY", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b40000", "DEL 1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3327,206 +1679,38 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "3c3c3c",
-      "WKSP\nOFF",
-      null
-     ],
-     [
-      "0082aa",
-      "TERM\nON",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n1",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n2",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         2.0,
-         22.12,
-         94.0,
-         73.88
-        ],
-        {
-         "fill": [
-          60,
-          90,
-          130
-         ],
-         "outline": [
-          220,
-          220,
-          220
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "text",
-        [
-         3,
-         1
-        ],
-        "1",
-        {
-         "fill": [
-          255,
-          220,
-          0
-         ],
-         "font": 14
-        }
-       ]
-      ]
-     ],
-     [
-      "3c3c3c",
-      "LOAD 2\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b40000",
-      "DEL 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["3c3c3c", "WKSP\nOFF", null],
+     ["0082aa", "TERM\nON", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b48c00", "SAVE\n1", null],
+     ["b48c00", "SAVE\n2", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "", null, [["rectangle", [2.0, 22.12, 94.0, 73.88], {"fill": [60, 90, 130], "outline": [220, 220, 220], "width": 1}], ["text", [3, 1], "1", {"fill": [255, 220, 0], "font": 14}]]],
+     ["3c3c3c", "LOAD 2\nEMPTY", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b40000", "DEL 1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3568,213 +1752,43 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "3c3c3c",
-      "WKSP\nOFF",
-      null
-     ],
-     [
-      "0082aa",
-      "TERM\nON",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n2",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         2.0,
-         22.12,
-         94.0,
-         73.88
-        ],
-        {
-         "fill": [
-          60,
-          90,
-          130
-         ],
-         "outline": [
-          220,
-          220,
-          220
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "text",
-        [
-         3,
-         1
-        ],
-        "1",
-        {
-         "fill": [
-          255,
-          220,
-          0
-         ],
-         "font": 14
-        }
-       ]
-      ]
-     ],
-     [
-      "3c3c3c",
-      "LOAD 2\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b40000",
-      "DEL 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["3c3c3c", "WKSP\nOFF", null],
+     ["0082aa", "TERM\nON", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null],
+     ["b48c00", "SAVE\n2", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "", null, [["rectangle", [2.0, 22.12, 94.0, 73.88], {"fill": [60, 90, 130], "outline": [220, 220, 220], "width": 1}], ["text", [3, 1], "1", {"fill": [255, 220, 0], "font": 14}]]],
+     ["3c3c3c", "LOAD 2\nEMPTY", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b40000", "DEL 1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus CaptureLayout '{\"terminals\": true}'"
-    ],
+    "effects": ["gdbus CaptureLayout '{\"terminals\": true}'"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -3784,9 +1798,7 @@
         "windows": [
          {
           "all_workspaces": false,
-          "cwds": [
-           "/srv/demo"
-          ],
+          "cwds": ["/srv/demo"],
           "fullscreen": false,
           "h": 1080,
           "id": "101",
@@ -3896,206 +1908,38 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "3c3c3c",
-      "WKSP\nOFF",
-      null
-     ],
-     [
-      "0082aa",
-      "TERM\nON",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n2",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         2.0,
-         22.12,
-         94.0,
-         73.88
-        ],
-        {
-         "fill": [
-          60,
-          90,
-          130
-         ],
-         "outline": [
-          220,
-          220,
-          220
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "text",
-        [
-         3,
-         1
-        ],
-        "1",
-        {
-         "fill": [
-          255,
-          220,
-          0
-         ],
-         "font": 14
-        }
-       ]
-      ]
-     ],
-     [
-      "3c3c3c",
-      "LOAD 2\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b40000",
-      "DEL 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["3c3c3c", "WKSP\nOFF", null],
+     ["0082aa", "TERM\nON", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null],
+     ["b48c00", "SAVE\n2", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "", null, [["rectangle", [2.0, 22.12, 94.0, 73.88], {"fill": [60, 90, 130], "outline": [220, 220, 220], "width": 1}], ["text", [3, 1], "1", {"fill": [255, 220, 0], "font": 14}]]],
+     ["3c3c3c", "LOAD 2\nEMPTY", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b40000", "DEL 1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -4110,9 +1954,7 @@
         "windows": [
          {
           "all_workspaces": false,
-          "cwds": [
-           "/srv/demo"
-          ],
+          "cwds": ["/srv/demo"],
           "fullscreen": false,
           "h": 1080,
           "id": "101",
@@ -4222,166 +2064,38 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "0082aa",
-      "TERM\nON",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 2\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b40000",
-      "DEL 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00c83c", "OK!", null],
+     ["0082aa", "TERM\nON", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["3c3c3c", "LOAD 2\nEMPTY", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b40000", "DEL 1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -4396,9 +2110,7 @@
         "windows": [
          {
           "all_workspaces": false,
-          "cwds": [
-           "/srv/demo"
-          ],
+          "cwds": ["/srv/demo"],
           "fullscreen": false,
           "h": 1080,
           "id": "101",
@@ -4508,294 +2220,38 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "3c3c3c",
-      "WKSP\nOFF",
-      null
-     ],
-     [
-      "0082aa",
-      "TERM\nON",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n1",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n2",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         2.0,
-         33.21,
-         41.43,
-         55.39
-        ],
-        {
-         "fill": [
-          25,
-          25,
-          35
-         ],
-         "outline": [
-          150,
-          150,
-          150
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "rectangle",
-        [
-         41.43,
-         33.21,
-         94.0,
-         62.79
-        ],
-        {
-         "fill": [
-          25,
-          25,
-          35
-         ],
-         "outline": [
-          150,
-          150,
-          150
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "rectangle",
-        [
-         2.0,
-         33.21,
-         21.71,
-         55.39
-        ],
-        {
-         "fill": [
-          60,
-          90,
-          130
-         ],
-         "outline": [
-          220,
-          220,
-          220
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "rectangle",
-        [
-         21.71,
-         33.21,
-         41.43,
-         44.3
-        ],
-        {
-         "fill": [
-          60,
-          90,
-          130
-         ],
-         "outline": [
-          220,
-          220,
-          220
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "rectangle",
-        [
-         41.43,
-         33.21,
-         67.71,
-         62.79
-        ],
-        {
-         "fill": [
-          60,
-          90,
-          130
-         ],
-         "outline": [
-          220,
-          220,
-          220
-         ],
-         "width": 1
-        }
-       ],
-       [
-        "text",
-        [
-         3,
-         1
-        ],
-        "1",
-        {
-         "fill": [
-          255,
-          220,
-          0
-         ],
-         "font": 14
-        }
-       ]
-      ]
-     ],
-     [
-      "3c3c3c",
-      "LOAD 2\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b40000",
-      "DEL 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["3c3c3c", "WKSP\nOFF", null],
+     ["0082aa", "TERM\nON", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b48c00", "SAVE\n1", null],
+     ["b48c00", "SAVE\n2", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "", null, [["rectangle", [2.0, 33.21, 41.43, 55.39], {"fill": [25, 25, 35], "outline": [150, 150, 150], "width": 1}], ["rectangle", [41.43, 33.21, 94.0, 62.79], {"fill": [25, 25, 35], "outline": [150, 150, 150], "width": 1}], ["rectangle", [2.0, 33.21, 21.71, 55.39], {"fill": [60, 90, 130], "outline": [220, 220, 220], "width": 1}], ["rectangle", [21.71, 33.21, 41.43, 44.3], {"fill": [60, 90, 130], "outline": [220, 220, 220], "width": 1}], ["rectangle", [41.43, 33.21, 67.71, 62.79], {"fill": [60, 90, 130], "outline": [220, 220, 220], "width": 1}], ["text", [3, 1], "1", {"fill": [255, 220, 0], "font": 14}]]],
+     ["3c3c3c", "LOAD 2\nEMPTY", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b40000", "DEL 1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -4810,9 +2266,7 @@
         "windows": [
          {
           "all_workspaces": false,
-          "cwds": [
-           "/srv/demo"
-          ],
+          "cwds": ["/srv/demo"],
           "fullscreen": false,
           "h": 1080,
           "id": "101",
@@ -4922,166 +2376,38 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "3c3c3c",
-      "WKSP\nOFF",
-      null
-     ],
-     [
-      "0082aa",
-      "TERM\nON",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n1",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n2",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 2\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b40000",
-      "DEL 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["3c3c3c", "WKSP\nOFF", null],
+     ["0082aa", "TERM\nON", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b48c00", "SAVE\n1", null],
+     ["b48c00", "SAVE\n2", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null],
+     ["3c3c3c", "LOAD 2\nEMPTY", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b40000", "DEL 1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -5098,9 +2424,7 @@
         "windows": [
          {
           "all_workspaces": false,
-          "cwds": [
-           "/srv/demo"
-          ],
+          "cwds": ["/srv/demo"],
           "fullscreen": false,
           "h": 1080,
           "id": "101",
@@ -5210,166 +2534,38 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "3c3c3c",
-      "WKSP\nOFF",
-      null
-     ],
-     [
-      "0082aa",
-      "TERM\nON",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n1",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n2",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 2\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b40000",
-      "DEL 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["3c3c3c", "WKSP\nOFF", null],
+     ["0082aa", "TERM\nON", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b48c00", "SAVE\n1", null],
+     ["b48c00", "SAVE\n2", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null],
+     ["3c3c3c", "LOAD 2\nEMPTY", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b40000", "DEL 1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -5384,9 +2580,7 @@
         "windows": [
          {
           "all_workspaces": false,
-          "cwds": [
-           "/srv/demo"
-          ],
+          "cwds": ["/srv/demo"],
           "fullscreen": false,
           "h": 1080,
           "id": "101",
@@ -5496,166 +2690,38 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "3c3c3c",
-      "WKSP\nOFF",
-      null
-     ],
-     [
-      "0082aa",
-      "TERM\nON",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n2",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["3c3c3c", "WKSP\nOFF", null],
+     ["0082aa", "TERM\nON", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["b48c00", "SAVE\n2", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -5670,9 +2736,7 @@
         "windows": [
          {
           "all_workspaces": false,
-          "cwds": [
-           "/srv/demo"
-          ],
+          "cwds": ["/srv/demo"],
           "fullscreen": false,
           "h": 1080,
           "id": "101",
@@ -5782,166 +2846,38 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "3c3c3c",
-      "WKSP\nOFF",
-      null
-     ],
-     [
-      "0082aa",
-      "TERM\nON",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n1",
-      null
-     ],
-     [
-      "c80000",
-      "ERR",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "c80000",
-      "ERR",
-      null
-     ],
-     [
-      "c80000",
-      "ERR",
-      null
-     ],
-     [
-      "c80000",
-      "ERR",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b40000",
-      "DEL 1",
-      null
-     ],
-     [
-      "c80000",
-      "ERR",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["3c3c3c", "WKSP\nOFF", null],
+     ["0082aa", "TERM\nON", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b48c00", "SAVE\n1", null],
+     ["c80000", "ERR", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["c80000", "ERR", null],
+     ["c80000", "ERR", null],
+     ["c80000", "ERR", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b40000", "DEL 1", null],
+     ["c80000", "ERR", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -5956,9 +2892,7 @@
         "windows": [
          {
           "all_workspaces": false,
-          "cwds": [
-           "/srv/demo"
-          ],
+          "cwds": ["/srv/demo"],
           "fullscreen": false,
           "h": 1080,
           "id": "101",
@@ -6068,166 +3002,38 @@
     },
     "page": "layout_delete_confirm",
     "screen": [
-     [
-      "b40000",
-      "CANCEL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "DELETE",
-      null
-     ],
-     [
-      "14141e",
-      "SLOT\n1?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00b428",
-      "OK",
-      null
-     ]
+     ["b40000", "CANCEL", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "DELETE", null],
+     ["14141e", "SLOT\n1?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00b428", "OK", null]
     ]
    },
    {
@@ -6252,166 +3058,38 @@
     },
     "page": "layout",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "3c3c3c",
-      "WKSP\nOFF",
-      null
-     ],
-     [
-      "0082aa",
-      "TERM\nON",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n1",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n2",
-      null
-     ],
-     [
-      "b48c00",
-      "SAVE\n3",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 1\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 2\nEMPTY",
-      null
-     ],
-     [
-      "3c3c3c",
-      "LOAD 3\nEMPTY",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["3c3c3c", "WKSP\nOFF", null],
+     ["0082aa", "TERM\nON", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["b48c00", "SAVE\n1", null],
+     ["b48c00", "SAVE\n2", null],
+     ["b48c00", "SAVE\n3", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["3c3c3c", "LOAD 1\nEMPTY", null],
+     ["3c3c3c", "LOAD 2\nEMPTY", null],
+     ["3c3c3c", "LOAD 3\nEMPTY", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null]
     ]
    }
   ]
