@@ -83,6 +83,23 @@ class GaugeTest(unittest.TestCase):
         self.assertEqual([10.0, 86.0, 90.0, 94.0], rects[0][1])
         self.assertEqual([10.0, 86.0, 50.0, 94.0], rects[1][1])
 
+    def test_the_press_mark_is_a_corner_drawn_last(self):
+        for style in gauge.STYLES:
+            self.assertFalse(
+                [op for op in _ops(style, 100, 100) if op[0] == "polygon"]
+            )
+            draw = S.FakeDraw()
+            gauge.draw_gauge(
+                draw, 100, 100, style, 0.5, (1, 2, 3), "1%", "CPU", True
+            )
+            shadow, mark = draw.ops[-2:]
+            self.assertEqual("polygon", shadow[0])
+            self.assertEqual(
+                ["polygon", [[78.0, 0], [100, 0], [100, 22.0]],
+                 {"fill": list(colors.GAUGE_PRESS)}],
+                [mark[0], [list(p) for p in mark[1]], mark[2]],
+            )
+
     def test_shapes_scale_with_the_key(self):
         for style in gauge.STYLES:
             small = [
@@ -573,6 +590,28 @@ class FdPressTest(unittest.TestCase):
         self.assertEqual([], self.popens)
         self.assertEqual({}, self.kernel.busy)
 
+    def marks(self, key):
+        """The polygons of a key's face: gauge.press_mark's triangle."""
+        face = self.h.deck.rendering()[key]
+        return [op for op in face[3] if op[0] == "polygon"]
+
+    def test_the_red_gauge_carries_the_press_mark(self):
+        key, _ = self.fd_key()
+        self.assertEqual(2, len(self.marks(key)))
+        st = self.kernel.state("resources")
+        net = 1 + [m["kind"] for m in st.metrics].index("net")
+        self.assertEqual([], self.marks(net))
+
+    def test_under_the_alert_it_takes_no_press(self):
+        """6 % of the soft limit: the limit has room, no terminal."""
+        key, m = self.fd_key()
+        for level in ("ok", "warn", "na"):
+            m["level"] = level
+            self.h.press(key)
+            self.h.run_threads()
+            self.assertEqual([], self.popens, level)
+            self.assertEqual({}, self.kernel.busy, level)
+
     def test_another_gauge_takes_no_press(self):
         st = self.kernel.state("resources")
         key = 1 + [m["kind"] for m in st.metrics].index("net")
@@ -960,6 +999,44 @@ class OldModuleTest(unittest.TestCase):
             h.loop(3)
             self.assertNotIn("Traceback", h.journal.getvalue())
             self.assertNotIn("failed", h.journal.getvalue())
+
+
+class PressActionTest(unittest.TestCase):
+    """press_action decides both the press and the press mark."""
+
+    def setUp(self):
+        details = mock.patch.object(R._RT, "details", object())
+        details.start()
+        self.addCleanup(details.stop)
+        self.module = types.SimpleNamespace(
+            Details=object, DETAIL_KINDS=("cpu", "swap"),
+            power_profile_metric=lambda: None,
+            set_power_profile=lambda name: None,
+        )
+
+    def test_each_kind(self):
+        cases = (
+            ({"kind": "fd", "available": True, "level": "crit"}, "fd"),
+            ({"kind": "fd", "available": True, "level": "warn"}, None),
+            ({"kind": "fd", "available": True, "level": "ok"}, None),
+            ({"kind": "fd", "available": False, "level": "crit"}, None),
+            ({"kind": "power", "available": True}, "power"),
+            ({"kind": "cpu", "available": True}, "detail"),
+            ({"kind": "swap", "available": True}, "detail"),
+            ({"kind": "net", "available": True}, None),
+            ({"kind": "internet", "available": True}, None),
+        )
+        for m, action in cases:
+            self.assertEqual(action, R.press_action(self.module, m), m)
+
+    def test_an_old_module_offers_no_press(self):
+        bare = types.SimpleNamespace()
+        for kind in ("power", "cpu", "swap"):
+            m = {"kind": kind, "available": True}
+            self.assertIsNone(R.press_action(bare, m), kind)
+        with mock.patch.object(R._RT, "details", None):
+            m = {"kind": "cpu", "available": True}
+            self.assertIsNone(R.press_action(self.module, m))
 
 
 class DetailHelpersTest(unittest.TestCase):
