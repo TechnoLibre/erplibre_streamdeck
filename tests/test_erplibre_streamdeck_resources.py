@@ -360,6 +360,24 @@ class SlowThreadTest(unittest.TestCase):
         self.assertEqual(["gpu"], [m["id"] for m in kept])
         self.assertEqual(("N/A", "na"), (kept[0]["text"], kept[0]["level"]))
 
+    def test_a_source_that_raises_keeps_the_thread_and_logs_once(self):
+        gpu = self.module.metric("gpu", "gpu", "GPU", 40)
+        boom = RuntimeError("bad answer")
+        self.nvidia([[gpu], boom, boom, [gpu]])
+        want, last = {"nvidia"}, {}
+        with mock.patch.object(R, "_log") as log:
+            for now in (0.0, 10.0, 20.0):
+                R.slow_pass(self.ctx, self.module, want, last, now,
+                            self.stop)
+            self.assertEqual({"nvidia"}, want)
+            kept = self.ctx.ns.slow["nvidia"]
+            self.assertEqual("na", kept[0]["level"])
+            self.assertEqual(1, log.call_count)
+            self.assertIn("bad answer", log.call_args.args[0])
+            R.slow_pass(self.ctx, self.module, want, last, 30.0, self.stop)
+        self.assertEqual("ok", self.ctx.ns.slow["nvidia"][0]["level"])
+        self.assertNotIn("nvidia", R._SLOW_ERRORS)
+
     def test_a_tool_gone_leaves_want_and_its_metrics(self):
         self.ctx.ns.slow["internet"] = [{"id": "internet"}]
         self.module.INTERNET["state"] = None

@@ -235,21 +235,16 @@ def paging(count, slots, offset):
 # ------------------------------------------------------------ slow thread
 
 
-def slow_pass(ctx, module, want, last, now, stop):
-    """One pass of the slow thread, without the lock: read each source
-    of `want` ("nvidia", "internet", "power") whose period has elapsed
-    since `last[source]`, then keep the answers in state().slow under
-    the lock, unless `stop` is set. A source whose tool has gone (None)
-    leaves `want` and its metrics; nvidia-smi failing ([]) keeps its
-    metrics as N/A."""
-    found = {}
-    periods = {
-        "nvidia": NVIDIA_SEC, "internet": INTERNET_SEC, "power": POWER_SEC,
-    }
-    for source in sorted(want):
-        if now - last.get(source, float("-inf")) < periods[source]:
-            continue
-        last[source] = now
+# The last error each slow source raised: written once while it repeats.
+_SLOW_ERRORS = {}
+
+
+def _slow_read(module, source):
+    """The answer of one slow source: a list of metrics, [] when the
+    read fails, None when its tool has gone. A read that raises counts
+    as failed ([]), so the thread lives on; its error is written once
+    while it repeats."""
+    try:
         if source == "nvidia":
             answer = module.nvidia_metrics()
         else:
@@ -259,6 +254,32 @@ def slow_pass(ctx, module, want, last, now, stop):
             )
             one = read()
             answer = None if one is None else [one]
+    except Exception as e:
+        error = f"{type(e).__name__}: {e}"
+        if _SLOW_ERRORS.get(source) != error:
+            _SLOW_ERRORS[source] = error
+            _log(f"slow source {source} failed: {error}")
+        return []
+    _SLOW_ERRORS.pop(source, None)
+    return answer
+
+
+def slow_pass(ctx, module, want, last, now, stop):
+    """One pass of the slow thread, without the lock: read each source
+    of `want` ("nvidia", "internet", "power") whose period has elapsed
+    since `last[source]`, then keep the answers in state().slow under
+    the lock, unless `stop` is set. A source whose tool has gone (None)
+    leaves `want` and its metrics; a failing read ([], or one that
+    raises) keeps its metrics as N/A."""
+    found = {}
+    periods = {
+        "nvidia": NVIDIA_SEC, "internet": INTERNET_SEC, "power": POWER_SEC,
+    }
+    for source in sorted(want):
+        if now - last.get(source, float("-inf")) < periods[source]:
+            continue
+        last[source] = now
+        answer = _slow_read(module, source)
         if answer is None:
             want.discard(source)
         found[source] = answer
