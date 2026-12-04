@@ -30,7 +30,33 @@ A press on the FD gauge (kind "fd": the current user's process
 nearest its open-files limit, with its "pid") opens TODO on that
 process's limit, `script/todo/source_todo.sh fd-limit <pid>` in a
 terminal of doctor_client, from the checkout, as a job; prlimit's sudo
-is asked in that terminal. The other gauges take no press.
+is asked in that terminal.
+
+A press on a gauge whose kind is in the module's DETAIL_KINDS opens
+page "resources_detail" on that kind: BACK, with the kind's title
+under it, the rows of module.Details.read() between, drawn as the
+gauges are (every temperature, every swap and zram, the processes by
+CPU or memory, the processes using the GPU, every disk), MORE when
+they outnumber the keys, and on the last key SORT when Details.sorts()
+offers orders: it switches to the next one and reads it as a job, the
+rows of the previous order showing meanwhile. A row takes no press. One
+Details per module load keeps the CPU times between reads; a poll
+reads it every DETAIL_SEC while the page shows, /proc and /sys only.
+A kind for which Details.needs_command() is true (nvidia-smi) is read
+as a job instead, at the open then every DETAIL_JOB_SEC by the page's
+tick, since a command must not run in the loop thread.
+
+The power profile is a source of the slow thread when the module has
+power_profile_metric and the host powerprofilesctl. A press on its
+gauge opens page "resources_power": BACK, then one key per profile,
+the active one highlighted. A press on another runs
+module.set_power_profile() as a job, reads the profile again in that
+job, and returns to the Resources page with OK, or stays with ERR and
+the reason. The other gauges take no press.
+
+Every name above beyond REQUIRED is read with getattr: an ERPLibre
+checkout that lacks one shows no detail page or no power key, and its
+gauges take no press.
 
 The home button shows the CPU share as a gauge in the same chosen
 style, read by a second poll while the home screen shows that button;
@@ -47,10 +73,12 @@ from erplibre_streamdeck import doctor_client, hot_reload, paths
 from erplibre_streamdeck.plugin import (
     PLUGIN_API, HomeButton, KeyFace, Page, Plugin, Poll, RepeatLog,
 )
-from erplibre_streamdeck.ui import colors, gauge, render
+from erplibre_streamdeck.ui import colors, gauge, pager, render
 
 PAGE = "resources"
 GAUGE_PAGE = "resources_gauge"
+DETAIL_PAGE = "resources_detail"
+POWER_PAGE = "resources_power"
 SETTING = "resources_gauge"
 POLL_SEC = 2.0
 HOME_POLL_SEC = 2.0
@@ -59,6 +87,20 @@ HOME_POLL_SEC = 2.0
 SLOW_TICK_SEC = 2.0
 NVIDIA_SEC = 4.0
 INTERNET_SEC = 30.0
+POWER_SEC = 10.0
+# The detail page's poll, and the jobs of a detail that runs a command.
+DETAIL_SEC = 2.0
+DETAIL_JOB_SEC = 4.0
+# The title under BACK on the detail page of each kind.
+DETAIL_TITLES = {
+    "cpu": "CPU", "ram": "RAM", "cpu_temp": "TEMP", "gpu_temp": "TEMP",
+    "swap": "SWAP", "gpu": "GPU", "gpu_mem": "GPU", "disk": "DISK",
+}
+# The SORT key's word for each order of Details.sorts().
+SORT_LABELS = {"cpu": "CPU", "mem": "MEM"}
+# The profiles when the module names none, and their short labels.
+POWER_PROFILES = ("power-saver", "balanced", "performance")
+POWER_SHORT = {"power-saver": "ECO", "balanced": "BAL", "performance": "PERF"}
 # Where system_resources lives in the ERPLibre checkout, and the names
 # this plugin calls in it.
 MODULE_REL = ("script", "todo", "system_resources.py")
@@ -107,13 +149,20 @@ class _Runtime:
         """The state before setup(); each poll's journal starts afresh."""
         self.module = None
         self.sampler = None
+        self.details = None
+        # (kind, sort) the detail poll reads; set under the lock by the
+        # detail page, read by the poll without it (one assignment).
+        self.detail_want = None
         self.error = "not set up"
         self.cpu_prev = None
         self.page_log = RepeatLog(_log, "Resources")
         self.home_log = RepeatLog(_log, "Resources CPU")
+        self.detail_log = RepeatLog(_log, "Resources detail")
 
 
 _RT = _Runtime()
+# Held by each Details.read() (read_detail).
+_DETAILS_LOCK = threading.Lock()
 
 
 def load_module(root):
@@ -188,13 +237,15 @@ def paging(count, slots, offset):
 
 def slow_pass(ctx, module, want, last, now, stop):
     """One pass of the slow thread, without the lock: read each source
-    of `want` ("nvidia", "internet") whose period has elapsed since
-    `last[source]`, then keep the answers in state().slow under the
-    lock, unless `stop` is set. A source whose tool has gone (None)
+    of `want` ("nvidia", "internet", "power") whose period has elapsed
+    since `last[source]`, then keep the answers in state().slow under
+    the lock, unless `stop` is set. A source whose tool has gone (None)
     leaves `want` and its metrics; nvidia-smi failing ([]) keeps its
     metrics as N/A."""
     found = {}
-    periods = {"nvidia": NVIDIA_SEC, "internet": INTERNET_SEC}
+    periods = {
+        "nvidia": NVIDIA_SEC, "internet": INTERNET_SEC, "power": POWER_SEC,
+    }
     for source in sorted(want):
         if now - last.get(source, float("-inf")) < periods[source]:
             continue
@@ -202,7 +253,11 @@ def slow_pass(ctx, module, want, last, now, stop):
         if source == "nvidia":
             answer = module.nvidia_metrics()
         else:
-            one = module.internet_metric()
+            read = (
+                module.internet_metric if source == "internet"
+                else module.power_profile_metric
+            )
+            one = read()
             answer = None if one is None else [one]
         if answer is None:
             want.discard(source)
@@ -327,9 +382,13 @@ def _label(ctx, m):
 
 
 def metric_face(ctx, m, style):
-    """The KeyFace of one metric: its gauge in `style` on an empty key."""
+    """The KeyFace of one metric: its gauge in `style` on an empty key.
+    The power profile's text is a word (ECO, BAL, PERF): it is
+    translated, the other texts are numbers."""
     available = m.get("available")
     value = m.get("text") if available else ctx.t("N/A")
+    if available and m.get("kind") == "power" and value:
+        value = ctx.t(value)
     level = m.get("level") if available else "na"
     return KeyFace(
         colors.EMPTY,
@@ -383,8 +442,13 @@ def _handle(ctx, key):
         return
     if key in keys and first + keys.index(key) < len(metrics):
         m = metrics[first + keys.index(key)]
-        if m.get("kind") == "fd":
+        kind = m.get("kind")
+        if kind == "fd":
             _open_fd_limit(ctx, m)
+        elif kind == "power":
+            _open_power(ctx)
+        elif _RT.details is not None and kind in detail_kinds(_RT.module):
+            _open_detail(ctx, kind)
 
 
 def fd_limit_argv(root, pid):
@@ -426,6 +490,363 @@ def _open_fd_limit(ctx, m):
     ctx.run_blocking(
         lambda: doctor_client.open_terminal(candidates, root), _fd_opened
     )
+
+
+# ------------------------------------------------------------ detail page
+
+
+def detail_kinds(module):
+    """The metric kinds whose gauge opens the detail page: the module's
+    DETAIL_KINDS when it has Details too, () otherwise."""
+    if module is None or getattr(module, "Details", None) is None:
+        return ()
+    kinds = getattr(module, "DETAIL_KINDS", None)
+    return tuple(kinds) if isinstance(kinds, (tuple, list)) else ()
+
+
+def make_details(module, root):
+    """A Details of `module` for the checkout `root`, or None when the
+    module has none or making it raises."""
+    cls = getattr(module, "Details", None)
+    if cls is None:
+        return None
+    try:
+        return cls(repo_root=str(root))
+    except Exception as exc:
+        _log(f"Details failed: {exc!r}")
+        return None
+
+
+def _details_ask(name, kind, default):
+    """Details.<name>(kind) of the loaded Details, or `default` when
+    there is none or it raises."""
+    details = _RT.details
+    if details is None:
+        return default
+    try:
+        return getattr(details, name)(kind)
+    except Exception as exc:
+        _log(f"Details.{name}({kind!r}) failed: {exc!r}")
+        return default
+
+
+def detail_sorts(kind):
+    """The orders Details offers for `kind`, as a tuple of names."""
+    sorts = _details_ask("sorts", kind, ())
+    return tuple(sorts) if isinstance(sorts, (tuple, list)) else ()
+
+
+def default_sort(kind, sorts):
+    """The order a detail page opens on: memory for "ram" when offered,
+    the first order otherwise, None without any."""
+    if not sorts:
+        return None
+    return "mem" if kind == "ram" and "mem" in sorts else sorts[0]
+
+
+def read_detail(module, details, kind, sort, commands):
+    """(kind, sort, decorated rows) of one Details.read(). The poll
+    (loop thread) and a job (its own thread) may both read: _DETAILS_LOCK
+    keeps the reads of the CPU times one at a time. They seldom wait on
+    it, since the kernel skips the polls of a plugin whose job runs."""
+    with _DETAILS_LOCK:
+        rows = details.read(kind, sort=sort, commands=commands)
+    return kind, sort, [decorate(module, m) for m in rows or []]
+
+
+def _open_detail(ctx, kind):
+    """Show the detail page of `kind` from its first row, in its
+    default order. A kind that needs a command is read at once as a
+    job; the others by the detail poll, due at the next loop pass, as
+    a poll inactive a while is."""
+    st = ctx.state()
+    sorts = detail_sorts(kind)
+    st.detail_kind = kind
+    st.detail_sort = default_sort(kind, sorts)
+    st.detail_offset = 0
+    st.detail_rows = None
+    st.detail_command = bool(_details_ask("needs_command", kind, False))
+    st.detail_job_at = float("-inf")
+    _RT.detail_want = (kind, st.detail_sort)
+    ctx.goto(DETAIL_PAGE)
+    if st.detail_command:
+        _start_detail_job(ctx, time.monotonic())
+
+
+def _start_detail_job(ctx, now):
+    """Read the detail shown as a job, with its commands when the kind
+    needs one."""
+    st = ctx.state()
+    module, details = _RT.module, _RT.details
+    if module is None or details is None:
+        return
+    kind, sort, commands = st.detail_kind, st.detail_sort, st.detail_command
+    st.detail_job_at = now
+    ctx.run_blocking(
+        lambda: read_detail(module, details, kind, sort, commands),
+        _detail_then,
+    )
+
+
+def _detail_then(ctx, data, error):
+    """then() of a detail job: its rows, unless the page has moved on."""
+    if error is not None:
+        ctx.log(f"detail read failed: {error!r}")
+        return
+    if _store_detail(ctx, data):
+        ctx.render()
+
+
+def _detail_tick(ctx, now):
+    """The detail page's tick: a new job every DETAIL_JOB_SEC for a
+    kind that needs a command (the kernel skips it while one runs)."""
+    st = ctx.state()
+    if st.detail_command and now - st.detail_job_at >= DETAIL_JOB_SEC:
+        _start_detail_job(ctx, now)
+
+
+def _read_detail_poll():
+    """The detail poll's read: (kind, sort, rows) of the kind shown,
+    without commands, or None (written once, see RepeatLog)."""
+    with _RT.detail_log.watch() as log:
+        module, details, want = _RT.module, _RT.details, _RT.detail_want
+        if module is None or details is None or want is None:
+            return None
+        kind, sort = want
+        try:
+            return read_detail(module, details, kind, sort, False)
+        except Exception as exc:
+            log(f"detail read failed: {exc!r}")
+            return None
+
+
+def _store_detail(ctx, data):
+    """Keep rows read for the kind and order shown; a read made for
+    another kind or order (a SORT press, BACK, another gauge) is
+    dropped."""
+    if data is None:
+        return False
+    kind, sort, rows = data
+    st = ctx.state()
+    if (kind, sort) != (st.detail_kind, st.detail_sort):
+        return False
+    changed = rows != st.detail_rows
+    st.detail_rows = rows
+    return changed and ctx.page == DETAIL_PAGE
+
+
+def _detail_shown(ctx):
+    """The detail page shows a kind read without a command."""
+    st = ctx.state()
+    return (
+        ctx.page == DETAIL_PAGE
+        and bool(ctx.keys)
+        and _RT.details is not None
+        and not getattr(st, "detail_command", False)
+    )
+
+
+def _detail_keys(geo):
+    """BACK on key 0, the rows on the others; the last one is SORT when
+    the kind has orders. None under four keys."""
+    if geo.total_keys < 4:
+        return None
+    return {"back": 0, "rest": list(range(1, geo.total_keys))}
+
+
+def _detail_layout(ctx):
+    """(row keys, SORT key or None, orders) of the detail shown."""
+    rest = ctx.keys["rest"]
+    sorts = detail_sorts(ctx.state().detail_kind)
+    if sorts:
+        return rest[:-1], rest[-1], sorts
+    return rest, None, sorts
+
+
+def _render_detail(ctx):
+    k = ctx.keys
+    if not k:
+        render.too_small(ctx)
+        return
+    st = ctx.state()
+    slots, sort_key, _ = _detail_layout(ctx)
+    title = DETAIL_TITLES.get(st.detail_kind, str(st.detail_kind).upper())
+    faces = {
+        k["back"]: KeyFace(colors.BACK, f"{ctx.t('BACK')}\n{ctx.t(title)}")
+    }
+    if sort_key is not None:
+        word = SORT_LABELS.get(st.detail_sort, str(st.detail_sort).upper())
+        faces[sort_key] = KeyFace(
+            colors.GEAR, f"{ctx.t('SORT')}\n{ctx.t(word)}"
+        )
+    rows = st.detail_rows or []
+    if not rows:
+        faces[slots[0]] = KeyFace(colors.GAUGE_NA, ctx.t("N/A"))
+    else:
+        keys, more, first, index, pages = pager.paging(
+            len(rows), slots, st.detail_offset
+        )
+        st.detail_offset = first
+        if more is not None:
+            faces[more] = KeyFace(
+                colors.MORE, f"{ctx.t('MORE')}\n{index + 1}/{pages}"
+            )
+        for key, m in zip(keys, rows[first:]):
+            faces[key] = metric_face(ctx, m, st.style)
+    for key in range(ctx.geo.total_keys):
+        ctx.set_key(key, faces.get(key, KeyFace(colors.EMPTY, "")))
+
+
+def _handle_detail(ctx, key):
+    k = ctx.keys
+    if not k:
+        ctx.home()
+        return
+    st = ctx.state()
+    if key == k["back"]:
+        _RT.detail_want = None
+        ctx.goto(PAGE)
+        return
+    slots, sort_key, sorts = _detail_layout(ctx)
+    if sort_key is not None and key == sort_key:
+        index = sorts.index(st.detail_sort) if st.detail_sort in sorts else -1
+        st.detail_sort = sorts[(index + 1) % len(sorts)]
+        st.detail_offset = 0
+        _RT.detail_want = (st.detail_kind, st.detail_sort)
+        ctx.render()
+        _start_detail_job(ctx, time.monotonic())
+        return
+    rows = st.detail_rows or []
+    _, more, _, _, _ = pager.paging(len(rows), slots, st.detail_offset)
+    if more is not None and key == more:
+        st.detail_offset = pager.next_offset(
+            len(rows), slots, st.detail_offset
+        )
+        ctx.render()
+
+
+# ------------------------------------------------------------- power page
+
+
+def _power_metric(ctx):
+    """The power metric the slow thread keeps, or None."""
+    found = ctx.state().slow.get("power") or []
+    return found[0] if found else None
+
+
+def power_profiles(module, m):
+    """The profiles the power page offers: those of the metric `m`, in
+    powerprofilesctl's order, else the module's POWER_PROFILES, else
+    POWER_PROFILES."""
+    names = (m or {}).get("profiles")
+    if not names:
+        names = getattr(module, "POWER_PROFILES", None) or POWER_PROFILES
+    return [str(name) for name in names]
+
+
+def power_label(module, name):
+    """The short English label of profile `name` (module's POWER_SHORT
+    first), untranslated."""
+    short = getattr(module, "POWER_SHORT", None)
+    if not isinstance(short, dict):
+        short = POWER_SHORT
+    return short.get(name) or POWER_SHORT.get(name) or name.upper()[:6]
+
+
+def _can_set_power(module):
+    return module is not None and all(
+        callable(getattr(module, name, None))
+        for name in ("power_profile_metric", "set_power_profile")
+    )
+
+
+def _open_power(ctx):
+    """Show the power page, when the module can change the profile."""
+    if _can_set_power(_RT.module):
+        ctx.goto(POWER_PAGE)
+
+
+def _power_keys(geo):
+    """BACK on key 0, a profile on each other key; None under two."""
+    if geo.total_keys < 2:
+        return None
+    return {"back": 0, "slots": list(range(1, geo.total_keys))}
+
+
+def _render_power(ctx):
+    k = ctx.keys
+    if not k:
+        render.too_small(ctx)
+        return
+    m = _power_metric(ctx)
+    active = (m or {}).get("state")
+    faces = {
+        k["back"]: KeyFace(colors.BACK, f"{ctx.t('BACK')}\n{ctx.t('POWER')}")
+    }
+    for key, name in zip(k["slots"], power_profiles(_RT.module, m)):
+        faces[key] = KeyFace(
+            colors.GAUGE_CHOSEN if name == active else colors.EMPTY,
+            ctx.t(power_label(_RT.module, name)),
+        )
+    for key in range(ctx.geo.total_keys):
+        ctx.set_key(key, faces.get(key, KeyFace(colors.EMPTY, "")))
+
+
+def _handle_power(ctx, key):
+    k = ctx.keys
+    if not k:
+        ctx.home()
+        return
+    if key == k["back"]:
+        ctx.goto(PAGE)
+        return
+    m = _power_metric(ctx)
+    names = power_profiles(_RT.module, m)
+    if key not in k["slots"] or k["slots"].index(key) >= len(names):
+        return
+    name = names[k["slots"].index(key)]
+    if name == (m or {}).get("state"):
+        ctx.goto(PAGE)
+        return
+    module = _RT.module
+    if not _can_set_power(module):
+        return
+    ctx.run_blocking(lambda: _set_power_job(module, name), _set_power_then)
+
+
+def _set_power_job(module, name):
+    """work() of a profile press: set_power_profile, then the profile
+    read again whatever the result: (reason or None, metric or None).
+    Runs outside the lock."""
+    reason = module.set_power_profile(name)
+    return reason, module.power_profile_metric()
+
+
+def _set_power_then(ctx, result, error):
+    """then() of a profile press: the metric read goes to state().slow
+    and the page's metrics; OK and the Resources page on success, ERR
+    with the reason on the power page otherwise."""
+    if error is not None:
+        ctx.flash(False, f"power profile failed: {error!r}")
+        ctx.render()
+        return
+    reason, m = result
+    st = ctx.state()
+    if m is None:
+        st.slow.pop("power", None)
+    else:
+        st.slow["power"] = [decorate(_RT.module, m)]
+    if st.fast is not None:
+        st.metrics = merge(_RT.module, st.fast, st.slow)
+    if reason is not None:
+        ctx.flash(False, f"power profile: {reason}")
+        ctx.render()
+        return
+    ctx.flash(True)
+    if ctx.page == POWER_PAGE:
+        ctx.goto(PAGE)
+    else:
+        ctx.render()
 
 
 def _render_gauge(ctx):
@@ -505,6 +926,12 @@ def _setup(ctx):
     st.cpu = None
     st.slow = {}
     st.stop = threading.Event()
+    st.detail_kind = None
+    st.detail_sort = None
+    st.detail_offset = 0
+    st.detail_rows = None
+    st.detail_command = False
+    st.detail_job_at = float("-inf")
     data = ctx.settings.load()
     st.style = gauge.style_or_default(
         data.get(SETTING) if isinstance(data, dict) else None
@@ -524,6 +951,7 @@ def _setup(ctx):
         ctx.log(_RT.error)
         return
     _RT.module, _RT.sampler, _RT.error = module, sampler, None
+    _RT.details = make_details(module, paths.REPO_ROOT)
     want = set()
     try:
         if module.has_nvidia():
@@ -532,6 +960,10 @@ def _setup(ctx):
         ctx.log(f"NVIDIA check failed: {exc!r}")
     if shutil.which("nmcli"):
         want.add("internet")
+    if callable(getattr(module, "power_profile_metric", None)) and (
+        shutil.which("powerprofilesctl")
+    ):
+        want.add("power")
     if want:
         threading.Thread(
             target=slow_loop, args=(ctx, module, want, st.stop), daemon=True
@@ -551,11 +983,17 @@ PLUGIN = Plugin(
     pages=[
         Page(PAGE, _keys, _render, _handle),
         Page(GAUGE_PAGE, _gauge_keys, _render_gauge, _handle_gauge),
+        Page(
+            DETAIL_PAGE, _detail_keys, _render_detail, _handle_detail,
+            tick=_detail_tick, period=DETAIL_JOB_SEC,
+        ),
+        Page(POWER_PAGE, _power_keys, _render_power, _handle_power),
     ],
     home_button=HomeButton(100, face=_home_face, press=_home_press),
     polls=[
         Poll(POLL_SEC, _page_shown, _read_page, _store_page),
         Poll(HOME_POLL_SEC, _home_shown, _read_home, _store_home),
+        Poll(DETAIL_SEC, _detail_shown, _read_detail_poll, _store_detail),
     ],
     setup=_setup,
     shutdown=_shutdown,

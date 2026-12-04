@@ -1157,6 +1157,22 @@ class Scenarios:
         self.run_all("resources__page", RESOURCES, resources_world,
                      script, pages=("resources", "resources_gauge"))
 
+    def test_resources_detail(self):
+        def script(h):
+            last = h.deck.key_count() - 1
+            h.goto("resources")
+            h.loop(1)
+            tap(h, 1)  # CPU: its processes
+            h.loop(1)  # the detail poll: no CPU share yet
+            h.wait(2.1)
+            h.loop(1)  # the second read: by CPU share
+            tap(h, last - 1)  # MORE, or a row, which takes no press
+            tap_job(h, last)  # SORT: by memory, read as a job
+            tap(h, 0)  # BACK to the gauges
+
+        self.run_all("resources__detail", RESOURCES, resources_world,
+                     script, pages=("resources", "resources_detail"))
+
     def test_resources_page_fr(self):
         def script(h):
             h.goto("resources")
