@@ -8,6 +8,23 @@ version that matters to ERPLibre and the GNOME extension is the one of
 ## [Unreleased]
 
 ### Added
+- The detail pages of the Resources gauges, page `resources_detail`
+  of plugin `resources`: a press on a gauge whose kind is in
+  `system_resources.DETAIL_KINDS` lists the rows of its `Details`:
+  every temperature, every swap and zram, every disk, the processes
+  using the GPU with their memory, and the busiest processes by CPU
+  share or memory, which SORT switches. BACK carries the subject, MORE
+  pages, a row takes no press. A poll reads them every 2 s, /proc and
+  /sys only; a kind that needs a command (nvidia-smi) is read as a job,
+  every 4 s while it shows. One `Details` per module load keeps the
+  CPU times between reads.
+- The power profile key of the Resources page: a slow source reading
+  `power_profile_metric` every 10 s where powerprofilesctl exists; a
+  press opens page `resources_power`, one key per profile (ECO, BAL,
+  PERF), whose press runs `set_power_profile` as a job, flashes OK and
+  returns to the gauges, or ERR with the reason. An ERPLibre checkout
+  without these names shows neither page and its gauges take no
+  press, as before.
 - The sound device pickers, pages `sound_sink` and `sound_source` of
   plugin `sound`: SINK and SRC on the Sound page open the list of the
   output or input devices of `wpctl status`, instead of switching

@@ -360,6 +360,24 @@ class SlowThreadTest(unittest.TestCase):
         self.assertEqual(["gpu"], [m["id"] for m in kept])
         self.assertEqual(("N/A", "na"), (kept[0]["text"], kept[0]["level"]))
 
+    def test_a_source_that_raises_keeps_the_thread_and_logs_once(self):
+        gpu = self.module.metric("gpu", "gpu", "GPU", 40)
+        boom = RuntimeError("bad answer")
+        self.nvidia([[gpu], boom, boom, [gpu]])
+        want, last = {"nvidia"}, {}
+        with mock.patch.object(R, "_log") as log:
+            for now in (0.0, 10.0, 20.0):
+                R.slow_pass(self.ctx, self.module, want, last, now,
+                            self.stop)
+            self.assertEqual({"nvidia"}, want)
+            kept = self.ctx.ns.slow["nvidia"]
+            self.assertEqual("na", kept[0]["level"])
+            self.assertEqual(1, log.call_count)
+            self.assertIn("bad answer", log.call_args.args[0])
+            R.slow_pass(self.ctx, self.module, want, last, 30.0, self.stop)
+        self.assertEqual("ok", self.ctx.ns.slow["nvidia"][0]["level"])
+        self.assertNotIn("nvidia", R._SLOW_ERRORS)
+
     def test_a_tool_gone_leaves_want_and_its_metrics(self):
         self.ctx.ns.slow["internet"] = [{"id": "internet"}]
         self.module.INTERNET["state"] = None
@@ -555,9 +573,12 @@ class FdPressTest(unittest.TestCase):
         self.assertEqual({}, self.kernel.busy)
 
     def test_another_gauge_takes_no_press(self):
-        self.h.press(1)  # CPU
+        st = self.kernel.state("resources")
+        key = 1 + [m["kind"] for m in st.metrics].index("net")
+        self.h.press(key)
         self.h.run_threads()
         self.assertEqual([], self.popens)
+        self.assertEqual("resources", self.kernel.page_id)
 
     def test_without_the_launcher_it_flashes_err(self):
         self.launcher.unlink()
@@ -579,13 +600,393 @@ class FdPressTest(unittest.TestCase):
             self.assertIsNone(R.fd_limit_argv(root, pid), (root, pid))
 
 
+def _texts(h, key):
+    """The texts a key shows: its plain text, or those its gauge draws."""
+    face = h.deck.rendering()[key]
+    if face is None:
+        return []
+    texts = [face[1]] if face[1] else []
+    if len(face) > 3:
+        texts += [op[2] for op in face[3] if op[0] == "text"]
+    return texts
+
+
+def _take_slow_loop():
+    """The slow thread queued by setup(), out of the queue: the tests
+    call slow_pass themselves, and run_threads() would loop in it."""
+    job = [j for j in S.FakeThread.queue if j.target is R.slow_loop][0]
+    S.FakeThread.queue.remove(job)
+    return job
+
+
+class _ResourcesHarness(unittest.TestCase):
+    """The plugin in a Harness of COLS x ROWS on the test double, the
+    Resources page shown and sampled once."""
+
+    COLS, ROWS = 8, 4
+    WHICH = ()
+    LANG = "en"
+
+    def setUp(self):
+        self.addCleanup(setattr, i18n, "LANG", i18n.LANG)
+        self.h = S.Harness(
+            S.PackageTarget(), self.COLS, self.ROWS, lang=self.LANG
+        )
+        self.h.__enter__()
+        self.addCleanup(self.h.__exit__, None, None, None)
+        S.install_fake_resources()
+        self.h.which.update(self.WHICH)
+        self.kernel = self.h.boot().target.kernel
+        self.st = self.kernel.state("resources")
+        self.module = R._RT.module
+        self.h.goto("resources")
+        self.h.loop(1)
+
+    def gauge_key(self, kind):
+        """The Resources key whose gauge shows the first metric of
+        `kind` (every metric fits on 8x4)."""
+        kinds = [m["kind"] for m in self.st.metrics]
+        return 1 + kinds.index(kind)
+
+    def texts(self, key):
+        return _texts(self.h, key)
+
+    def last(self):
+        return self.h.deck.key_count() - 1
+
+
+class DetailPageTest(_ResourcesHarness):
+    """A press on a gauge of DETAIL_KINDS opens its detail page."""
+
+    def test_cpu_opens_the_processes_by_cpu_then_fills_the_share(self):
+        self.h.press(self.gauge_key("cpu"))
+        self.assertEqual(R.DETAIL_PAGE, self.kernel.page_id)
+        self.assertEqual("BACK\nCPU", self.texts(0)[0])
+        self.assertEqual("SORT\nCPU", self.texts(self.last())[0])
+        self.h.loop(1)  # the detail poll: no share yet, memory order
+        self.assertIn("browser", self.texts(1))
+        self.assertIn("N/A", self.texts(1))
+        self.h.wait(R.DETAIL_SEC + 0.1)
+        self.h.loop(1)  # the second read measures the share
+        self.assertIn("builder", self.texts(1))
+        self.assertIn("92%", self.texts(1))
+        self.assertEqual(
+            [("cpu", "cpu", False)] * 2, self.module_details().reads
+        )
+
+    def module_details(self):
+        return R._RT.details
+
+    def test_sort_switches_to_memory_and_reads_it_as_a_job(self):
+        self.h.press(self.gauge_key("cpu"))
+        self.h.loop(1)
+        self.h.wait(R.DETAIL_SEC + 0.1)
+        self.h.loop(1)
+        self.h.press(self.last())
+        self.assertIn("builder", self.texts(1))  # until the job ends
+        self.h.run_threads()
+        self.h.loop(1)
+        self.assertEqual("SORT\nMEM", self.texts(self.last())[0])
+        self.assertEqual(("cpu", "mem", False), R._RT.details.reads[-1])
+        self.assertIn("browser", self.texts(1))
+        self.assertIn("3.2G", self.texts(1))
+        self.h.press(self.last())
+        self.h.run_threads()
+        self.h.loop(1)
+        self.assertEqual("SORT\nCPU", self.texts(self.last())[0])
+        self.assertIn("92%", self.texts(1))
+
+    def test_ram_opens_on_the_memory_order(self):
+        self.h.press(self.gauge_key("ram"))
+        self.assertEqual("SORT\nMEM", self.texts(self.last())[0])
+        self.h.loop(1)
+        self.assertEqual(("ram", "mem", False), R._RT.details.reads[-1])
+
+    def test_temperatures_are_all_listed_without_sort(self):
+        self.h.press(self.gauge_key("cpu_temp"))
+        self.h.loop(1)
+        self.assertEqual("BACK\nTEMP", self.texts(0)[0])
+        self.assertIn("Core 1\nchipa", self.texts(1))
+        self.assertIn("radio\nradio", self.texts(4))
+        self.assertEqual([], self.texts(self.last()))
+
+    def test_swap_lists_the_swap_and_the_zram(self):
+        self.h.press(self.gauge_key("swap"))
+        self.h.loop(1)
+        self.assertIn("SWAP\nswapfi…", self.texts(1))
+        self.assertIn("ZRAM\nzram0", self.texts(2))
+
+    def test_a_row_takes_no_press_and_back_returns(self):
+        self.h.press(self.gauge_key("cpu"))
+        self.h.loop(1)
+        self.h.press(1)
+        self.h.run_threads()
+        self.assertEqual(R.DETAIL_PAGE, self.kernel.page_id)
+        self.assertEqual({}, self.kernel.busy)
+        self.h.press(0)
+        self.assertEqual(R.PAGE, self.kernel.page_id)
+        self.assertIsNone(R._RT.detail_want)
+
+    def test_a_read_for_another_order_is_dropped(self):
+        self.h.press(self.gauge_key("cpu"))
+        ctx = self.kernel.ctx("resources")
+        stale = ("cpu", "mem", [{"id": "x"}])
+        self.assertFalse(R._store_detail(ctx, stale))
+        self.assertIsNone(self.st.detail_rows)
+
+    def test_without_rows_one_key_says_na(self):
+        self.h.press(self.gauge_key("cpu"))
+        self.assertIn("N/A", self.texts(1))
+
+    def test_a_kind_that_needs_a_command_is_read_as_jobs(self):
+        self.module.NEEDS_COMMAND["value"] = True
+        self.h.press(self.gauge_key("gpu"))
+        self.assertIn("resources", self.kernel.busy)
+        self.h.run_threads()
+        self.h.loop(1)
+        self.assertIn("trainer\ngfx", self.texts(1))
+        self.assertEqual([("gpu", None, True)], R._RT.details.reads)
+        self.h.wait(R.DETAIL_JOB_SEC + 0.1)
+        self.h.loop(1)  # the tick starts the next job, no poll reads
+        self.h.run_threads()
+        self.assertEqual([("gpu", None, True)] * 2, R._RT.details.reads)
+
+    def test_the_gpu_without_a_command_is_polled(self):
+        self.h.press(self.gauge_key("gpu_mem"))
+        self.h.loop(1)
+        self.assertEqual("BACK\nGPU", self.texts(0)[0])
+        self.assertIn("compositor\ngfx", self.texts(1))
+        self.assertEqual([("gpu_mem", None, False)], R._RT.details.reads)
+
+    def test_a_gauge_outside_detail_kinds_takes_no_press(self):
+        self.h.press(self.gauge_key("net"))
+        self.assertEqual(R.PAGE, self.kernel.page_id)
+
+    def test_a_details_that_raises_is_written_once(self):
+        self.h.press(self.gauge_key("cpu"))
+        R._RT.details.read = mock.Mock(side_effect=OSError("gone"))
+        for _ in range(2):
+            self.h.wait(R.DETAIL_SEC + 0.1)
+            self.h.loop(1)
+        lines = [
+            line for line in self.h.journal.getvalue().splitlines()
+            if "detail read failed" in line
+        ]
+        self.assertEqual(1, len(lines))
+        self.assertEqual(R.DETAIL_PAGE, self.kernel.page_id)
+
+
+class DetailPagingTest(_ResourcesHarness):
+    """Nine processes on a 3x2 deck: BACK, four slots, SORT."""
+
+    COLS, ROWS = 3, 2
+
+    def test_more_pages_the_rows(self):
+        self.st.metrics = R.merge(self.module, self.st.fast, {})
+        R._open_detail(self.kernel.ctx("resources"), "cpu")
+        self.h.loop(1)
+        # Slots 1-4: three rows and MORE; key 5: SORT.
+        self.assertEqual("MORE\n1/3", self.texts(4)[0])
+        self.assertEqual("SORT\nCPU", self.texts(5)[0])
+        self.h.press(4)
+        self.assertEqual("MORE\n2/3", self.texts(4)[0])
+        self.h.press(4)
+        self.h.press(4)
+        self.assertEqual("MORE\n1/3", self.texts(4)[0])
+
+
+class PowerPageTest(_ResourcesHarness):
+    """The power profile: a slow source, its gauge, its page."""
+
+    WHICH = ("powerprofilesctl",)
+
+    def setUp(self):
+        super().setUp()
+        job = _take_slow_loop()
+        self.ctx, _, self.want, self.stop = job.args
+        self.assertIn("power", self.want)
+        self.sample()
+
+    def sample(self):
+        R.slow_pass(self.ctx, self.module, self.want, {}, 0.0, self.stop)
+        self.h.wait(R.POLL_SEC + 0.1)
+        self.h.loop(1)
+
+    def test_the_gauge_shows_the_active_profile(self):
+        key = self.gauge_key("power")
+        self.assertIn("BAL", self.texts(key))
+        self.assertIn("POWER", self.texts(key))
+        kinds = [m["kind"] for m in self.st.metrics]
+        self.assertEqual(kinds.index("fd") + 1, kinds.index("power"))
+
+    def test_its_page_highlights_the_active_one(self):
+        self.h.press(self.gauge_key("power"))
+        self.assertEqual(R.POWER_PAGE, self.kernel.page_id)
+        self.assertEqual("BACK\nPOWER", self.texts(0)[0])
+        self.assertEqual(["ECO", "BAL", "PERF"],
+                         [self.texts(k)[0] for k in (1, 2, 3)])
+        screen = self.h.deck.rendering()
+        self.assertEqual(S._hex(colors.GAUGE_CHOSEN), screen[2][0])
+        self.assertNotEqual(S._hex(colors.GAUGE_CHOSEN), screen[1][0])
+
+    def test_a_profile_press_sets_it_and_returns_with_ok(self):
+        self.h.press(self.gauge_key("power"))
+        self.h.press(3)  # PERF
+        self.assertEqual([], self.module.POWER["calls"])  # a job
+        self.h.run_threads()
+        self.h.loop(1)
+        self.assertEqual(["performance"], self.module.POWER["calls"])
+        self.assertEqual("ok", self.kernel.flash_result)
+        self.assertEqual(R.PAGE, self.kernel.page_id)
+        self.assertEqual("performance", self.st.slow["power"][0]["state"])
+        power = [m for m in self.st.metrics if m["kind"] == "power"][0]
+        self.assertEqual(("PERF", "warn"), (power["text"], power["level"]))
+
+    def test_a_refused_profile_flashes_err_and_stays(self):
+        self.module.POWER["fail"] = "not authorized"
+        self.h.press(self.gauge_key("power"))
+        self.h.press(1)  # ECO
+        self.h.run_threads()
+        self.h.loop(1)
+        self.assertEqual("err", self.kernel.flash_result)
+        self.assertEqual(R.POWER_PAGE, self.kernel.page_id)
+        self.assertIn("not authorized", self.h.journal.getvalue())
+
+    def test_the_active_profile_just_returns(self):
+        self.h.press(self.gauge_key("power"))
+        self.h.press(2)  # BAL, active
+        self.assertEqual({}, self.kernel.busy)
+        self.assertEqual(R.PAGE, self.kernel.page_id)
+        self.assertEqual([], self.module.POWER["calls"])
+
+    def test_an_unreadable_profile_is_na_and_its_page_opens(self):
+        self.module.POWER["active"] = "broken"
+        self.sample()
+        key = self.gauge_key("power")
+        self.assertIn("N/A", self.texts(key))
+        self.h.press(key)
+        self.assertEqual(R.POWER_PAGE, self.kernel.page_id)
+
+    def test_powerprofilesctl_gone_leaves_the_source(self):
+        self.module.POWER["active"] = None
+        R.slow_pass(self.ctx, self.module, self.want, {}, 0.0, self.stop)
+        self.assertNotIn("power", self.want)
+        self.assertNotIn("power", self.st.slow)
+
+
+class FrenchPowerTest(PowerPageTest):
+    """The same, in French: the profile words are translated."""
+
+    LANG = "fr"
+
+    def test_the_gauge_shows_the_active_profile(self):
+        key = self.gauge_key("power")
+        self.assertIn("ÉQUI", self.texts(key))
+        self.assertIn("ÉNERGIE", self.texts(key))
+
+    def test_its_page_highlights_the_active_one(self):
+        self.h.press(self.gauge_key("power"))
+        self.assertEqual("RETOUR\nÉNERGIE", self.texts(0)[0])
+        self.assertEqual(["ÉCO", "ÉQUI", "PERF"],
+                         [self.texts(k)[0] for k in (1, 2, 3)])
+
+    def test_an_unreadable_profile_is_na_and_its_page_opens(self):
+        pass
+
+
+def _old_module_text():
+    """The test double cut before its detail and power names: an
+    ERPLibre checkout older than them."""
+    text = S.FAKE_RESOURCES.read_text(encoding="utf-8")
+    cut = text.index("# ---------------------------------------------"
+                     "---------------- details")
+    return text[:cut]
+
+
+class OldModuleTest(unittest.TestCase):
+    """A module without DETAIL_KINDS, Details, power_profile_metric,
+    set_power_profile nor POWER_SHORT: no detail page, no power key,
+    the gauges take no press, nothing raises."""
+
+    def test_the_presses_do_nothing(self):
+        with S.Harness(S.PackageTarget(), 8, 4) as h:
+            target = S.install_fake_resources()
+            target.write_text(_old_module_text(), encoding="utf-8")
+            h.which.update({"nmcli", "powerprofilesctl"})
+            kernel = h.boot().target.kernel
+            self.assertFalse(hasattr(R._RT.module, "Details"))
+            self.assertIsNone(R._RT.details)
+            job = _take_slow_loop()
+            self.assertEqual({"internet"}, job.args[2])
+            h.goto("resources")
+            h.loop(1)
+            st = kernel.state("resources")
+            kinds = [m["kind"] for m in st.metrics]
+            self.assertNotIn("power", kinds)
+            for index, kind in enumerate(kinds):
+                if kind == "fd":
+                    continue
+                h.press(1 + index)
+                h.run_threads()
+                self.assertEqual(R.PAGE, kernel.page_id, kind)
+                self.assertEqual({}, kernel.busy, kind)
+            h.loop(3)
+            self.assertNotIn("Traceback", h.journal.getvalue())
+            self.assertNotIn("failed", h.journal.getvalue())
+
+
+class DetailHelpersTest(unittest.TestCase):
+    def test_default_sort(self):
+        self.assertIsNone(R.default_sort("swap", ()))
+        self.assertEqual("cpu", R.default_sort("cpu", ("cpu", "mem")))
+        self.assertEqual("mem", R.default_sort("ram", ("cpu", "mem")))
+        self.assertEqual("cpu", R.default_sort("ram", ("cpu",)))
+
+    def test_detail_kinds_need_details_too(self):
+        self.assertEqual((), R.detail_kinds(None))
+        bare = types.SimpleNamespace(DETAIL_KINDS=("cpu",))
+        self.assertEqual((), R.detail_kinds(bare))
+        full = types.SimpleNamespace(DETAIL_KINDS=("cpu",), Details=object)
+        self.assertEqual(("cpu",), R.detail_kinds(full))
+        odd = types.SimpleNamespace(DETAIL_KINDS="cpu", Details=object)
+        self.assertEqual((), R.detail_kinds(odd))
+
+    def test_power_profiles_and_labels_fall_back(self):
+        bare = types.SimpleNamespace()
+        self.assertEqual(
+            list(R.POWER_PROFILES), R.power_profiles(bare, None)
+        )
+        self.assertEqual(
+            ["balanced", "performance"],
+            R.power_profiles(bare, {"profiles": ["balanced", "performance"]}),
+        )
+        self.assertEqual("ECO", R.power_label(bare, "power-saver"))
+        self.assertEqual("CUSTOM", R.power_label(bare, "custom-one"))
+
+    def test_make_details_survives_a_raising_class(self):
+        def boom(**kw):
+            raise RuntimeError("no")
+
+        with mock.patch.object(R, "_log") as log:
+            module = types.SimpleNamespace(Details=boom)
+            self.assertIsNone(R.make_details(module, "/x"))
+            self.assertIsNone(R.make_details(types.SimpleNamespace(), "/x"))
+        log.assert_called_once()
+
+
 class FrenchLabelsTest(unittest.TestCase):
     def test_every_resources_label_has_its_french(self):
         fr = i18n.LABELS["fr"]
         for label in ("RSRC", "DISK", "NET", "FD", "N/A", "MORE",
-                      "GAUGE"):
+                      "GAUGE", "SORT", "POWER", "GPU MEM", "ZRAM"):
             self.assertIn(label, fr)
         for label in gauge.STYLE_LABELS.values():
+            self.assertIn(label, fr)
+        for label in set(R.DETAIL_TITLES.values()):
+            self.assertIn(label, fr)
+        for label in R.SORT_LABELS.values():
+            self.assertIn(label, fr)
+        for label in R.POWER_SHORT.values():
             self.assertIn(label, fr)
 
 
@@ -616,6 +1017,21 @@ class RealModuleTest(unittest.TestCase):
             {"cpu", "ram", "disk", "net"},
             {m["kind"] for m in R.PLACEHOLDERS},
         )
+
+    def test_the_checkout_details_serve_the_detail_page(self):
+        """Read without commands only: /proc and /sys of this host."""
+        module, error = R.load_module(paths.REPO_ROOT)
+        self.assertIsNone(error)
+        details = R.make_details(module, paths.REPO_ROOT)
+        if details is None:
+            self.skipTest("checkout older than Details")
+        for kind in R.detail_kinds(module):
+            _, _, rows = R.read_detail(module, details, kind, None, False)
+            for d in rows:
+                self.assertIn(d["level"], ("ok", "warn", "crit", "na"))
+                for key in ("id", "label", "text", "available"):
+                    self.assertIn(key, d, kind)
+            self.assertIsInstance(details.sorts(kind), tuple)
 
 
 if __name__ == "__main__":

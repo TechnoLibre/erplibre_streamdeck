@@ -78,6 +78,20 @@ LABELS = {
         'BAR':        'BARRE',
         'RING':       'ANNEAU',
         'LINE':       'LIGNE',
+        # Resources detail pages: titles under BACK, SORT and its orders
+        'TEMP':       'TEMP',
+        'SWAP':       'SWAP',
+        'ZRAM':       'ZRAM',
+        'RAM':        'RAM',
+        'GPU':        'GPU',
+        'GPU MEM':    'MÉM GPU',
+        'SORT':       'TRI',
+        'MEM':        'MÉM',
+        # Resources power key and page: the profiles' short names
+        'POWER':      'ÉNERGIE',
+        'ECO':        'ÉCO',
+        'BAL':        'ÉQUI',
+        'PERF':       'PERF',
         # Surveillance and doctor: home button, pages
         'SURV':       'SURV',
         'HIST':       'HIST',
