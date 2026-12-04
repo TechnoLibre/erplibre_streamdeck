@@ -63,6 +63,7 @@ style, read by a second poll while the home screen shows that button;
 before the first read it shows its icon."""
 
 import importlib.util
+import os
 import shutil
 import sys
 import threading
@@ -121,8 +122,13 @@ PLACEHOLDERS = tuple(
         ("cpu", "CPU"), ("ram", "RAM"), ("disk", "DISK"), ("net", "NET"),
     )
 )
-# What a press on the FD gauge runs, from the checkout, with the pid.
+# What a press on the FD gauge runs, from the checkout, with the pid:
+# todo.py through the tooling venv that conf/python-erplibre-venv names,
+# or, while that venv does not exist yet, source_todo.sh, which builds
+# it first (pip and npm on every run).
 FD_LIMIT_REL = ("script", "todo", "source_todo.sh")
+FD_TODO_REL = ("script", "todo", "todo.py")
+FD_VENV_CONF = ("conf", "python-erplibre-venv")
 FD_LIMIT_COMMAND = "fd-limit"
 # The preview share of the style keys of the gauge page.
 PREVIEW_PART = 0.62
@@ -472,12 +478,37 @@ def _handle(ctx, key):
             _open_detail(ctx, kind)
 
 
+def todo_python(root):
+    """The python of the checkout's tooling venv, the directory that
+    conf/python-erplibre-venv names under `root`, as a Path; None when
+    the file is unreadable, names something outside the checkout, or
+    the venv has no executable bin/python."""
+    try:
+        name = Path(root).joinpath(*FD_VENV_CONF).read_text(
+            encoding="utf-8"
+        ).strip()
+    except (OSError, UnicodeDecodeError):
+        return None
+    if not name or "/" in name or name in (".", ".."):
+        return None
+    python = Path(root) / name / "bin" / "python"
+    if python.is_file() and os.access(python, os.X_OK):
+        return python
+    return None
+
+
 def fd_limit_argv(root, pid):
     """The argv that opens TODO on the open-files limit of `pid`, run
-    from the checkout `root`; None without a checkout or a positive int
-    pid (a bool is not one)."""
+    from the checkout `root`: todo.py by the venv's python (todo_python),
+    else source_todo.sh; None without a checkout or a positive int pid
+    (a bool is not one)."""
     if root is None or type(pid) is not int or pid <= 0:
         return None
+    python = todo_python(root)
+    if python is not None:
+        return [
+            str(python), "/".join(FD_TODO_REL), FD_LIMIT_COMMAND, str(pid),
+        ]
     return ["./" + "/".join(FD_LIMIT_REL), FD_LIMIT_COMMAND, str(pid)]
 
 
@@ -497,14 +528,17 @@ def _fd_opened(ctx, opened, error):
 def _open_fd_limit(ctx, m):
     """Open, as a job, a terminal running fd_limit_argv for the pid of
     the FD metric `m`, from paths.REPO_ROOT. Nothing without a pid (the
-    gauge is N/A) or a checkout; ERR when the checkout lacks
-    source_todo.sh."""
+    gauge is N/A) or a checkout; ERR when the checkout lacks the script
+    the argv runs (todo.py, or source_todo.sh without the venv)."""
     root = paths.REPO_ROOT
     argv = fd_limit_argv(root, m.get("pid"))
     if argv is None:
         return
-    if not Path(root).joinpath(*FD_LIMIT_REL).is_file():
-        ctx.flash(False, f"{Path(root).joinpath(*FD_LIMIT_REL)} missing")
+    script = Path(root).joinpath(
+        *(FD_LIMIT_REL if argv[0].startswith("./") else FD_TODO_REL)
+    )
+    if not script.is_file():
+        ctx.flash(False, f"{script} missing")
         ctx.render()
         return
     candidates = doctor_client.terminal_candidates(root, argv)

@@ -40,9 +40,11 @@ version that matters to ERPLibre and the GNOME extension is the one of
   `system_resources.py`: the current user's process nearest its
   open-files soft limit, its share in percent and its name, orange from
   60 % and red from 80 % (the metric's own `warn`/`crit`). A press opens
-  TODO in a terminal on that process's limit, `./script/todo/
-  source_todo.sh fd-limit <pid>` from the ERPLibre checkout, through
-  doctor_client's terminal launcher, as a job; no pid, no terminal.
+  TODO in a terminal on that process's limit, `script/todo/todo.py
+  fd-limit <pid>` by the python of the ERPLibre checkout's tooling venv
+  (`./script/todo/source_todo.sh`, which installs first, only while that
+  venv does not exist), through doctor_client's terminal launcher, as a
+  job; no pid, no terminal.
 - The running version record, module `running`:
   `$XDG_STATE_HOME/erplibre-home/deck_running.json` holds the
   `CONTRACT_VERSION` the deck program loaded, the full commit its
