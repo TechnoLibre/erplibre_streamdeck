@@ -8,6 +8,11 @@ version that matters to ERPLibre and the GNOME extension is the one of
 ## [Unreleased]
 
 ### Added
+- The press mark of the Resources gauges: a gauge whose press opens
+  something (a detail page, the power profiles, TODO on the FD limit)
+  carries a white triangle in its upper right corner, drawn by
+  `gauge.press_mark`; `press_action` decides both the mark and the
+  press.
 - The detail pages of the Resources gauges, page `resources_detail`
   of plugin `resources`: a press on a gauge whose kind is in
   `system_resources.DETAIL_KINDS` lists the rows of its `Details`:
@@ -231,6 +236,10 @@ version that matters to ERPLibre and the GNOME extension is the one of
   interpreter of the tests that run the real Stream Deck library.
 
 ### Changed
+- The FD gauge of the Resources page takes a press only while red
+  (80 % of the soft limit, `FD_CRIT`): under that alert the limit has
+  room, and a press no longer opens a terminal that offers to change
+  it.
 - The goldens of `tests/fixtures/erplibre_streamdeck/` put each key of
   a screen and each list that fits in 100 characters on one line,
   through `streamdeck_stubs.golden_dumps`: 2.3 MB instead of 3.8 MB,

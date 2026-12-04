@@ -17,7 +17,11 @@ Three styles, STYLES:
 - "line": a thin bar along the bottom edge, filled from the left.
 
 The text follows the display style (render.STYLE.font_scale) and
-shrinks until it fits the key's width."""
+shrinks until it fits the key's width.
+
+A gauge whose press opens something carries press_mark, a triangle in
+its upper right corner, so that it reads as a button among gauges that
+only show a value."""
 
 from erplibre_streamdeck.ui import colors, render
 
@@ -41,6 +45,8 @@ VALUE_SIZE = 0.28
 LABEL_SIZE = 0.13
 MIN_FONT = 6
 TEXT_WIDTH = 0.88
+# The sides of press_mark's triangle, as a share of the shorter side.
+PRESS_SIZE = 0.22
 
 
 def style_or_default(value):
@@ -141,18 +147,33 @@ def _line(draw, w, h, part, color, value, label):
 _PAINTERS = {"bar": _bar, "ring": _ring, "line": _line}
 
 
-def draw_gauge(draw, w, h, style, part, color, value="", label=""):
+def press_mark(draw, w, h):
+    """A GAUGE_PRESS right triangle in the upper right corner, its two
+    sides PRESS_SIZE of the key's shorter side, over a one-pixel
+    shadow along its long side."""
+    side = min(w, h) * PRESS_SIZE
+    draw.polygon(
+        [(w - side - 1, 0), (w, 0), (w, side + 1)], fill=colors.TEXT_SHADOW
+    )
+    draw.polygon([(w - side, 0), (w, 0), (w, side)], fill=colors.GAUGE_PRESS)
+
+
+def draw_gauge(
+    draw, w, h, style, part, color, value="", label="", pressable=False
+):
     """Paint a gauge of `style` (style_or_default) filled to `part` in
     `color`, with `value` large and `label` small; either text may hold
-    a line break."""
+    a line break. `pressable` adds press_mark over it."""
     painter = _PAINTERS[style_or_default(style)]
     painter(draw, w, h, _clamp(part), color, value, label)
+    if pressable:
+        press_mark(draw, w, h)
 
 
-def painter(style, part, color, value="", label=""):
+def painter(style, part, color, value="", label="", pressable=False):
     """draw_gauge with these arguments, as a KeyFace extra_draw."""
 
     def paint(draw, w, h):
-        draw_gauge(draw, w, h, style, part, color, value, label)
+        draw_gauge(draw, w, h, style, part, color, value, label, pressable)
 
     return paint

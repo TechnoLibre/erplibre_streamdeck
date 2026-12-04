@@ -26,11 +26,16 @@ Page "resources_gauge" (GEAR): BACK, then one key per style of
 ui/gauge.py, the chosen one highlighted. The choice is the
 `resources_gauge` key of settings.json, read at setup.
 
+A gauge whose press opens something (press_action) carries
+gauge.press_mark in its upper right corner; the others only show.
+
 A press on the FD gauge (kind "fd": the current user's process
 nearest its open-files limit, with its "pid") opens TODO on that
-process's limit, `script/todo/source_todo.sh fd-limit <pid>` in a
+process's limit, `todo.py fd-limit <pid>` (fd_limit_argv) in a
 terminal of doctor_client, from the checkout, as a job; prlimit's sudo
-is asked in that terminal.
+is asked in that terminal. It does so only while the gauge is red
+(level "crit", the module's FD_CRIT): under that alert the limit has
+room and the gauge takes no press.
 
 A press on a gauge whose kind is in the module's DETAIL_KINDS opens
 page "resources_detail" on that kind: BACK, with the kind's title
@@ -408,10 +413,28 @@ def _label(ctx, m):
     return label
 
 
-def metric_face(ctx, m, style):
-    """The KeyFace of one metric: its gauge in `style` on an empty key.
-    The power profile's text is a word (ECO, BAL, PERF): it is
-    translated, the other texts are numbers."""
+def press_action(module, m):
+    """What a press on the gauge of metric `m` opens: "fd" (TODO on the
+    limit of its process, only once its level is "crit", the alert
+    that proposes a higher limit), "power" (the power page, when
+    `module` can change the profile), "detail" (the detail page of a
+    kind of detail_kinds) or None, a gauge that only shows a value."""
+    kind = m.get("kind")
+    if kind == "fd":
+        red = m.get("available") and m.get("level") == "crit"
+        return "fd" if red else None
+    if kind == "power":
+        return "power" if _can_set_power(module) else None
+    if _RT.details is not None and kind in detail_kinds(module):
+        return "detail"
+    return None
+
+
+def metric_face(ctx, m, style, pressable=False):
+    """The KeyFace of one metric: its gauge in `style` on an empty key,
+    with gauge.press_mark when `pressable`. The power profile's text is
+    a word (ECO, BAL, PERF): it is translated, the other texts are
+    numbers."""
     available = m.get("available")
     value = m.get("text") if available else ctx.t("N/A")
     if available and m.get("kind") == "power" and value:
@@ -422,7 +445,7 @@ def metric_face(ctx, m, style):
         "",
         extra_draw=gauge.painter(
             style, m.get("part"), gauge.level_color(level), value or "",
-            _label(ctx, m),
+            _label(ctx, m), pressable,
         ),
     )
 
@@ -447,7 +470,9 @@ def _render(ctx):
             colors.MORE, f"{ctx.t('MORE')}\n{index + 1}/{pages}"
         )
     for key, m in zip(keys, metrics[first:]):
-        faces[key] = metric_face(ctx, m, st.style)
+        faces[key] = metric_face(
+            ctx, m, st.style, press_action(_RT.module, m) is not None
+        )
     for key in range(ctx.geo.total_keys):
         ctx.set_key(key, faces.get(key, KeyFace(colors.EMPTY, "")))
 
@@ -469,13 +494,13 @@ def _handle(ctx, key):
         return
     if key in keys and first + keys.index(key) < len(metrics):
         m = metrics[first + keys.index(key)]
-        kind = m.get("kind")
-        if kind == "fd":
+        action = press_action(_RT.module, m)
+        if action == "fd":
             _open_fd_limit(ctx, m)
-        elif kind == "power":
+        elif action == "power":
             _open_power(ctx)
-        elif _RT.details is not None and kind in detail_kinds(_RT.module):
-            _open_detail(ctx, kind)
+        elif action == "detail":
+            _open_detail(ctx, m.get("kind"))
 
 
 def todo_python(root):

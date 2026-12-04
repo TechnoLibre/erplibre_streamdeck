@@ -135,6 +135,8 @@ GAUGE_WARN = (230, 140, 0)
 GAUGE_CRIT = (210, 30, 30)
 GAUGE_NA = (110, 110, 110)
 GAUGE_CHOSEN = (0, 70, 120)
+# The corner of a gauge whose press opens something (gauge.press_mark).
+GAUGE_PRESS = (235, 235, 245)
 # Surveillance and doctor: the home button, and the faces of a probe or
 # a problem by its state. SURV_OK is a probe that found nothing, dim;
 # SURV_UNKNOWN one never probed; SURV_SHOW the SHOW key of a group.
