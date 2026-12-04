@@ -1612,15 +1612,48 @@ class GoldenWriterTest(unittest.TestCase):
                 S.check_golden(self, "w", {"k": 1}, self.RUNS)
             text = S.golden_path("w").read_text(encoding="utf-8")
             self.assertEqual(
-                json.dumps(
+                S.golden_dumps(
                     {"format": 1, "inputs": {"k": 1},
-                     "geometries": self.RUNS},
-                    indent=1, ensure_ascii=False, sort_keys=True,
-                ) + "\n",
+                     "geometries": self.RUNS}
+                ),
                 text,
             )
             with mock.patch.dict(os.environ, {S.GOLDEN_ENV: ""}):
                 S.check_golden(self, "w", {"k": 1}, self.RUNS)
+
+    def test_dumps_puts_one_key_snapshot_per_line(self):
+        ops = [["text", [20, 19], "N/A", {"fill": [255, 255, 255]}]] * 3
+        step = {
+            "do": "boot",
+            "effects": ["gdbus introspect"],
+            "files": {},
+            "page": "idle",
+            "screen": [["3c3c3c", "BACK", None], ["14141e", "", None, ops]],
+        }
+        body = {"format": 1, "geometries": {"3x2": [step]}, "inputs": "é"}
+        text = S.golden_dumps(body)
+        self.assertEqual(
+            "{\n"
+            ' "format": 1,\n'
+            ' "geometries": {\n'
+            '  "3x2": [\n'
+            "   {\n"
+            '    "do": "boot",\n'
+            '    "effects": ["gdbus introspect"],\n'
+            '    "files": {},\n'
+            '    "page": "idle",\n'
+            '    "screen": [\n'
+            '     ["3c3c3c", "BACK", null],\n'
+            "     " + json.dumps(["14141e", "", None, ops]) + "\n"
+            "    ]\n"
+            "   }\n"
+            "  ]\n"
+            " },\n"
+            ' "inputs": "é"\n'
+            "}\n",
+            text,
+        )
+        self.assertEqual(body, json.loads(text))
 
 
 if __name__ == "__main__":

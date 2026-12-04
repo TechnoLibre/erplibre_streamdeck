@@ -4,9 +4,7 @@
   "3x2": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -39,36 +37,12 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "465a82",
-      "MORE\n1/7",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["465a82", "MORE\n1/7", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -106,44 +80,17 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "463c3c",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["463c3c", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -176,55 +123,12 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         79,
-         79
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 5
-        }
-       ]
-      ]
-     ],
-     [
-      "465a82",
-      "MORE\n1/4",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 79, 79], {"outline": [20, 20, 20], "width": 5}]]],
+     ["465a82", "MORE\n1/4", null]
     ]
    },
    {
@@ -262,62 +166,17 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         79,
-         79
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 5
-        }
-       ]
-      ]
-     ],
-     [
-      "465a82",
-      "MORE\n1/4",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["5a5a28", "…", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 79, 79], {"outline": [20, 20, 20], "width": 5}]]],
+     ["465a82", "MORE\n1/4", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus RenameTerminal 12"
-    ],
+    "effects": ["gdbus RenameTerminal 12"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -350,55 +209,12 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         79,
-         79
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 5
-        }
-       ]
-      ]
-     ],
-     [
-      "465a82",
-      "MORE\n1/4",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["5a5a28", "…", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 79, 79], {"outline": [20, 20, 20], "width": 5}]]],
+     ["465a82", "MORE\n1/4", null]
     ]
    },
    {
@@ -436,36 +252,12 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/4",
-      null
-     ]
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["62a0ea", "", null],
+     ["00c83c", "OK!", null],
+     ["465a82", "MORE\n1/4", null]
     ]
    },
    {
@@ -503,64 +295,17 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         79,
-         79
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 5
-        }
-       ]
-      ]
-     ],
-     [
-      "465a82",
-      "MORE\n1/4",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["5a5a28", "…", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 79, 79], {"outline": [20, 20, 20], "width": 5}]]],
+     ["465a82", "MORE\n1/4", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals",
-     "gdbus SetTerminalColor 12 '#62a0ea'"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals", "gdbus SetTerminalColor 12 '#62a0ea'"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -593,63 +338,17 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         79,
-         79
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 5
-        }
-       ]
-      ]
-     ],
-     [
-      "465a82",
-      "MORE\n1/4",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["5a5a28", "…", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 79, 79], {"outline": [20, 20, 20], "width": 5}]]],
+     ["465a82", "MORE\n1/4", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -682,55 +381,12 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         79,
-         79
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 5
-        }
-       ]
-      ]
-     ],
-     [
-      "465a82",
-      "MORE\n1/4",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 79, 79], {"outline": [20, 20, 20], "width": 5}]]],
+     ["465a82", "MORE\n1/4", null]
     ]
    },
    {
@@ -768,44 +424,17 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/4",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["465a82", "MORE\n2/4", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -838,36 +467,12 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/4",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["465a82", "MORE\n2/4", null]
     ]
    },
    {
@@ -905,45 +510,17 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/4",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["785a1e", "RENAME", null],
+     ["5a5a28", "…", null],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["465a82", "MORE\n2/4", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals",
-     "gdbus SetTerminalColor 12 ''"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals", "gdbus SetTerminalColor 12 ''"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -976,44 +553,17 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/4",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["785a1e", "RENAME", null],
+     ["5a5a28", "…", null],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["465a82", "MORE\n2/4", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1046,36 +596,12 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/4",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["465a82", "MORE\n2/4", null]
     ]
    },
    {
@@ -1113,118 +639,19 @@
     },
     "page": "terminals",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         79,
-         11
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "406898",
-      "R1C1\ndemo:\n~/src",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         79,
-         79
-        ],
-        {
-         "outline": [
-          98,
-          160,
-          234
-         ],
-         "width": 5
-        }
-       ]
-      ]
-     ],
-     [
-      "235b37",
-      "R2C1\nLogs",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         79,
-         11
-        ],
-        {
-         "fill": [
-          246,
-          97,
-          81
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "235b37",
-      "R2C1\na very\nlong…",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         79,
-         11
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 79, 11], {"fill": [87, 227, 137]}]]],
+     ["406898", "R1C1\ndemo:\n~/src", null, [["rectangle", [0, 0, 79, 79], {"outline": [98, 160, 234], "width": 5}]]],
+     ["235b37", "R2C1\nLogs", null, [["rectangle", [0, 0, 79, 11], {"fill": [246, 97, 81]}]]],
+     ["235b37", "R2C1\na very\nlong…", null, [["rectangle", [0, 0, 79, 11], {"fill": [87, 227, 137]}]]],
+     ["465a82", "MORE\n1/2", null]
     ]
    }
   ],
   "4x2": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1257,46 +684,14 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "465a82",
-      "MORE\n1/5",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["465a82", "MORE\n1/5", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -1334,54 +729,19 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "28463c",
-      "TERM",
-      "terminal"
-     ],
-     [
-      "463c3c",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["28463c", "TERM", "terminal"],
+     ["463c3c", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1414,83 +774,14 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         17
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         119
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 7
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/3",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 119, 17], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 119, 119], {"outline": [20, 20, 20], "width": 7}]]],
+     ["f8e45c", "", null],
+     ["465a82", "MORE\n1/3", null]
     ]
    },
    {
@@ -1528,90 +819,19 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         17
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         119
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 7
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/3",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 119, 17], {"fill": [87, 227, 137]}]]],
+     ["5a5a28", "…", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 119, 119], {"outline": [20, 20, 20], "width": 7}]]],
+     ["f8e45c", "", null],
+     ["465a82", "MORE\n1/3", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus RenameTerminal 12"
-    ],
+    "effects": ["gdbus RenameTerminal 12"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1644,83 +864,14 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         17
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         119
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 7
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/3",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 119, 17], {"fill": [87, 227, 137]}]]],
+     ["5a5a28", "…", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 119, 119], {"outline": [20, 20, 20], "width": 7}]]],
+     ["f8e45c", "", null],
+     ["465a82", "MORE\n1/3", null]
     ]
    },
    {
@@ -1758,65 +909,14 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         119
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 7
-        }
-       ]
-      ]
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/3",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 119, 119], {"outline": [20, 20, 20], "width": 7}]]],
+     ["00c83c", "OK!", null],
+     ["465a82", "MORE\n1/3", null]
     ]
    },
    {
@@ -1854,92 +954,19 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         17
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         119
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 7
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/3",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 119, 17], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["5a5a28", "…", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 119, 119], {"outline": [20, 20, 20], "width": 7}]]],
+     ["f8e45c", "", null],
+     ["465a82", "MORE\n1/3", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals",
-     "gdbus SetTerminalColor 12 '#62a0ea'"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals", "gdbus SetTerminalColor 12 '#62a0ea'"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1972,91 +999,19 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         17
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         119
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 7
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/3",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 119, 17], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["5a5a28", "…", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 119, 119], {"outline": [20, 20, 20], "width": 7}]]],
+     ["f8e45c", "", null],
+     ["465a82", "MORE\n1/3", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -2089,83 +1044,14 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         17
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         119
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 7
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/3",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 119, 17], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 119, 119], {"outline": [20, 20, 20], "width": 7}]]],
+     ["f8e45c", "", null],
+     ["465a82", "MORE\n1/3", null]
     ]
    },
    {
@@ -2203,72 +1089,19 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         17
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/3",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 119, 17], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["465a82", "MORE\n2/3", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -2301,64 +1134,14 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         17
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/3",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 119, 17], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["465a82", "MORE\n2/3", null]
     ]
    },
    {
@@ -2396,73 +1179,19 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         17
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/3",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 119, 17], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["5a5a28", "…", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["465a82", "MORE\n2/3", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals",
-     "gdbus SetTerminalColor 12 ''"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals", "gdbus SetTerminalColor 12 ''"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -2495,72 +1224,19 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         17
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/3",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 119, 17], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["5a5a28", "…", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["465a82", "MORE\n2/3", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -2593,64 +1269,14 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         17
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/3",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 119, 17], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["465a82", "MORE\n2/3", null]
     ]
    },
    {
@@ -2688,164 +1314,21 @@
     },
     "page": "terminals",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         17
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "406898",
-      "R1C1\ndemo:\n~/src",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         119
-        ],
-        {
-         "outline": [
-          98,
-          160,
-          234
-         ],
-         "width": 7
-        }
-       ]
-      ]
-     ],
-     [
-      "235b37",
-      "R2C1\nLogs",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         17
-        ],
-        {
-         "fill": [
-          246,
-          97,
-          81
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "235b37",
-      "R2C1\na very\nlong…",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         17
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "3c3c44",
-      "R1C2\nnotes",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         17
-        ],
-        {
-         "fill": [
-          150,
-          150,
-          170
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "303438",
-      "Console",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         119,
-         17
-        ],
-        {
-         "fill": [
-          120,
-          130,
-          140
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 119, 17], {"fill": [87, 227, 137]}]]],
+     ["406898", "R1C1\ndemo:\n~/src", null, [["rectangle", [0, 0, 119, 119], {"outline": [98, 160, 234], "width": 7}]]],
+     ["235b37", "R2C1\nLogs", null, [["rectangle", [0, 0, 119, 17], {"fill": [246, 97, 81]}]]],
+     ["235b37", "R2C1\na very\nlong…", null, [["rectangle", [0, 0, 119, 17], {"fill": [87, 227, 137]}]]],
+     ["3c3c44", "R1C2\nnotes", null, [["rectangle", [0, 0, 119, 17], {"fill": [150, 150, 170]}]]],
+     ["303438", "Console", null, [["rectangle", [0, 0, 119, 17], {"fill": [120, 130, 140]}]]],
+     ["14141e", "", null]
     ]
    }
   ],
   "5x3": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -2878,81 +1361,21 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "00838f",
-      "Write the demo",
-      "robot"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["465a82", "MORE\n1/2", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["00838f", "Write the demo", "robot"],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -2990,89 +1413,26 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "28463c",
-      "TERM",
-      "terminal"
-     ],
-     [
-      "463c3c",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["28463c", "TERM", "terminal"],
+     ["463c3c", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -3105,118 +1465,21 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         10
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         71
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 4
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "cdab8f",
-      "",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 71, 10], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 71, 71], {"outline": [20, 20, 20], "width": 4}]]],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["cdab8f", "", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3254,125 +1517,26 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         10
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         71
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 4
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "cdab8f",
-      "",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 71, 10], {"fill": [87, 227, 137]}]]],
+     ["5a5a28", "…", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 71, 71], {"outline": [20, 20, 20], "width": 4}]]],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["cdab8f", "", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus RenameTerminal 12"
-    ],
+    "effects": ["gdbus RenameTerminal 12"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -3405,118 +1569,21 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         10
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         71
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 4
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "cdab8f",
-      "",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 71, 10], {"fill": [87, 227, 137]}]]],
+     ["5a5a28", "…", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 71, 71], {"outline": [20, 20, 20], "width": 4}]]],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["cdab8f", "", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3554,100 +1621,21 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         71
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 4
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "cdab8f",
-      "",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 71, 71], {"outline": [20, 20, 20], "width": 4}]]],
+     ["f8e45c", "", null],
+     ["00c83c", "OK!", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["cdab8f", "", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3685,127 +1673,26 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         10
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         71
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 4
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "cdab8f",
-      "",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 71, 10], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["5a5a28", "…", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 71, 71], {"outline": [20, 20, 20], "width": 4}]]],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["cdab8f", "", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals",
-     "gdbus SetTerminalColor 12 '#62a0ea'"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals", "gdbus SetTerminalColor 12 '#62a0ea'"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -3838,126 +1725,26 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         10
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         71
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 4
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "cdab8f",
-      "",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 71, 10], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["5a5a28", "…", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 71, 71], {"outline": [20, 20, 20], "width": 4}]]],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["cdab8f", "", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -3990,118 +1777,21 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         10
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         71
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 4
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "cdab8f",
-      "",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 71, 10], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 71, 71], {"outline": [20, 20, 20], "width": 4}]]],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["cdab8f", "", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -4139,127 +1829,26 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         10
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         71
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 4
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "cdab8f",
-      "",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 71, 10], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["5a5a28", "…", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 71, 71], {"outline": [20, 20, 20], "width": 4}]]],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["cdab8f", "", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals",
-     "gdbus SetTerminalColor 12 ''"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals", "gdbus SetTerminalColor 12 ''"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -4292,126 +1881,26 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         10
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         71
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 4
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "cdab8f",
-      "",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 71, 10], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["5a5a28", "…", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 71, 71], {"outline": [20, 20, 20], "width": 4}]]],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["cdab8f", "", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -4444,118 +1933,21 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         10
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         71
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 4
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "cdab8f",
-      "",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 71, 10], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 71, 71], {"outline": [20, 20, 20], "width": 4}]]],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["cdab8f", "", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -4593,199 +1985,28 @@
     },
     "page": "terminals",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         10
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "406898",
-      "R1C1\ndemo:\n~/src",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         71
-        ],
-        {
-         "outline": [
-          98,
-          160,
-          234
-         ],
-         "width": 4
-        }
-       ]
-      ]
-     ],
-     [
-      "235b37",
-      "R2C1\nLogs",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         10
-        ],
-        {
-         "fill": [
-          246,
-          97,
-          81
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "235b37",
-      "R2C1\na very\nlong…",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         10
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "3c3c44",
-      "R1C2\nnotes",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         10
-        ],
-        {
-         "fill": [
-          150,
-          150,
-          170
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "303438",
-      "Console",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         71,
-         10
-        ],
-        {
-         "fill": [
-          120,
-          130,
-          140
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 71, 10], {"fill": [87, 227, 137]}]]],
+     ["406898", "R1C1\ndemo:\n~/src", null, [["rectangle", [0, 0, 71, 71], {"outline": [98, 160, 234], "width": 4}]]],
+     ["235b37", "R2C1\nLogs", null, [["rectangle", [0, 0, 71, 10], {"fill": [246, 97, 81]}]]],
+     ["235b37", "R2C1\na very\nlong…", null, [["rectangle", [0, 0, 71, 10], {"fill": [87, 227, 137]}]]],
+     ["3c3c44", "R1C2\nnotes", null, [["rectangle", [0, 0, 71, 10], {"fill": [150, 150, 170]}]]],
+     ["303438", "Console", null, [["rectangle", [0, 0, 71, 10], {"fill": [120, 130, 140]}]]],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    }
   ],
   "8x4": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -4818,166 +2039,38 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "3c5a78",
-      "WKSP",
-      null
-     ],
-     [
-      "1e786e",
-      "RSRC",
-      "resources"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ],
-     [
-      "64325a",
-      "INFO",
-      "info"
-     ],
-     [
-      "28463c",
-      "TERM",
-      "terminal"
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "00838f",
-      "Write the demo",
-      "robot"
-     ],
-     [
-      "8c5a32",
-      "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "*\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["3c5a78", "WKSP", null],
+     ["1e786e", "RSRC", "resources"],
+     ["32466e", "SURV", "surveillance"],
+     ["64325a", "INFO", "info"],
+     ["28463c", "TERM", "terminal"],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["00838f", "Write the demo", "robot"],
+     ["8c5a32", "TODO 1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "*\n1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -5015,174 +2108,43 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "28463c",
-      "TERM",
-      "terminal"
-     ],
-     [
-      "463c3c",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["28463c", "TERM", "terminal"],
+     ["463c3c", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -5215,203 +2177,38 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         13
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         95
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 6
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "cdab8f",
-      "",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 95, 13], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 95, 95], {"outline": [20, 20, 20], "width": 6}]]],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["cdab8f", "", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -5449,210 +2246,43 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         13
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         95
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 6
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "cdab8f",
-      "",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 95, 13], {"fill": [87, 227, 137]}]]],
+     ["5a5a28", "…", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 95, 95], {"outline": [20, 20, 20], "width": 6}]]],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["cdab8f", "", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus RenameTerminal 12"
-    ],
+    "effects": ["gdbus RenameTerminal 12"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -5685,203 +2315,38 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         13
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         95
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 6
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "cdab8f",
-      "",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 95, 13], {"fill": [87, 227, 137]}]]],
+     ["5a5a28", "…", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 95, 95], {"outline": [20, 20, 20], "width": 6}]]],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["cdab8f", "", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -5919,185 +2384,38 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         95
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 6
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 95, 95], {"outline": [20, 20, 20], "width": 6}]]],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["00c83c", "OK!", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -6135,212 +2453,43 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         13
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         95
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 6
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "cdab8f",
-      "",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 95, 13], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["5a5a28", "…", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 95, 95], {"outline": [20, 20, 20], "width": 6}]]],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["cdab8f", "", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals",
-     "gdbus SetTerminalColor 12 '#62a0ea'"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals", "gdbus SetTerminalColor 12 '#62a0ea'"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -6373,211 +2522,43 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         13
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         95
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 6
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "cdab8f",
-      "",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 95, 13], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["5a5a28", "…", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 95, 95], {"outline": [20, 20, 20], "width": 6}]]],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["cdab8f", "", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -6610,203 +2591,38 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         13
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         95
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 6
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "cdab8f",
-      "",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 95, 13], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 95, 95], {"outline": [20, 20, 20], "width": 6}]]],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["cdab8f", "", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -6844,212 +2660,43 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         13
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         95
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 6
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "cdab8f",
-      "",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 95, 13], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["5a5a28", "…", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 95, 95], {"outline": [20, 20, 20], "width": 6}]]],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["cdab8f", "", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals",
-     "gdbus SetTerminalColor 12 ''"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals", "gdbus SetTerminalColor 12 ''"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -7082,211 +2729,43 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         13
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         95
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 6
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "cdab8f",
-      "",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 95, 13], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["5a5a28", "…", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 95, 95], {"outline": [20, 20, 20], "width": 6}]]],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["cdab8f", "", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus GetWorkspaces",
-     "gdbus ListTerminals"
-    ],
+    "effects": ["gdbus GetWorkspaces", "gdbus ListTerminals"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -7319,203 +2798,38 @@
     },
     "page": "terminal_menu",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         13
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "785a1e",
-      "RENAME",
-      null
-     ],
-     [
-      "3c3c46",
-      "NO\nCOLOR",
-      null
-     ],
-     [
-      "62a0ea",
-      "",
-      null
-     ],
-     [
-      "57e389",
-      "",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         95
-        ],
-        {
-         "outline": [
-          20,
-          20,
-          20
-         ],
-         "width": 6
-        }
-       ]
-      ]
-     ],
-     [
-      "f8e45c",
-      "",
-      null
-     ],
-     [
-      "ffa348",
-      "",
-      null
-     ],
-     [
-      "f66151",
-      "",
-      null
-     ],
-     [
-      "c061cb",
-      "",
-      null
-     ],
-     [
-      "cdab8f",
-      "",
-      null
-     ],
-     [
-      "ffffff",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 95, 13], {"fill": [87, 227, 137]}]]],
+     ["785a1e", "RENAME", null],
+     ["3c3c46", "NO\nCOLOR", null],
+     ["62a0ea", "", null],
+     ["57e389", "", null, [["rectangle", [0, 0, 95, 95], {"outline": [20, 20, 20], "width": 6}]]],
+     ["f8e45c", "", null],
+     ["ffa348", "", null],
+     ["f66151", "", null],
+     ["c061cb", "", null],
+     ["cdab8f", "", null],
+     ["ffffff", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -7553,275 +2867,38 @@
     },
     "page": "terminals",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "27405e",
-      "R1C1\nBuild",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         13
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "406898",
-      "R1C1\ndemo:\n~/src",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         95
-        ],
-        {
-         "outline": [
-          98,
-          160,
-          234
-         ],
-         "width": 6
-        }
-       ]
-      ]
-     ],
-     [
-      "235b37",
-      "R2C1\nLogs",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         13
-        ],
-        {
-         "fill": [
-          246,
-          97,
-          81
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "235b37",
-      "R2C1\na very\nlong…",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         13
-        ],
-        {
-         "fill": [
-          87,
-          227,
-          137
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "3c3c44",
-      "R1C2\nnotes",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         13
-        ],
-        {
-         "fill": [
-          150,
-          150,
-          170
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "303438",
-      "Console",
-      null,
-      [
-       [
-        "rectangle",
-        [
-         0,
-         0,
-         95,
-         13
-        ],
-        {
-         "fill": [
-          120,
-          130,
-          140
-         ]
-        }
-       ]
-      ]
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["27405e", "R1C1\nBuild", null, [["rectangle", [0, 0, 95, 13], {"fill": [87, 227, 137]}]]],
+     ["406898", "R1C1\ndemo:\n~/src", null, [["rectangle", [0, 0, 95, 95], {"outline": [98, 160, 234], "width": 6}]]],
+     ["235b37", "R2C1\nLogs", null, [["rectangle", [0, 0, 95, 13], {"fill": [246, 97, 81]}]]],
+     ["235b37", "R2C1\na very\nlong…", null, [["rectangle", [0, 0, 95, 13], {"fill": [87, 227, 137]}]]],
+     ["3c3c44", "R1C2\nnotes", null, [["rectangle", [0, 0, 95, 13], {"fill": [150, 150, 170]}]]],
+     ["303438", "Console", null, [["rectangle", [0, 0, 95, 13], {"fill": [120, 130, 140]}]]],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    }
   ]

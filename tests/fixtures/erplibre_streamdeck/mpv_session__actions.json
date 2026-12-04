@@ -4,9 +4,7 @@
   "3x2": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -39,36 +37,12 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "465a82",
-      "MORE\n1/7",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["465a82", "MORE\n1/7", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -106,36 +80,12 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "Demo\nstream", null]
     ]
    },
    {
@@ -173,43 +123,17 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["5a5a28", "…", null],
+     ["b40000", "QUIT", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "Demo\nstream", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus MpvSendCommand 1 play_pause"
-    ],
+    "effects": ["gdbus MpvSendCommand 1 play_pause"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -242,36 +166,12 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["5a5a28", "…", null],
+     ["b40000", "QUIT", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "Demo\nstream", null]
     ]
    },
    {
@@ -309,36 +209,12 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["642828", "MIC\nN/A", null],
+     ["00c83c", "OK!", null],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -376,36 +252,12 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "Demo\nstream", null]
     ]
    },
    {
@@ -443,43 +295,17 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["5a5a28", "…", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "Demo\nstream", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus MpvSendCommand 1 quit"
-    ],
+    "effects": ["gdbus MpvSendCommand 1 quit"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -512,36 +338,12 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["5a5a28", "…", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "Demo\nstream", null]
     ]
    },
    {
@@ -579,36 +381,12 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["00c83c", "OK!", null]
     ]
    },
    {
@@ -646,36 +424,12 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "Demo\nstream", null]
     ]
    },
    {
@@ -713,43 +467,17 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["5a5a28", "…", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "Demo\nstream", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus MpvSendCommand 1 vol_down"
-    ],
+    "effects": ["gdbus MpvSendCommand 1 vol_down"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -782,36 +510,12 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["5a5a28", "…", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "Demo\nstream", null]
     ]
    },
    {
@@ -849,36 +553,12 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ]
+     ["00c83c", "OK!", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "Demo\nstream", null]
     ]
    },
    {
@@ -916,36 +596,12 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "Demo\nstream", null]
     ]
    },
    {
@@ -983,43 +639,17 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["2864b4", "VOL\n−", null],
+     ["5a5a28", "…", null],
+     ["14141e", "Demo\nstream", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus MpvSendCommand 1 vol_up"
-    ],
+    "effects": ["gdbus MpvSendCommand 1 vol_up"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1052,36 +682,12 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["2864b4", "VOL\n−", null],
+     ["5a5a28", "…", null],
+     ["14141e", "Demo\nstream", null]
     ]
    },
    {
@@ -1119,45 +725,19 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["00c83c", "OK!", null],
+     ["b40000", "QUIT", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null]
     ]
    }
   ],
   "4x2": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1190,46 +770,14 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "465a82",
-      "MORE\n1/5",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["465a82", "MORE\n1/5", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -1267,46 +815,14 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1344,53 +860,19 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["5a5a28", "…", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus MpvSendCommand 1 play_pause"
-    ],
+    "effects": ["gdbus MpvSendCommand 1 play_pause"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1423,46 +905,14 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["5a5a28", "…", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1500,46 +950,14 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/5",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["465a82", "MORE\n1/5", null],
+     ["642828", "MIC\nN/A", null],
+     ["00c83c", "OK!", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -1577,46 +995,14 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1654,53 +1040,19 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["5a5a28", "…", null],
+     ["14141e", "Demo\nstream", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus MpvSendCommand 1 quit"
-    ],
+    "effects": ["gdbus MpvSendCommand 1 quit"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1733,46 +1085,14 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["5a5a28", "…", null],
+     ["14141e", "Demo\nstream", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1810,46 +1130,14 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["00c83c", "OK!", null],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -1887,46 +1175,14 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1964,53 +1220,19 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["5a5a28", "…", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus MpvSendCommand 1 vol_down"
-    ],
+    "effects": ["gdbus MpvSendCommand 1 vol_down"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -2043,46 +1265,14 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["5a5a28", "…", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2120,46 +1310,14 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["00c83c", "OK!", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2197,46 +1355,14 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2274,53 +1400,19 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["2864b4", "VOL\n−", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus MpvSendCommand 1 vol_up"
-    ],
+    "effects": ["gdbus MpvSendCommand 1 vol_up"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -2353,46 +1445,14 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["2864b4", "VOL\n−", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2430,55 +1490,21 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["00c83c", "OK!", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null]
     ]
    }
   ],
   "5x3": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -2511,81 +1537,21 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "00838f",
-      "Write the demo",
-      "robot"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["465a82", "MORE\n1/2", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["00838f", "Write the demo", "robot"],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -2623,81 +1589,21 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2735,88 +1641,26 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["5a5a28", "…", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus MpvSendCommand 1 play_pause"
-    ],
+    "effects": ["gdbus MpvSendCommand 1 play_pause"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -2849,81 +1693,21 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["5a5a28", "…", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2961,81 +1745,21 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "00838f",
-      "Write the demo",
-      "robot"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["00c83c", "OK!", null],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["465a82", "MORE\n1/2", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["00838f", "Write the demo", "robot"],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -3073,81 +1797,21 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3185,88 +1849,26 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["5a5a28", "…", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus MpvSendCommand 1 quit"
-    ],
+    "effects": ["gdbus MpvSendCommand 1 quit"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -3299,81 +1901,21 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["5a5a28", "…", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3411,81 +1953,21 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "00838f",
-      "Write the demo",
-      "robot"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["00c83c", "OK!", null],
+     ["70484c", "TODO", null],
+     ["465a82", "MORE\n1/2", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["00838f", "Write the demo", "robot"],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -3523,81 +2005,21 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3635,88 +2057,26 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus MpvSendCommand 1 vol_down"
-    ],
+    "effects": ["gdbus MpvSendCommand 1 vol_down"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -3749,81 +2109,21 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3861,81 +2161,21 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["00c83c", "OK!", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3973,81 +2213,21 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -4085,88 +2265,26 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus MpvSendCommand 1 vol_up"
-    ],
+    "effects": ["gdbus MpvSendCommand 1 vol_up"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -4199,81 +2317,21 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -4311,90 +2369,28 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["00c83c", "OK!", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    }
   ],
   "8x4": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -4427,166 +2423,38 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "3c5a78",
-      "WKSP",
-      null
-     ],
-     [
-      "1e786e",
-      "RSRC",
-      "resources"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ],
-     [
-      "64325a",
-      "INFO",
-      "info"
-     ],
-     [
-      "28463c",
-      "TERM",
-      "terminal"
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "00838f",
-      "Write the demo",
-      "robot"
-     ],
-     [
-      "8c5a32",
-      "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "*\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["3c5a78", "WKSP", null],
+     ["1e786e", "RSRC", "resources"],
+     ["32466e", "SURV", "surveillance"],
+     ["64325a", "INFO", "info"],
+     ["28463c", "TERM", "terminal"],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["00838f", "Write the demo", "robot"],
+     ["8c5a32", "TODO 1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "*\n1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -4624,166 +2492,38 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -4821,173 +2561,43 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["5a5a28", "…", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus MpvSendCommand 1 play_pause"
-    ],
+    "effects": ["gdbus MpvSendCommand 1 play_pause"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -5020,166 +2630,38 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["5a5a28", "…", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -5217,166 +2699,38 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "1e786e",
-      "RSRC",
-      "resources"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ],
-     [
-      "64325a",
-      "INFO",
-      "info"
-     ],
-     [
-      "28463c",
-      "TERM",
-      "terminal"
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "00838f",
-      "Write the demo",
-      "robot"
-     ],
-     [
-      "8c5a32",
-      "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "*\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["00c83c", "OK!", null],
+     ["1e786e", "RSRC", "resources"],
+     ["32466e", "SURV", "surveillance"],
+     ["64325a", "INFO", "info"],
+     ["28463c", "TERM", "terminal"],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["00838f", "Write the demo", "robot"],
+     ["8c5a32", "TODO 1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "*\n1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -5414,166 +2768,38 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -5611,173 +2837,43 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["5a5a28", "…", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus MpvSendCommand 1 quit"
-    ],
+    "effects": ["gdbus MpvSendCommand 1 quit"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -5810,166 +2906,38 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["5a5a28", "…", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -6007,166 +2975,38 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "3c5a78",
-      "WKSP",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ],
-     [
-      "64325a",
-      "INFO",
-      "info"
-     ],
-     [
-      "28463c",
-      "TERM",
-      "terminal"
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "00838f",
-      "Write the demo",
-      "robot"
-     ],
-     [
-      "8c5a32",
-      "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "*\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["3c5a78", "WKSP", null],
+     ["00c83c", "OK!", null],
+     ["32466e", "SURV", "surveillance"],
+     ["64325a", "INFO", "info"],
+     ["28463c", "TERM", "terminal"],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["00838f", "Write the demo", "robot"],
+     ["8c5a32", "TODO 1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "*\n1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -6204,166 +3044,38 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -6401,173 +3113,43 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus MpvSendCommand 1 vol_down"
-    ],
+    "effects": ["gdbus MpvSendCommand 1 vol_down"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -6600,166 +3182,38 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -6797,166 +3251,38 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["00c83c", "OK!", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -6994,166 +3320,38 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n+",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["2864b4", "VOL\n+", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -7191,173 +3389,43 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus MpvSendCommand 1 vol_up"
-    ],
+    "effects": ["gdbus MpvSendCommand 1 vol_up"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -7390,166 +3458,38 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "2864b4",
-      "PLAY\nPAUSE",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "2864b4",
-      "VOL\n−",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["2864b4", "PLAY\nPAUSE", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["2864b4", "VOL\n−", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -7587,166 +3527,38 @@
     },
     "page": "mpv_session",
     "screen": [
-     [
-      "0050a0",
-      "BACK",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "b40000",
-      "QUIT",
-      null
-     ],
-     [
-      "14141e",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "BACK", null],
+     ["00c83c", "OK!", null],
+     ["b40000", "QUIT", null],
+     ["14141e", "Demo\nstream", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    }
   ]

@@ -4,42 +4,16 @@
   "3x2": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {},
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "465a82",
-      "MORE\n1/7",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["465a82", "MORE\n1/7", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -48,36 +22,12 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "26262e",
-      "SHELL EXT\n…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["26262e", "SHELL EXT\n…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -90,36 +40,12 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "78461e",
-      "DISABLE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["78461e", "DISABLE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -128,77 +54,26 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "b40000",
-      "DISABLE\nSURE?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["b40000", "DISABLE\nSURE?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca",
-     "gnome-extensions list --details"
-    ],
+    "effects": ["gnome-extensions info erplibre-home@technolibre.ca", "gnome-extensions list --details"],
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "78461e",
-      "DISABLE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["78461e", "DISABLE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -207,36 +82,12 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "b40000",
-      "DISABLE\nSURE?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["b40000", "DISABLE\nSURE?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -245,77 +96,26 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gnome-extensions disable erplibre-home@technolibre.ca",
-     "gnome-extensions list --details"
-    ],
+    "effects": ["gnome-extensions disable erplibre-home@technolibre.ca", "gnome-extensions list --details"],
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -324,36 +124,12 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null]
     ]
    },
    {
@@ -362,129 +138,44 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "4b4b52",
-      "ERPLibre\nHome\nOFF",
-      null
-     ],
-     [
-      "1e6e32",
-      "ENABLE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["4b4b52", "ERPLibre\nHome\nOFF", null],
+     ["1e6e32", "ENABLE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca",
-     "gnome-extensions list --details"
-    ],
+    "effects": ["gnome-extensions info erplibre-home@technolibre.ca", "gnome-extensions list --details"],
     "files": {},
     "page": "info_extensions",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "Demo\nClock\nON",
-      null
-     ],
-     [
-      "4b4b52",
-      "Demo\nPanel\nOFF",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "Demo\nClock\nON", null],
+     ["4b4b52", "Demo\nPanel\nOFF", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    }
   ],
   "4x2": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {},
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "465a82",
-      "MORE\n1/5",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["465a82", "MORE\n1/5", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -493,46 +184,14 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "26262e",
-      "SHELL EXT\n…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["26262e", "SHELL EXT\n…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -545,46 +204,14 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "78461e",
-      "DISABLE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["78461e", "DISABLE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -593,97 +220,30 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "b40000",
-      "DISABLE\nSURE?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["b40000", "DISABLE\nSURE?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca",
-     "gnome-extensions list --details"
-    ],
+    "effects": ["gnome-extensions info erplibre-home@technolibre.ca", "gnome-extensions list --details"],
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "78461e",
-      "DISABLE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["78461e", "DISABLE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -692,46 +252,14 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "b40000",
-      "DISABLE\nSURE?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["b40000", "DISABLE\nSURE?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -740,97 +268,30 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gnome-extensions disable erplibre-home@technolibre.ca",
-     "gnome-extensions list --details"
-    ],
+    "effects": ["gnome-extensions disable erplibre-home@technolibre.ca", "gnome-extensions list --details"],
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -839,46 +300,14 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -887,184 +316,55 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "4b4b52",
-      "ERPLibre\nHome\nOFF",
-      null
-     ],
-     [
-      "1e6e32",
-      "ENABLE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["4b4b52", "ERPLibre\nHome\nOFF", null],
+     ["1e6e32", "ENABLE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca",
-     "gnome-extensions list --details"
-    ],
+    "effects": ["gnome-extensions info erplibre-home@technolibre.ca", "gnome-extensions list --details"],
     "files": {},
     "page": "info_extensions",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "Demo\nClock\nON",
-      null
-     ],
-     [
-      "4b4b52",
-      "Demo\nPanel\nOFF",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "Demo\nClock\nON", null],
+     ["4b4b52", "Demo\nPanel\nOFF", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    }
   ],
   "5x3": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {},
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["465a82", "MORE\n1/2", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -1073,81 +373,21 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "26262e",
-      "SHELL EXT\n…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["26262e", "SHELL EXT\n…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1160,81 +400,21 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "78461e",
-      "DISABLE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["78461e", "DISABLE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1243,167 +423,44 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "b40000",
-      "DISABLE\nSURE?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["b40000", "DISABLE\nSURE?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca",
-     "gnome-extensions list --details"
-    ],
+    "effects": ["gnome-extensions info erplibre-home@technolibre.ca", "gnome-extensions list --details"],
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "78461e",
-      "DISABLE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["78461e", "DISABLE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1412,81 +469,21 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "b40000",
-      "DISABLE\nSURE?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["b40000", "DISABLE\nSURE?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1495,167 +492,44 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gnome-extensions disable erplibre-home@technolibre.ca",
-     "gnome-extensions list --details"
-    ],
+    "effects": ["gnome-extensions disable erplibre-home@technolibre.ca", "gnome-extensions list --details"],
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1664,81 +538,21 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1747,339 +561,86 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "4b4b52",
-      "ERPLibre\nHome\nOFF",
-      null
-     ],
-     [
-      "1e6e32",
-      "ENABLE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["4b4b52", "ERPLibre\nHome\nOFF", null],
+     ["1e6e32", "ENABLE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca",
-     "gnome-extensions list --details"
-    ],
+    "effects": ["gnome-extensions info erplibre-home@technolibre.ca", "gnome-extensions list --details"],
     "files": {},
     "page": "info_extensions",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "Demo\nClock\nON",
-      null
-     ],
-     [
-      "4b4b52",
-      "Demo\nPanel\nOFF",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "Demo\nClock\nON", null],
+     ["4b4b52", "Demo\nPanel\nOFF", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    }
   ],
   "8x4": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {},
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "3c5a78",
-      "WKSP",
-      null
-     ],
-     [
-      "1e786e",
-      "RSRC",
-      "resources"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ],
-     [
-      "64325a",
-      "INFO",
-      "info"
-     ],
-     [
-      "28463c",
-      "TERM",
-      "terminal"
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["3c5a78", "WKSP", null],
+     ["1e786e", "RSRC", "resources"],
+     ["32466e", "SURV", "surveillance"],
+     ["64325a", "INFO", "info"],
+     ["28463c", "TERM", "terminal"],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2088,166 +649,38 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "26262e",
-      "SHELL EXT\n…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["26262e", "SHELL EXT\n…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2260,166 +693,38 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "78461e",
-      "DISABLE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["78461e", "DISABLE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2428,337 +733,78 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "b40000",
-      "DISABLE\nSURE?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["b40000", "DISABLE\nSURE?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca",
-     "gnome-extensions list --details"
-    ],
+    "effects": ["gnome-extensions info erplibre-home@technolibre.ca", "gnome-extensions list --details"],
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "78461e",
-      "DISABLE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["78461e", "DISABLE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2767,166 +813,38 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "b40000",
-      "DISABLE\nSURE?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["b40000", "DISABLE\nSURE?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2935,337 +853,78 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gnome-extensions disable erplibre-home@technolibre.ca",
-     "gnome-extensions list --details"
-    ],
+    "effects": ["gnome-extensions disable erplibre-home@technolibre.ca", "gnome-extensions list --details"],
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "ERPLibre\nHome\nON",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "ERPLibre\nHome\nON", null],
+     ["5a5a28", "…", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3274,166 +933,38 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -3442,337 +973,78 @@
     "files": {},
     "page": "info_extension",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "4b4b52",
-      "ERPLibre\nHome\nOFF",
-      null
-     ],
-     [
-      "1e6e32",
-      "ENABLE",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["4b4b52", "ERPLibre\nHome\nOFF", null],
+     ["1e6e32", "ENABLE", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca",
-     "gnome-extensions list --details"
-    ],
+    "effects": ["gnome-extensions info erplibre-home@technolibre.ca", "gnome-extensions list --details"],
     "files": {},
     "page": "info_extensions",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "193728",
-      "Demo\nClock\nON",
-      null
-     ],
-     [
-      "4b4b52",
-      "Demo\nPanel\nOFF",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["193728", "Demo\nClock\nON", null],
+     ["4b4b52", "Demo\nPanel\nOFF", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    }
   ]

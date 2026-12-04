@@ -231,6 +231,10 @@ version that matters to ERPLibre and the GNOME extension is the one of
   interpreter of the tests that run the real Stream Deck library.
 
 ### Changed
+- The goldens of `tests/fixtures/erplibre_streamdeck/` put each key of
+  a screen and each list that fits in 100 characters on one line,
+  through `streamdeck_stubs.golden_dumps`: 2.3 MB instead of 3.8 MB,
+  same content.
 - The TODO home key is a red grey (`colors.TODO_TITLE`), no longer the
   brown of the TIMER key beside it.
 - The doctor's repairs are reached from the Surveillance page, the one

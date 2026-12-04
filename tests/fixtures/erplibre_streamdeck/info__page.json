@@ -4,42 +4,16 @@
   "3x2": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {},
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "465a82",
-      "MORE\n1/7",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["465a82", "MORE\n1/7", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -48,36 +22,12 @@
     "files": {},
     "page": "info",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "26262e",
-      "DECK\n…",
-      null
-     ],
-     [
-      "26262e",
-      "EXT\n…",
-      null
-     ],
-     [
-      "26262e",
-      "SHELL EXT\n…",
-      null
-     ],
-     [
-      "26262e",
-      "ERPLIBRE\n…",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/3",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["26262e", "DECK\n…", null],
+     ["26262e", "EXT\n…", null],
+     ["26262e", "SHELL EXT\n…", null],
+     ["26262e", "ERPLIBRE\n…", null],
+     ["465a82", "MORE\n1/3", null]
     ]
    },
    {
@@ -90,77 +40,26 @@
     "files": {},
     "page": "info",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.11\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
-      null
-     ],
-     [
-      "193728",
-      "SHELL EXT\n2 ON\n1 OFF",
-      null
-     ],
-     [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/3",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["2d3246", "DECK 1.11\nabc1234\nHOT", null],
+     ["193728", "EXT\nON\nv3 c1.10", null],
+     ["193728", "SHELL EXT\n2 ON\n1 OFF", null],
+     ["2d3246", "ERPLIBRE\n0.42.0\nODOO 17.0", null],
+     ["465a82", "MORE\n1/3", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca",
-     "gnome-extensions list --details"
-    ],
+    "effects": ["gnome-extensions info erplibre-home@technolibre.ca", "gnome-extensions list --details"],
     "files": {},
     "page": "info",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.11\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
-      null
-     ],
-     [
-      "193728",
-      "SHELL EXT\n2 ON\n1 OFF",
-      null
-     ],
-     [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/3",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["2d3246", "DECK 1.11\nabc1234\nHOT", null],
+     ["193728", "EXT\nON\nv3 c1.10", null],
+     ["193728", "SHELL EXT\n2 ON\n1 OFF", null],
+     ["2d3246", "ERPLIBRE\n0.42.0\nODOO 17.0", null],
+     ["465a82", "MORE\n1/3", null]
     ]
    },
    {
@@ -169,36 +68,12 @@
     "files": {},
     "page": "info",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.11\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
-      null
-     ],
-     [
-      "193728",
-      "SHELL EXT\n2 ON\n1 OFF",
-      null
-     ],
-     [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/3",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["2d3246", "DECK 1.11\nabc1234\nHOT", null],
+     ["193728", "EXT\nON\nv3 c1.10", null],
+     ["193728", "SHELL EXT\n2 ON\n1 OFF", null],
+     ["2d3246", "ERPLIBRE\n0.42.0\nODOO 17.0", null],
+     ["465a82", "MORE\n1/3", null]
     ]
    },
    {
@@ -207,36 +82,12 @@
     "files": {},
     "page": "info",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/3",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["2d3246", "GNOME\n47.3\nWAYLAND", null],
+     ["2d3246", "KERNEL\n6.1.0-99", null],
+     ["2d3246", "UPTIME\n2d 7h", null],
+     ["2d3246", "LOAD\n0.52\n4 CPU", null],
+     ["465a82", "MORE\n2/3", null]
     ]
    },
    {
@@ -245,36 +96,12 @@
     "files": {},
     "page": "info",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "d77800",
-      "PROBLEMS\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n3/3",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["d77800", "PROBLEMS\n1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["465a82", "MORE\n3/3", null]
     ]
    },
    {
@@ -283,36 +110,12 @@
     "files": {},
     "page": "surveillance",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "26262e",
-      "EXT",
-      null
-     ],
-     [
-      "26262e",
-      "TRACKER",
-      null
-     ],
-     [
-      "26262e",
-      "SERVICE",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/3",
-      null
-     ],
-     [
-      "3c4682",
-      "HIST",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["26262e", "EXT", null],
+     ["26262e", "TRACKER", null],
+     ["26262e", "SERVICE", null],
+     ["465a82", "MORE\n1/3", null],
+     ["3c4682", "HIST", null]
     ]
    },
    {
@@ -321,88 +124,30 @@
     "files": {},
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "465a82",
-      "MORE\n1/7",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "d77800",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["465a82", "MORE\n1/7", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["d77800", "SURV", "surveillance"]
     ]
    }
   ],
   "4x2": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {},
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "465a82",
-      "MORE\n1/5",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["465a82", "MORE\n1/5", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -411,46 +156,14 @@
     "files": {},
     "page": "info",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "26262e",
-      "DECK\n…",
-      null
-     ],
-     [
-      "26262e",
-      "EXT\n…",
-      null
-     ],
-     [
-      "26262e",
-      "SHELL EXT\n…",
-      null
-     ],
-     [
-      "26262e",
-      "ERPLIBRE\n…",
-      null
-     ],
-     [
-      "26262e",
-      "GNOME\n…",
-      null
-     ],
-     [
-      "26262e",
-      "KERNEL\n…",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["26262e", "DECK\n…", null],
+     ["26262e", "EXT\n…", null],
+     ["26262e", "SHELL EXT\n…", null],
+     ["26262e", "ERPLIBRE\n…", null],
+     ["26262e", "GNOME\n…", null],
+     ["26262e", "KERNEL\n…", null],
+     ["465a82", "MORE\n1/2", null]
     ]
    },
    {
@@ -463,97 +176,30 @@
     "files": {},
     "page": "info",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.11\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
-      null
-     ],
-     [
-      "193728",
-      "SHELL EXT\n2 ON\n1 OFF",
-      null
-     ],
-     [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["2d3246", "DECK 1.11\nabc1234\nHOT", null],
+     ["193728", "EXT\nON\nv3 c1.10", null],
+     ["193728", "SHELL EXT\n2 ON\n1 OFF", null],
+     ["2d3246", "ERPLIBRE\n0.42.0\nODOO 17.0", null],
+     ["2d3246", "GNOME\n47.3\nWAYLAND", null],
+     ["2d3246", "KERNEL\n6.1.0-99", null],
+     ["465a82", "MORE\n1/2", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca",
-     "gnome-extensions list --details"
-    ],
+    "effects": ["gnome-extensions info erplibre-home@technolibre.ca", "gnome-extensions list --details"],
     "files": {},
     "page": "info",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.11\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
-      null
-     ],
-     [
-      "193728",
-      "SHELL EXT\n2 ON\n1 OFF",
-      null
-     ],
-     [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["2d3246", "DECK 1.11\nabc1234\nHOT", null],
+     ["193728", "EXT\nON\nv3 c1.10", null],
+     ["193728", "SHELL EXT\n2 ON\n1 OFF", null],
+     ["2d3246", "ERPLIBRE\n0.42.0\nODOO 17.0", null],
+     ["2d3246", "GNOME\n47.3\nWAYLAND", null],
+     ["2d3246", "KERNEL\n6.1.0-99", null],
+     ["465a82", "MORE\n1/2", null]
     ]
    },
    {
@@ -562,46 +208,14 @@
     "files": {},
     "page": "info",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.11\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
-      null
-     ],
-     [
-      "193728",
-      "SHELL EXT\n2 ON\n1 OFF",
-      null
-     ],
-     [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["2d3246", "DECK 1.11\nabc1234\nHOT", null],
+     ["193728", "EXT\nON\nv3 c1.10", null],
+     ["193728", "SHELL EXT\n2 ON\n1 OFF", null],
+     ["2d3246", "ERPLIBRE\n0.42.0\nODOO 17.0", null],
+     ["2d3246", "GNOME\n47.3\nWAYLAND", null],
+     ["2d3246", "KERNEL\n6.1.0-99", null],
+     ["465a82", "MORE\n1/2", null]
     ]
    },
    {
@@ -610,46 +224,14 @@
     "files": {},
     "page": "info",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
-      null
-     ],
-     [
-      "d77800",
-      "PROBLEMS\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n2/2",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["2d3246", "UPTIME\n2d 7h", null],
+     ["2d3246", "LOAD\n0.52\n4 CPU", null],
+     ["d77800", "PROBLEMS\n1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["465a82", "MORE\n2/2", null]
     ]
    },
    {
@@ -658,46 +240,14 @@
     "files": {},
     "page": "surveillance",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "26262e",
-      "EXT",
-      null
-     ],
-     [
-      "26262e",
-      "TRACKER",
-      null
-     ],
-     [
-      "26262e",
-      "SERVICE",
-      null
-     ],
-     [
-      "26262e",
-      "CONFIG",
-      null
-     ],
-     [
-      "26262e",
-      "TOOLS",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ],
-     [
-      "3c4682",
-      "HIST",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["26262e", "EXT", null],
+     ["26262e", "TRACKER", null],
+     ["26262e", "SERVICE", null],
+     ["26262e", "CONFIG", null],
+     ["26262e", "TOOLS", null],
+     ["465a82", "MORE\n1/2", null],
+     ["3c4682", "HIST", null]
     ]
    },
    {
@@ -706,133 +256,39 @@
     "files": {},
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "465a82",
-      "MORE\n1/5",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "d77800",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["465a82", "MORE\n1/5", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["d77800", "SURV", "surveillance"]
     ]
    }
   ],
   "5x3": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {},
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["465a82", "MORE\n1/2", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -841,81 +297,21 @@
     "files": {},
     "page": "info",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "26262e",
-      "DECK\n…",
-      null
-     ],
-     [
-      "26262e",
-      "EXT\n…",
-      null
-     ],
-     [
-      "26262e",
-      "SHELL EXT\n…",
-      null
-     ],
-     [
-      "26262e",
-      "ERPLIBRE\n…",
-      null
-     ],
-     [
-      "26262e",
-      "GNOME\n…",
-      null
-     ],
-     [
-      "26262e",
-      "KERNEL\n…",
-      null
-     ],
-     [
-      "26262e",
-      "UPTIME\n…",
-      null
-     ],
-     [
-      "26262e",
-      "LOAD\n…",
-      null
-     ],
-     [
-      "193728",
-      "PROBLEMS\n0",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["26262e", "DECK\n…", null],
+     ["26262e", "EXT\n…", null],
+     ["26262e", "SHELL EXT\n…", null],
+     ["26262e", "ERPLIBRE\n…", null],
+     ["26262e", "GNOME\n…", null],
+     ["26262e", "KERNEL\n…", null],
+     ["26262e", "UPTIME\n…", null],
+     ["26262e", "LOAD\n…", null],
+     ["193728", "PROBLEMS\n0", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -928,167 +324,44 @@
     "files": {},
     "page": "info",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.11\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
-      null
-     ],
-     [
-      "193728",
-      "SHELL EXT\n2 ON\n1 OFF",
-      null
-     ],
-     [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
-      null
-     ],
-     [
-      "193728",
-      "PROBLEMS\n0",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["2d3246", "DECK 1.11\nabc1234\nHOT", null],
+     ["193728", "EXT\nON\nv3 c1.10", null],
+     ["193728", "SHELL EXT\n2 ON\n1 OFF", null],
+     ["2d3246", "ERPLIBRE\n0.42.0\nODOO 17.0", null],
+     ["2d3246", "GNOME\n47.3\nWAYLAND", null],
+     ["2d3246", "KERNEL\n6.1.0-99", null],
+     ["2d3246", "UPTIME\n2d 7h", null],
+     ["2d3246", "LOAD\n0.52\n4 CPU", null],
+     ["193728", "PROBLEMS\n0", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca",
-     "gnome-extensions list --details"
-    ],
+    "effects": ["gnome-extensions info erplibre-home@technolibre.ca", "gnome-extensions list --details"],
     "files": {},
     "page": "info",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.11\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
-      null
-     ],
-     [
-      "193728",
-      "SHELL EXT\n2 ON\n1 OFF",
-      null
-     ],
-     [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
-      null
-     ],
-     [
-      "d77800",
-      "PROBLEMS\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["2d3246", "DECK 1.11\nabc1234\nHOT", null],
+     ["193728", "EXT\nON\nv3 c1.10", null],
+     ["193728", "SHELL EXT\n2 ON\n1 OFF", null],
+     ["2d3246", "ERPLIBRE\n0.42.0\nODOO 17.0", null],
+     ["2d3246", "GNOME\n47.3\nWAYLAND", null],
+     ["2d3246", "KERNEL\n6.1.0-99", null],
+     ["2d3246", "UPTIME\n2d 7h", null],
+     ["2d3246", "LOAD\n0.52\n4 CPU", null],
+     ["d77800", "PROBLEMS\n1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1097,81 +370,21 @@
     "files": {},
     "page": "info",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.11\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
-      null
-     ],
-     [
-      "193728",
-      "SHELL EXT\n2 ON\n1 OFF",
-      null
-     ],
-     [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
-      null
-     ],
-     [
-      "d77800",
-      "PROBLEMS\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["2d3246", "DECK 1.11\nabc1234\nHOT", null],
+     ["193728", "EXT\nON\nv3 c1.10", null],
+     ["193728", "SHELL EXT\n2 ON\n1 OFF", null],
+     ["2d3246", "ERPLIBRE\n0.42.0\nODOO 17.0", null],
+     ["2d3246", "GNOME\n47.3\nWAYLAND", null],
+     ["2d3246", "KERNEL\n6.1.0-99", null],
+     ["2d3246", "UPTIME\n2d 7h", null],
+     ["2d3246", "LOAD\n0.52\n4 CPU", null],
+     ["d77800", "PROBLEMS\n1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1180,81 +393,21 @@
     "files": {},
     "page": "surveillance",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "26262e",
-      "EXT",
-      null
-     ],
-     [
-      "26262e",
-      "TRACKER",
-      null
-     ],
-     [
-      "26262e",
-      "SERVICE",
-      null
-     ],
-     [
-      "26262e",
-      "CONFIG",
-      null
-     ],
-     [
-      "26262e",
-      "TOOLS",
-      null
-     ],
-     [
-      "26262e",
-      "TRANSL",
-      null
-     ],
-     [
-      "26262e",
-      "HOOKS",
-      null
-     ],
-     [
-      "d77800",
-      "TIMERS\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "3c4682",
-      "HIST",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["26262e", "EXT", null],
+     ["26262e", "TRACKER", null],
+     ["26262e", "SERVICE", null],
+     ["26262e", "CONFIG", null],
+     ["26262e", "TOOLS", null],
+     ["26262e", "TRANSL", null],
+     ["26262e", "HOOKS", null],
+     ["d77800", "TIMERS\n1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["3c4682", "HIST", null]
     ]
    },
    {
@@ -1263,253 +416,63 @@
     "files": {},
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "d77800",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["465a82", "MORE\n1/2", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["d77800", "SURV", "surveillance"]
     ]
    }
   ],
   "8x4": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {},
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "3c5a78",
-      "WKSP",
-      null
-     ],
-     [
-      "1e786e",
-      "RSRC",
-      "resources"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ],
-     [
-      "64325a",
-      "INFO",
-      "info"
-     ],
-     [
-      "28463c",
-      "TERM",
-      "terminal"
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["3c5a78", "WKSP", null],
+     ["1e786e", "RSRC", "resources"],
+     ["32466e", "SURV", "surveillance"],
+     ["64325a", "INFO", "info"],
+     ["28463c", "TERM", "terminal"],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1518,166 +481,38 @@
     "files": {},
     "page": "info",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "26262e",
-      "DECK\n…",
-      null
-     ],
-     [
-      "26262e",
-      "EXT\n…",
-      null
-     ],
-     [
-      "26262e",
-      "SHELL EXT\n…",
-      null
-     ],
-     [
-      "26262e",
-      "ERPLIBRE\n…",
-      null
-     ],
-     [
-      "26262e",
-      "GNOME\n…",
-      null
-     ],
-     [
-      "26262e",
-      "KERNEL\n…",
-      null
-     ],
-     [
-      "26262e",
-      "UPTIME\n…",
-      null
-     ],
-     [
-      "26262e",
-      "LOAD\n…",
-      null
-     ],
-     [
-      "193728",
-      "PROBLEMS\n0",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["26262e", "DECK\n…", null],
+     ["26262e", "EXT\n…", null],
+     ["26262e", "SHELL EXT\n…", null],
+     ["26262e", "ERPLIBRE\n…", null],
+     ["26262e", "GNOME\n…", null],
+     ["26262e", "KERNEL\n…", null],
+     ["26262e", "UPTIME\n…", null],
+     ["26262e", "LOAD\n…", null],
+     ["193728", "PROBLEMS\n0", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -1690,337 +525,78 @@
     "files": {},
     "page": "info",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.11\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
-      null
-     ],
-     [
-      "193728",
-      "SHELL EXT\n2 ON\n1 OFF",
-      null
-     ],
-     [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
-      null
-     ],
-     [
-      "193728",
-      "PROBLEMS\n0",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["2d3246", "DECK 1.11\nabc1234\nHOT", null],
+     ["193728", "EXT\nON\nv3 c1.10", null],
+     ["193728", "SHELL EXT\n2 ON\n1 OFF", null],
+     ["2d3246", "ERPLIBRE\n0.42.0\nODOO 17.0", null],
+     ["2d3246", "GNOME\n47.3\nWAYLAND", null],
+     ["2d3246", "KERNEL\n6.1.0-99", null],
+     ["2d3246", "UPTIME\n2d 7h", null],
+     ["2d3246", "LOAD\n0.52\n4 CPU", null],
+     ["193728", "PROBLEMS\n0", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gnome-extensions info erplibre-home@technolibre.ca",
-     "gnome-extensions list --details"
-    ],
+    "effects": ["gnome-extensions info erplibre-home@technolibre.ca", "gnome-extensions list --details"],
     "files": {},
     "page": "info",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.11\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
-      null
-     ],
-     [
-      "193728",
-      "SHELL EXT\n2 ON\n1 OFF",
-      null
-     ],
-     [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
-      null
-     ],
-     [
-      "d77800",
-      "PROBLEMS\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["2d3246", "DECK 1.11\nabc1234\nHOT", null],
+     ["193728", "EXT\nON\nv3 c1.10", null],
+     ["193728", "SHELL EXT\n2 ON\n1 OFF", null],
+     ["2d3246", "ERPLIBRE\n0.42.0\nODOO 17.0", null],
+     ["2d3246", "GNOME\n47.3\nWAYLAND", null],
+     ["2d3246", "KERNEL\n6.1.0-99", null],
+     ["2d3246", "UPTIME\n2d 7h", null],
+     ["2d3246", "LOAD\n0.52\n4 CPU", null],
+     ["d77800", "PROBLEMS\n1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2029,166 +605,38 @@
     "files": {},
     "page": "info",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "2d3246",
-      "DECK 1.11\nabc1234\nHOT",
-      null
-     ],
-     [
-      "193728",
-      "EXT\nON\nv3 c1.10",
-      null
-     ],
-     [
-      "193728",
-      "SHELL EXT\n2 ON\n1 OFF",
-      null
-     ],
-     [
-      "2d3246",
-      "ERPLIBRE\n0.42.0\nODOO 17.0",
-      null
-     ],
-     [
-      "2d3246",
-      "GNOME\n47.3\nWAYLAND",
-      null
-     ],
-     [
-      "2d3246",
-      "KERNEL\n6.1.0-99",
-      null
-     ],
-     [
-      "2d3246",
-      "UPTIME\n2d 7h",
-      null
-     ],
-     [
-      "2d3246",
-      "LOAD\n0.52\n4 CPU",
-      null
-     ],
-     [
-      "d77800",
-      "PROBLEMS\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["2d3246", "DECK 1.11\nabc1234\nHOT", null],
+     ["193728", "EXT\nON\nv3 c1.10", null],
+     ["193728", "SHELL EXT\n2 ON\n1 OFF", null],
+     ["2d3246", "ERPLIBRE\n0.42.0\nODOO 17.0", null],
+     ["2d3246", "GNOME\n47.3\nWAYLAND", null],
+     ["2d3246", "KERNEL\n6.1.0-99", null],
+     ["2d3246", "UPTIME\n2d 7h", null],
+     ["2d3246", "LOAD\n0.52\n4 CPU", null],
+     ["d77800", "PROBLEMS\n1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -2197,166 +645,38 @@
     "files": {},
     "page": "surveillance",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "26262e",
-      "EXT",
-      null
-     ],
-     [
-      "26262e",
-      "TRACKER",
-      null
-     ],
-     [
-      "26262e",
-      "SERVICE",
-      null
-     ],
-     [
-      "26262e",
-      "CONFIG",
-      null
-     ],
-     [
-      "26262e",
-      "TOOLS",
-      null
-     ],
-     [
-      "26262e",
-      "TRANSL",
-      null
-     ],
-     [
-      "26262e",
-      "HOOKS",
-      null
-     ],
-     [
-      "d77800",
-      "TIMERS\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "3c4682",
-      "HIST",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["26262e", "EXT", null],
+     ["26262e", "TRACKER", null],
+     ["26262e", "SERVICE", null],
+     ["26262e", "CONFIG", null],
+     ["26262e", "TOOLS", null],
+     ["26262e", "TRANSL", null],
+     ["26262e", "HOOKS", null],
+     ["d77800", "TIMERS\n1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["3c4682", "HIST", null]
     ]
    },
    {
@@ -2365,166 +685,38 @@
     "files": {},
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "3c5a78",
-      "WKSP",
-      null
-     ],
-     [
-      "1e786e",
-      "RSRC",
-      "resources"
-     ],
-     [
-      "d77800",
-      "SURV",
-      "surveillance"
-     ],
-     [
-      "64325a",
-      "INFO",
-      "info"
-     ],
-     [
-      "28463c",
-      "TERM",
-      "terminal"
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["3c5a78", "WKSP", null],
+     ["1e786e", "RSRC", "resources"],
+     ["d77800", "SURV", "surveillance"],
+     ["64325a", "INFO", "info"],
+     ["28463c", "TERM", "terminal"],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    }
   ]

@@ -4,9 +4,7 @@
   "3x2": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -39,36 +37,12 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "465a82",
-      "MORE\n1/7",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["465a82", "MORE\n1/7", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -106,43 +80,17 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "NO\nTIMERS",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "NO\nTIMERS", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -175,43 +123,17 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "loop 7",
-    "effects": [
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -244,36 +166,12 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -311,44 +209,17 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["5a5a28", "…", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus AddTrackerTimerWithReason",
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus AddTrackerTimerWithReason", "gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -381,43 +252,17 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["5a5a28", "…", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -450,36 +295,12 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -517,36 +338,12 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["5a5a28", "…", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -587,36 +384,12 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["5a5a28", "…", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -654,36 +427,12 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["00c83c", "OK!", null]
     ]
    },
    {
@@ -721,36 +470,12 @@
     },
     "page": "timer_reset_confirm",
     "screen": [
-     [
-      "b40000",
-      "CANCEL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "RESET",
-      null
-     ],
-     [
-      "14141e",
-      "ALL?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00b428",
-      "OK",
-      null
-     ]
+     ["b40000", "CANCEL", null],
+     ["14141e", "", null],
+     ["14141e", "RESET", null],
+     ["14141e", "ALL?", null],
+     ["14141e", "", null],
+     ["00b428", "OK", null]
     ]
    },
    {
@@ -788,44 +513,17 @@
     },
     "page": "timer_reset_confirm",
     "screen": [
-     [
-      "b40000",
-      "CANCEL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "RESET",
-      null
-     ],
-     [
-      "14141e",
-      "ALL?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ]
+     ["b40000", "CANCEL", null],
+     ["14141e", "", null],
+     ["14141e", "RESET", null],
+     ["14141e", "ALL?", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus ResetAllTrackerTimers",
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus ResetAllTrackerTimers", "gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -858,36 +556,12 @@
     },
     "page": "timer_reset_confirm",
     "screen": [
-     [
-      "b40000",
-      "CANCEL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "RESET",
-      null
-     ],
-     [
-      "14141e",
-      "ALL?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ]
+     ["b40000", "CANCEL", null],
+     ["14141e", "", null],
+     ["14141e", "RESET", null],
+     ["14141e", "ALL?", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null]
     ]
    },
    {
@@ -925,36 +599,12 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00c83c", "OK!", null],
+     ["8c50a0", "NEW", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null]
     ]
    },
    {
@@ -992,36 +642,12 @@
     },
     "page": "timer_reset_confirm",
     "screen": [
-     [
-      "b40000",
-      "CANCEL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "RESET",
-      null
-     ],
-     [
-      "14141e",
-      "ALL?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00b428",
-      "OK",
-      null
-     ]
+     ["b40000", "CANCEL", null],
+     ["14141e", "", null],
+     ["14141e", "RESET", null],
+     ["14141e", "ALL?", null],
+     ["14141e", "", null],
+     ["00b428", "OK", null]
     ]
    },
    {
@@ -1059,45 +685,19 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    }
   ],
   "4x2": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1130,46 +730,14 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "465a82",
-      "MORE\n1/5",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["465a82", "MORE\n1/5", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -1207,53 +775,19 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "NO\nTIMERS",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "NO\nTIMERS", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1286,46 +820,14 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -1363,54 +865,19 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["5a5a28", "…", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus ToggleTrackerTimer t1",
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus ToggleTrackerTimer t1", "gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1443,53 +910,19 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["5a5a28", "…", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1522,53 +955,19 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "loop 7",
-    "effects": [
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1601,46 +1000,14 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -1678,54 +1045,19 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["5a5a28", "…", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus AddTrackerTimerWithReason",
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus AddTrackerTimerWithReason", "gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1758,53 +1090,19 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["5a5a28", "…", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -1837,46 +1135,14 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -1914,46 +1180,14 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["5a5a28", "…", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -1994,46 +1228,14 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["5a5a28", "…", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -2071,46 +1273,14 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["00c83c", "OK!", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -2148,46 +1318,14 @@
     },
     "page": "timer_reset_confirm",
     "screen": [
-     [
-      "b40000",
-      "CANCEL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "RESET",
-      null
-     ],
-     [
-      "14141e",
-      "ALL?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00b428",
-      "OK",
-      null
-     ]
+     ["b40000", "CANCEL", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "RESET", null],
+     ["14141e", "ALL?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00b428", "OK", null]
     ]
    },
    {
@@ -2225,54 +1363,19 @@
     },
     "page": "timer_reset_confirm",
     "screen": [
-     [
-      "b40000",
-      "CANCEL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "RESET",
-      null
-     ],
-     [
-      "14141e",
-      "ALL?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ]
+     ["b40000", "CANCEL", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "RESET", null],
+     ["14141e", "ALL?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus ResetAllTrackerTimers",
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus ResetAllTrackerTimers", "gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -2305,46 +1408,14 @@
     },
     "page": "timer_reset_confirm",
     "screen": [
-     [
-      "b40000",
-      "CANCEL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "RESET",
-      null
-     ],
-     [
-      "14141e",
-      "ALL?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ]
+     ["b40000", "CANCEL", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "RESET", null],
+     ["14141e", "ALL?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null]
     ]
    },
    {
@@ -2382,46 +1453,14 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["00c83c", "OK!", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null]
     ]
    },
    {
@@ -2459,46 +1498,14 @@
     },
     "page": "timer_reset_confirm",
     "screen": [
-     [
-      "b40000",
-      "CANCEL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "RESET",
-      null
-     ],
-     [
-      "14141e",
-      "ALL?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00b428",
-      "OK",
-      null
-     ]
+     ["b40000", "CANCEL", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "RESET", null],
+     ["14141e", "ALL?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00b428", "OK", null]
     ]
    },
    {
@@ -2536,55 +1543,21 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    }
   ],
   "5x3": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -2617,81 +1590,21 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "465a82",
-      "MORE\n1/2",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "00838f",
-      "Write the demo",
-      "robot"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["465a82", "MORE\n1/2", null],
+     ["642828", "MIC\nN/A", null],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["00838f", "Write the demo", "robot"],
+     ["32466e", "SURV", "surveillance"]
     ]
    },
    {
@@ -2729,88 +1642,26 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "NO\nTIMERS",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "NO\nTIMERS", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -2843,81 +1694,21 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -2955,89 +1746,26 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["5a5a28", "…", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus ToggleTrackerTimer t1",
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus ToggleTrackerTimer t1", "gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -3070,88 +1798,26 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["5a5a28", "…", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -3184,88 +1850,26 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "loop 7",
-    "effects": [
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -3298,81 +1902,21 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -3410,89 +1954,26 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["5a5a28", "…", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus AddTrackerTimerWithReason",
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus AddTrackerTimerWithReason", "gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -3525,88 +2006,26 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["5a5a28", "…", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -3639,81 +2058,21 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -3751,81 +2110,21 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -3866,81 +2165,21 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -3978,81 +2217,21 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -4090,81 +2269,21 @@
     },
     "page": "timer_reset_confirm",
     "screen": [
-     [
-      "b40000",
-      "CANCEL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "RESET",
-      null
-     ],
-     [
-      "14141e",
-      "ALL?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00b428",
-      "OK",
-      null
-     ]
+     ["b40000", "CANCEL", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "RESET", null],
+     ["14141e", "ALL?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00b428", "OK", null]
     ]
    },
    {
@@ -4202,89 +2321,26 @@
     },
     "page": "timer_reset_confirm",
     "screen": [
-     [
-      "b40000",
-      "CANCEL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "RESET",
-      null
-     ],
-     [
-      "14141e",
-      "ALL?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ]
+     ["b40000", "CANCEL", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "RESET", null],
+     ["14141e", "ALL?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus ResetAllTrackerTimers",
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus ResetAllTrackerTimers", "gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -4317,81 +2373,21 @@
     },
     "page": "timer_reset_confirm",
     "screen": [
-     [
-      "b40000",
-      "CANCEL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "RESET",
-      null
-     ],
-     [
-      "14141e",
-      "ALL?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ]
+     ["b40000", "CANCEL", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "RESET", null],
+     ["14141e", "ALL?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null]
     ]
    },
    {
@@ -4429,81 +2425,21 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null]
     ]
    },
    {
@@ -4541,81 +2477,21 @@
     },
     "page": "timer_reset_confirm",
     "screen": [
-     [
-      "b40000",
-      "CANCEL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "RESET",
-      null
-     ],
-     [
-      "14141e",
-      "ALL?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00b428",
-      "OK",
-      null
-     ]
+     ["b40000", "CANCEL", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "RESET", null],
+     ["14141e", "ALL?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00b428", "OK", null]
     ]
    },
    {
@@ -4653,90 +2529,28 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    }
   ],
   "8x4": [
    {
     "do": "boot",
-    "effects": [
-     "gdbus introspect"
-    ],
+    "effects": ["gdbus introspect"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -4769,166 +2583,38 @@
     },
     "page": "idle",
     "screen": [
-     [
-      "0050a0",
-      "TILE",
-      "tile"
-     ],
-     [
-      "783c00",
-      "TIMER",
-      "timer"
-     ],
-     [
-      "a02878",
-      "DEV\nRELOAD",
-      "dev_reload"
-     ],
-     [
-      "643cb4",
-      "SOUND",
-      "sound"
-     ],
-     [
-      "509650",
-      "LAYOUT",
-      "layout"
-     ],
-     [
-      "b4a03c",
-      "A11Y",
-      "a11y"
-     ],
-     [
-      "0064c8",
-      "BT",
-      "bt"
-     ],
-     [
-      "a05ac8",
-      "TRANSL",
-      "translator"
-     ],
-     [
-      "70484c",
-      "TODO",
-      null
-     ],
-     [
-      "3c5a78",
-      "WKSP",
-      null
-     ],
-     [
-      "1e786e",
-      "RSRC",
-      "resources"
-     ],
-     [
-      "32466e",
-      "SURV",
-      "surveillance"
-     ],
-     [
-      "64325a",
-      "INFO",
-      "info"
-     ],
-     [
-      "28463c",
-      "TERM",
-      "terminal"
-     ],
-     [
-      "2864b4",
-      "Demo\nstream",
-      null
-     ],
-     [
-      "d4a017",
-      "Refactor the demo",
-      "robot"
-     ],
-     [
-      "00838f",
-      "Write the demo",
-      "robot"
-     ],
-     [
-      "8c5a32",
-      "TODO 1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "642828",
-      "MIC\nN/A",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "009650",
-      "*\n1",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ]
+     ["0050a0", "TILE", "tile"],
+     ["783c00", "TIMER", "timer"],
+     ["a02878", "DEV\nRELOAD", "dev_reload"],
+     ["643cb4", "SOUND", "sound"],
+     ["509650", "LAYOUT", "layout"],
+     ["b4a03c", "A11Y", "a11y"],
+     ["0064c8", "BT", "bt"],
+     ["a05ac8", "TRANSL", "translator"],
+     ["70484c", "TODO", null],
+     ["3c5a78", "WKSP", null],
+     ["1e786e", "RSRC", "resources"],
+     ["32466e", "SURV", "surveillance"],
+     ["64325a", "INFO", "info"],
+     ["28463c", "TERM", "terminal"],
+     ["2864b4", "Demo\nstream", null],
+     ["d4a017", "Refactor the demo", "robot"],
+     ["00838f", "Write the demo", "robot"],
+     ["8c5a32", "TODO 1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["642828", "MIC\nN/A", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["009650", "*\n1", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null]
     ]
    },
    {
@@ -4966,173 +2652,43 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "14141e",
-      "NO\nTIMERS",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["14141e", "NO\nTIMERS", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -5165,166 +2721,38 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -5362,174 +2790,43 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["5a5a28", "…", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus ToggleTrackerTimer t1",
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus ToggleTrackerTimer t1", "gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -5562,173 +2859,43 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["5a5a28", "…", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -5761,173 +2928,43 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "loop 7",
-    "effects": [
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -5960,166 +2997,38 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -6157,174 +3066,43 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["5a5a28", "…", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus AddTrackerTimerWithReason",
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus AddTrackerTimerWithReason", "gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -6357,173 +3135,43 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["5a5a28", "…", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
     "do": "loop 1",
-    "effects": [
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -6556,166 +3204,38 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -6753,166 +3273,38 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -6953,166 +3345,38 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -7150,166 +3414,38 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    },
    {
@@ -7347,166 +3483,38 @@
     },
     "page": "timer_reset_confirm",
     "screen": [
-     [
-      "b40000",
-      "CANCEL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "RESET",
-      null
-     ],
-     [
-      "14141e",
-      "ALL?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00b428",
-      "OK",
-      null
-     ]
+     ["b40000", "CANCEL", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "RESET", null],
+     ["14141e", "ALL?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00b428", "OK", null]
     ]
    },
    {
@@ -7544,174 +3552,43 @@
     },
     "page": "timer_reset_confirm",
     "screen": [
-     [
-      "b40000",
-      "CANCEL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "RESET",
-      null
-     ],
-     [
-      "14141e",
-      "ALL?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ]
+     ["b40000", "CANCEL", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "RESET", null],
+     ["14141e", "ALL?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null]
     ]
    },
    {
     "do": "threads",
-    "effects": [
-     "gdbus ResetAllTrackerTimers",
-     "gdbus TrackerStatus"
-    ],
+    "effects": ["gdbus ResetAllTrackerTimers", "gdbus TrackerStatus"],
     "files": {
      "CONFIG/erplibre-home/layouts.json": {
       "slots": {
@@ -7744,166 +3621,38 @@
     },
     "page": "timer_reset_confirm",
     "screen": [
-     [
-      "b40000",
-      "CANCEL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "RESET",
-      null
-     ],
-     [
-      "14141e",
-      "ALL?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "5a5a28",
-      "…",
-      null
-     ]
+     ["b40000", "CANCEL", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "RESET", null],
+     ["14141e", "ALL?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["5a5a28", "…", null]
     ]
    },
    {
@@ -7941,166 +3690,38 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ],
-     [
-      "00c83c",
-      "OK!",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00c83c", "OK!", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["00c83c", "OK!", null],
+     ["00c83c", "OK!", null]
     ]
    },
    {
@@ -8138,166 +3759,38 @@
     },
     "page": "timer_reset_confirm",
     "screen": [
-     [
-      "b40000",
-      "CANCEL",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "RESET",
-      null
-     ],
-     [
-      "14141e",
-      "ALL?",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00b428",
-      "OK",
-      null
-     ]
+     ["b40000", "CANCEL", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "RESET", null],
+     ["14141e", "ALL?", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00b428", "OK", null]
     ]
    },
    {
@@ -8335,166 +3828,38 @@
     },
     "page": "timer_list",
     "screen": [
-     [
-      "3c3c3c",
-      "BACK",
-      null
-     ],
-     [
-      "00a028",
-      "Writin\n02:05",
-      null
-     ],
-     [
-      "00a028",
-      "Review\n62:05",
-      null
-     ],
-     [
-      "32466e",
-      "Paused\n01:00",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "14141e",
-      "",
-      null
-     ],
-     [
-      "00788c",
-      "EXPT\nCSV",
-      null
-     ],
-     [
-      "8c50a0",
-      "NEW",
-      null
-     ],
-     [
-      "b46400",
-      "RESET\nALL",
-      null
-     ],
-     [
-      "50506e",
-      "RFSH",
-      null
-     ]
+     ["3c3c3c", "BACK", null],
+     ["00a028", "Writin\n02:05", null],
+     ["00a028", "Review\n62:05", null],
+     ["32466e", "Paused\n01:00", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["14141e", "", null],
+     ["00788c", "EXPT\nCSV", null],
+     ["8c50a0", "NEW", null],
+     ["b46400", "RESET\nALL", null],
+     ["50506e", "RFSH", null]
     ]
    }
   ]
